@@ -10,7 +10,6 @@ Use this fictional case only for testing. For live conversations, use the operat
 
 A buyer asks if an unopened kit can be returned after 20 days. Follow the [sample note](examples/README.md) through the public returns rule and a private purchase check.
 
-
 ```mermaid
 flowchart TD
   A["Can I return this after 20 days?"] --> B["Search the assigned notes"]
@@ -114,7 +113,7 @@ After a real decision, have an authorized editor update the relevant private not
 
 ## Teach the bot a voice
 
-
+[Create PERSONA.md](../roles/voice/README.md) from selected messages. Use different voice notes for family and customers. Keep voice examples separate from order facts and permissions.
 
 ```mermaid
 flowchart TD

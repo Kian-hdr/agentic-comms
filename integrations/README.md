@@ -49,6 +49,8 @@ A webhook tells the receiver that something happened. A connector lets a bot rea
 
 ### WhatsApp
 
+[Generate PERSONA.md from your own outgoing messages](../roles/voice/README.md) and give the cloud bot your approved style rules. The live [WhatsApp connector](../channels/whatsapp/README.md) handles notifications and replies.
+
 Follow the [local setup guide](https://github.com/Kian-hdr/whatsapp-mcp/blob/main/docs/Setup.md) on macOS or Linux. Build the server, start it with `-read-only`, pair your phone under **Linked devices**, then add the Streamable HTTP endpoint to your local client. Call `connection_status` and read one test chat you control. The local archive can have gaps. This unofficial linked device depends on the running host.
 
 For a custom voice, follow the [persona guide](https://github.com/Kian-hdr/whatsapp-mcp/blob/main/docs/Personas.md). Save a private `PERSONA.md` outside the checkout. Grant the intended client a separate profile connection and check `whatsapp-persona://authorized/selected`. The profile connection exposes no messaging tools. [WhatsApp setup](../channels/whatsapp/README.md)

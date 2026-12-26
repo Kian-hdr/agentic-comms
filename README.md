@@ -2,44 +2,68 @@
 
 # Agentic Comms
 
-**Give each conversation one owner, a memory and a way to reply.**
+**Autonomous replies for WhatsApp, LinkedIn and email.**
 
-[Start with one prompt](SETUP-PROMPT.md) · [Estimate costs](costs/README.md) · [Find a missing reply](troubleshooting/README.md)
+![Agentic Comms](assets/agentic_comms.svg)
 
 </div>
 
-**Three Grok Bots can share an inbox. Each claims its own conversations.** A buyer asks for a price, an applicant asks about a job and a customer reports a broken part. The bots work in parallel. When the buyer adds “What about 50 units?”, Sales picks up where it left off.
+## Copy setup prompt
 
-```mermaid
-flowchart TB
-  W["WhatsApp · LinkedIn · Email"] --> R{"Who owns this thread?"}
-  R -->|Claim found| P["Wake its current bot"]
-  R -->|No claim| Q["Route by request"]
-  Q -->|Quote| A["Sales bot<br/>Claims A"]
-  Q -->|Job inquiry| B["Hiring bot<br/>Claims B"]
-  Q -->|Repair| C["Support bot<br/>Claims C"]
-  A --> A1["A · 50 units?<br/>Sales replies"]
-  B --> B1["B · My résumé<br/>Hiring replies"]
-  C --> C1["C · Photo attached<br/>Support replies"]
-  classDef sales fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px
-  classDef hiring fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px
-  classDef support fill:#ccfbf1,stroke:#0d9488,color:#134e4a,stroke-width:2px
-  classDef hub fill:#253047,stroke:#94a3b8,color:#ffffff
-  class W,R,Q hub
-  classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
-  class P done
-  class A,A1 sales
-  class B,B1 hiring
-  class C,C1 support
+Copy the prompt below into **Grok Bot**, **Codex** or **Claude**.
+
+```text
+Set up Agentic Comms from
+github.com/Kian-hdr/agentic-comms
+
+Read and follow SETUP-PROMPT.md.
+Ask which channels to connect.
+Offer to learn my writing style.
+Reply automatically within my rules.
+Keep chats and secrets private.
 ```
 
-**A, B and C are separate threads in the same account.** Any connected channel can carry all three. An existing claim takes priority over keyword matching. If the buyer in A asks about a job in the middle of a quote, Sales can consult Hiring privately or transfer the thread.
+If the agent can’t access [this repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
+
+[Why Grok Bot?](#why-i-chose-grok-bot) · [Voice profiles](roles/voice/README.md) · [Setup](setup/README.md) · [Costs](costs/README.md)
+
+## How three bots share an inbox
+
+A buyer asks for a quote while someone applies for a job and another customer reports a broken part. Sales, Hiring and Support work in parallel. When the buyer adds “What about 50 units?”, Sales picks up where it left off.
+
+![Sales claims quote A, Hiring claims application B and Support claims repair C. Follow-ups return to each thread’s existing bot.](assets/thread_routing.svg)
+
+**A, B and C are separate threads in the same account.** Any connected channel can carry all three. The router checks who owns a thread before it considers new keywords. If the buyer in A asks about a job in the middle of a quote, Sales can consult Hiring privately or transfer the thread.
 
 [Follow a claim](#how-a-bot-claims-a-thread) · [Compare triggers](#webhook-or-schedule) · [See escalation rules](#when-does-a-human-step-in)
 
-This MIT template distills a setup its owner has used repeatedly with **Grok Bot and Codex across WhatsApp, LinkedIn and email**. Start with Grok Bot, or have Codex, Claude or another tool-capable agent guide setup.
+## Why I chose Grok Bot
 
-## Start here
+**Grok sounded the most like me.** I wanted the bot to match the way I already write on WhatsApp. In a short exchange, an extra greeting or a formal sign-off was enough to make a reply sound wrong to me.
+
+| Agent | How the replies sounded to me | How to try your own voice |
+|---|---|---|
+| **Grok Bot** | Short, natural replies that matched my WhatsApp writing best. | Give the bot a [skill with your writing examples](https://docs.grok.com/grok-bot/skills-routines-and-automations) and bind it to the inbox routine. |
+| **ChatGPT** | My drafts still felt too formal or mechanical after repeated prompting. | Add your style rules to [Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions). |
+| **Claude** | My replies felt similarly formal. Claude kept identifying itself as AI in my chats. | Try Claude’s [writing voice exercise](https://academy.claude.com/use-cases/my-voice) with your own examples. |
+
+**Cloud hosting mattered too.** I wanted the bots to keep replying after I shut my laptop. Grok Bot provides a [persistent cloud computer](https://docs.grok.com/grok-bot/computer-and-apps) and [webhook triggers](https://docs.grok.com/grok-bot/routine-triggers). The tools the routine relies on also need to be reachable. For example, I can keep chat analysis local and give the cloud bot a small, approved writing profile.
+
+All three let you adjust the writing style. [Anthropic’s policy](https://www.anthropic.com/legal/aup) requires disclosure for consumer-facing bots interacting directly with external users at the start of each session or in the interface. [OpenAI’s terms](https://openai.com/policies/terms-of-use/) and [xAI’s policy](https://x.ai/legal/acceptable-use-policy) also set boundaries on misrepresenting who wrote a message.
+
+### Create your own PERSONA.md from WhatsApp
+
+Pair [our WhatsApp MCP](https://github.com/Kian-hdr/whatsapp-mcp) in read-only mode. Choose conversations where you wrote the replies. An agent can turn your outgoing messages into a short **`PERSONA.md`** file that captures how you greet people, switch languages, break up sentences and say yes or no.
+
+![One customer question gets a different reply depending on the calendar. The writing profile stays the same.](assets/voice_profile.svg)
+
+Try all three agents with the same profile and the same question: **“Can we do four?”** If the slot is open, a good answer might be “4 works. Want me to book it?” Once the booking is confirmed, “Yep, see you at 4” fits. The tone stays familiar, and the promise follows the facts.
+
+[Generate your voice profile with one prompt](roles/voice/README.md) · [Connect the live WhatsApp inbox](channels/whatsapp/README.md) · [Give different bots different voices](roles/README.md)
+
+## Choose your channels
+
+To work in your own repository, [create a private copy from this template](https://github.com/Kian-hdr/agentic-comms/generate).
 
 | Message | Webhook | Agent tools |
 |---|---|---|
@@ -50,12 +74,6 @@ This MIT template distills a setup its owner has used repeatedly with **Grok Bot
 The [three-channel example](costs/README.md) costs **$46 per month on average**, or **$552 per year** at the listed rates. The first month is $156 with annual LinkedIn prepayment. Your existing subscriptions and extra usage change that total.
 
 For a full workspace, pair [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) with [Obsidian](https://obsidian.md/) and [Star View](https://github.com/Kian-hdr/star-view). The agent can find a fact in a note while you explore how that note connects to the rest of your knowledge. [Browse the companion tools](integrations/README.md).
-
-Choose **Use this template** to create a private copy, or open a local clone. Paste this into your setup agent with the folder open.
-
-> Read [SETUP-PROMPT.md](SETUP-PROMPT.md) in this project and follow it. Use my existing authorized memory to propose communication rules. Set up the channels I choose and tell me which account steps require me. Use live autonomous replies by default. Keep my personal data in private storage.
-
-For a chat without file access, paste the [full prompt](SETUP-PROMPT.md) and attach the guides it requests. An agent needs a writable workspace or deployment tools to perform installation. Reading this page alone grants no account access.
 
 | I want to… | Open |
 |---|---|
@@ -72,8 +90,7 @@ For a chat without file access, paste the [full prompt](SETUP-PROMPT.md) and att
 
 **A live account is autonomous.** The setup agent learns your preferences, asks where its authority ends and connects the inbox. The bot can reply, ask the sender for details, hand off to another bot or leave a thread alone. Turn on a digest if you want highlights. Request sandbox mode only when you want to inspect fictional replies.
 
-<details>
-<summary><strong>Follow a Saturday pickup request from start to finish</strong></summary>
+### Saturday pickup example
 
 | Stage | Decision |
 |---|---|
@@ -84,27 +101,11 @@ For a chat without file access, paste the [full prompt](SETUP-PROMPT.md) and att
 | Reply | “Saturday pickup at Harbor is by appointment. What time would suit you?” |
 | Verification | The bot checks the sent record and saves the receipt. Booking still requires a confirmed slot. |
 
-</details>
-
 ## How a bot claims a thread
 
 The router checks **channel + connected account + thread ID** before it considers the topic. The first message needs a role. A follow-up already has an owner. The bot can finish a run and go idle while its claim stays in the shared store.
 
-```mermaid
-sequenceDiagram
-    participant A as Buyer
-    participant L as Router
-    participant S as Sales
-    A->>L: How much for 20?
-    L->>S: New quote request
-    S->>L: Claim thread A
-    L-->>S: Sales owns A
-    S-->>A: Quote for 20
-    Note over L,S: Run ends. Claim stays.
-    A->>L: What about 50?
-    L->>S: Resume A
-    S-->>A: Updated quote for 50
-```
+![Sales claims thread A, quotes 20 units, then resumes the same thread for 50 units.](assets/thread_claim.svg)
 
 **What if two bots race for A?** Both can see the same event. Only one claim succeeds. The other bot stops before dispatch. The winner still reserves the individual reply, because even a single bot can be woken twice. [See the race and handoff](architecture/README.md#two-bots-claim-the-same-thread)
 
@@ -114,28 +115,11 @@ With **polling**, your app asks the server for updates at a set interval. With a
 
 ![Three empty checks between the app and server above a single webhook notification from the server to the app.](assets/polling_vs_webhook.svg)
 
-A buyer writes at **10:01** and adds a detail at **10:02**. A webhook can wake Sales for each message as it arrives. An agent scheduled at five-minute intervals first sees both at **10:05**.
+A buyer asks about the blue kit at **10:01** and adds “I need 50” at **10:02**. Sales can start working as soon as the webhook arrives. A five-minute timer first sees both messages at **10:05**.
 
-<details>
-<summary><strong>See the four-minute wait on a timeline</strong></summary>
-
-```mermaid
-gantt
-    dateFormat HH:mm:ss
-    axisFormat %H:%M
-    tickInterval 1minute
-    section Webhook
-    Question     :milestone, w1, 10:01:00, 0s
-    Follow-up    :milestone, w2, 10:02:00, 0s
-    section Schedule
-    Empty check  :milestone, p0, 10:00:00, 0s
-    Wait for next check :crit, wait, 10:01:00, 4m
-    Read both    :milestone, p1, 10:05:00, 0s
-```
+![Two messages arrive at 10:01 and 10:02. Webhooks can wake the bot immediately. Scheduled checks wait until 10:05.](assets/webhook_timing.svg)
 
 The clock measures time until the agent can start. Provider delivery, model work and sending take additional time.
-
-</details>
 
 | Same inbox | Webhook | Agent scheduled every 5 minutes |
 |---|---|---|
@@ -181,25 +165,11 @@ The owner gets a specific question: **“This order qualifies for 5%. The buyer 
 
 ### What happens while the owner decides?
 
-```mermaid
-sequenceDiagram
-    participant A as Thread A
-    participant B as Sales
-    participant H as Owner
-    A->>B: Can I get 10 percent?
-    B->>H: Approve 10 for this order?
-    Note over A,B: Only A waits
-    A->>B: Any news?
-    Note over B,H: Same case, no second alert
-    H-->>B: Yes, once
-    B->>A: Read the latest messages
-    B-->>A: Confirm the exception
-```
+![A one-time exception pauses only thread A. Sales checks the latest messages once the owner decides.](assets/owner_decision.svg)
 
 Sales can continue if the order still qualifies and nobody has already replied. An owner who takes over the conversation must release it before the bot can resume. [See the alternative outcomes](policies/README.md#after-the-human-responds).
 
-<details>
-<summary><strong>Try a policy change: a candidate asks about a job</strong></summary>
+### How the hiring bot answers a job inquiry
 
 | What the bot knows | What it does |
 |---|---|
@@ -210,28 +180,11 @@ Sales can continue if the order still qualifies and nobody has already replied. 
 
 Change the role, evidence or authority in the [policy interview](policies/README.md). Try the result with [fictional messages](sandbox/README.md).
 
-</details>
-
 ## Advice, transfer or human takeover?
 
 The difference is **who can send the next message**. A specialist giving advice leaves the existing bot in charge. A transfer changes the writer. A person taking over pauses automated replies for that conversation.
 
-```mermaid
-flowchart TD
-    A["Sales owns A"] --> B{"Who should reply?"}
-    B -->|Advice| C["Support checks<br/>the warranty"]
-    B -->|Transfer| D["Support claims A<br/>Sales steps out"]
-    B -->|Takeover| E["Human pauses<br/>the bots in A"]
-    C --> F["Sales explains<br/>the coverage"]
-    D --> G["Support books<br/>the repair"]
-    E --> H["Human replies<br/>and releases A"]
-    classDef sales fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef tech fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef person fill:#fef3c7,stroke:#d97706,color:#78350f
-    class A,F sales
-    class C,D,G tech
-    class E,H person
-```
+![Advice keeps Sales in charge. A transfer gives Support the reply. A takeover pauses bots while the human writes.](assets/reply_ownership.svg)
 
 [Follow a transfer](roles/README.md#passing-a-thread-to-another-bot) · [Trace an escalation and return](policies/README.md#what-the-owner-sees)
 

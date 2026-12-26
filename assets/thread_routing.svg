@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="614" viewBox="0 0 780 614" role="img" aria-labelledby="title description">
+  <title id="title">Three Grok Bots share one inbox</title>
+  <desc id="description">Sales claims thread A about a quote, Hiring claims B about a job and Support claims C about a repair. In each row the first message and the next message go to the same bot. If a buyer mentions a job in A, Sales still owns that conversation.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f2f2 }
+    .heading { font-size: 25px; font-weight: 650 }
+    .column { text-anchor: middle; font-size: 21px; font-weight: 500; fill: #c4cbd3 }
+    .actor { text-anchor: middle; font-size: 25px; font-weight: 600 }
+    .message { text-anchor: middle; font-size: 22px; font-weight: 500 }
+    .note { font-size: 20px; fill: #c4cbd3 }
+    .input { fill: #222629; stroke: #72849d; stroke-width: 2 }
+    .arrow { fill: none; stroke-width: 4; stroke-linejoin: round }
+    .letter { font-size: 20px; font-weight: 650; text-anchor: middle }
+  </style>
+
+  <rect x="1" y="1" width="778" height="612" rx="18" fill="#191919" stroke="#303030"/>
+  <text class="heading" x="24" y="46">One inbox, three Grok Bots</text>
+  <g class="column">
+    <text x="129" y="98">First message</text>
+    <text x="390" y="98">Thread owner</text>
+    <text x="651" y="98">Follow-up</text>
+  </g>
+
+  <g id="quote">
+    <rect x="24" y="118" width="210" height="104" rx="18" class="input"/>
+    <text class="message" x="129" y="177">Quote for 20?</text>
+    <path class="arrow" stroke="#82baff" d="M244 170H274 M261 160L274 170L261 180"/>
+    <rect x="286" y="118" width="208" height="104" rx="18" fill="#1c2b40" stroke="#629de4" stroke-width="2.3"/>
+    <text class="actor" x="390" y="164">Sales bot</text>
+    <text class="letter" x="390" y="196" style="fill:#92c6ff">Claims A</text>
+    <path class="arrow" stroke="#82baff" d="M536 170H506 M519 160L506 170L519 180"/>
+    <rect x="546" y="118" width="210" height="104" rx="18" class="input"/>
+    <text class="message" x="651" y="177">50 units?</text>
+  </g>
+
+  <g id="job">
+    <rect x="24" y="244" width="210" height="104" rx="18" class="input"/>
+    <text class="message" x="129" y="303">Any openings?</text>
+    <path class="arrow" stroke="#c5a5ff" d="M244 296H274 M261 286L274 296L261 306"/>
+    <rect x="286" y="244" width="208" height="104" rx="18" fill="#2c233f" stroke="#a688df" stroke-width="2.3"/>
+    <text class="actor" x="390" y="290">Hiring bot</text>
+    <text class="letter" x="390" y="322" style="fill:#cdb4fa">Claims B</text>
+    <path class="arrow" stroke="#c5a5ff" d="M536 296H506 M519 286L506 296L519 306"/>
+    <rect x="546" y="244" width="210" height="104" rx="18" class="input"/>
+    <text class="message" x="651" y="303">My résumé</text>
+  </g>
+
+  <g id="repair">
+    <rect x="24" y="370" width="210" height="104" rx="18" class="input"/>
+    <text class="message" x="129" y="429">Broken part</text>
+    <path class="arrow" stroke="#48d988" d="M244 422H274 M261 412L274 422L261 432"/>
+    <rect x="286" y="370" width="208" height="104" rx="18" fill="#19291f" stroke="#18ac54" stroke-width="2.3"/>
+    <text class="actor" x="390" y="416">Support bot</text>
+    <text class="letter" x="390" y="448" style="fill:#36d478">Claims C</text>
+    <path class="arrow" stroke="#48d988" d="M536 422H506 M519 412L506 422L519 432"/>
+    <rect x="546" y="370" width="210" height="104" rx="18" class="input"/>
+    <text class="message" x="651" y="429">Photo attached</text>
+  </g>
+
+  <path d="M24 500H756" stroke="#363636"/>
+  <g id="existing-claim">
+    <text class="heading" x="24" y="544">What if the buyer asks about a job in A?</text>
+    <text class="note" x="24" y="583">Sales still owns A. It can ask Hiring for help or transfer the thread.</text>
+  </g>
+</svg>

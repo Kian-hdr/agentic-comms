@@ -16,6 +16,12 @@ sensitive topics, escalation boundaries and optional summaries. Offer a short
 starter set based on relevant memory. Show why each proposed rule fits, using a
 fictional case. Use the policy interview if context is incomplete.
 
+Ask if I want to use my own writing style. If I do, follow roles/voice/README.md.
+Reuse a selected private PERSONA.md or ask which outgoing examples I authorize.
+Keep each audience separate. Never import entire private chats into the template.
+For Grok Bot use an approved private copy or skill and verify the routine can
+read the selected voice. Profile access alone grants no sending authority.
+
 Install the knowledge bundle in a private workspace. Create private role files,
 rules and voice profiles outside the repository. Follow costs/README.md and the
 selected channel guides. Explain required subscriptions and usage costs before

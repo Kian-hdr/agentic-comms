@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="744" viewBox="0 0 760 744" role="img" aria-labelledby="title description">
+  <title id="title">One discount decision pauses one conversation</title>
+  <desc id="description">Sales can offer up to 5%. When a buyer asks for 10%, Sales asks the owner once. A follow-up updates the same case while other customers keep getting replies. The owner approves this order only. Sales rechecks the order and thread before replying.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f2f2 }
+    .heading { font-size: 26px; font-weight: 650 }
+    .actor { font-size: 25px; font-weight: 600; text-anchor: middle }
+    .message { font-size: 23px; font-weight: 500; text-anchor: middle }
+    .note { font-size: 22px; fill: #d3d8df }
+    .bot { fill: #19291f; stroke: #18ac54; stroke-width: 2.4 }
+    .person { fill: #2e2618; stroke: #e4ab4a; stroke-width: 2.4 }
+    .thread { fill: #222629; stroke: #72849d; stroke-width: 2.4 }
+    .amber { fill: #ffc868 }
+    .green { fill: #36d478 }
+    .ask { stroke: #e4ab4a; stroke-width: 4; fill: none }
+    .send { stroke: #20b55b; stroke-width: 4; fill: none }
+  </style>
+  <rect x="1" y="1" width="758" height="742" rx="18" fill="#191919" stroke="#303030"/>
+
+  <g id="request">
+    <text class="heading" x="26" y="46">A buyer asks for 10%. Sales can offer 5%.</text>
+    <rect class="bot" x="28" y="78" width="188" height="144" rx="18"/>
+    <rect class="person" x="544" y="78" width="188" height="144" rx="18"/>
+    <text class="actor" x="122" y="159">Sales bot</text>
+    <text class="actor" x="638" y="159">Owner</text>
+    <text class="message amber" x="380" y="126">Allow 10% this once?</text>
+    <path class="ask" d="M230 145H530 M513 133L530 145L513 157"/>
+    <text class="message" x="380" y="189">One private request</text>
+  </g>
+
+  <path d="M26 256H734" stroke="#444"/>
+  <g id="pending">
+    <text class="heading" x="26" y="304">While the owner decides</text>
+    <rect class="thread" x="28" y="330" width="188" height="72" rx="15"/>
+    <text class="actor" x="122" y="374">Thread A</text>
+    <text class="note" x="243" y="359">“Any news?” updates the existing case.</text>
+    <text class="note amber" x="243" y="389">No second alert.</text>
+    <rect class="bot" x="28" y="418" width="188" height="72" rx="15"/>
+    <text class="actor" x="122" y="462">Thread B</text>
+    <text class="note" x="243" y="447">Another buyer asks about opening hours.</text>
+    <text class="note green" x="243" y="477">Sales replies immediately.</text>
+  </g>
+
+  <path d="M26 522H734" stroke="#444"/>
+  <g id="resume">
+    <text class="heading" x="26" y="570">The owner approves 10% for this order only.</text>
+    <rect class="bot" x="28" y="597" width="188" height="112" rx="18"/>
+    <rect class="bot" x="544" y="597" width="188" height="112" rx="18"/>
+    <text class="actor" x="122" y="662">Sales bot</text>
+    <text class="actor" x="638" y="662">Buyer A</text>
+    <text class="message" x="380" y="633">Recheck order and chat</text>
+    <path class="send" d="M230 651H530 M513 639L530 651L513 663"/>
+    <text class="message green" x="380" y="695">Confirm 10% off</text>
+  </g>
+</svg>

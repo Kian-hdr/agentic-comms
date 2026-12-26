@@ -2,6 +2,10 @@
 
 Use fictional events for documentation, tests and screenshots. Keep live routing, secrets, memory, receipts, provider dashboards, raw webhook bodies and personal writing outside this checkout. A private fork can later become public. Inspect its history as well as the latest files.
 
+## Keep the guides readable
+
+Keep examples, policies and troubleshooting steps visible in the page. Use plain headings for each example. For a comparison that needs fixed spacing or a clear direction, follow [the polling and webhook drawing](assets/polling_vs_webhook.svg). Use editable SVG text and paths, a short title, a descriptive alternative and fictional details. Mermaid works well for decision trees with several branches.
+
 ## Local checks
 
 Run from the root with Python 3.9+ and Node.js 22+.

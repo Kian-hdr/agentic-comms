@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="664" viewBox="0 0 760 664" role="img" aria-labelledby="title description">
+  <title id="title">Who replies to the buyer?</title>
+  <desc id="description">Sales starts as the writer. Advice from Support leaves Sales in charge. A transfer makes Support the sole writer. When a human takes over, only that person can reply until they release the thread.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f2f2 }
+    .heading { font-size: 26px; font-weight: 650 }
+    .actor { font-size: 25px; font-weight: 600; text-anchor: middle }
+    .message { font-size: 23px; font-weight: 550; text-anchor: middle }
+    .note { font-size: 22px; fill: #c7cbd0 }
+    .line { fill: none; stroke-width: 4 }
+    .sales { fill: #222b38; stroke: #829dc2; stroke-width: 2.4 }
+    .support { fill: #19291f; stroke: #18ac54; stroke-width: 2.4 }
+    .person { fill: #2e2618; stroke: #e4ab4a; stroke-width: 2.4 }
+    .buyer { fill: #222629; stroke: #72849d; stroke-width: 2.4 }
+  </style>
+  <rect x="1" y="1" width="758" height="662" rx="18" fill="#191919" stroke="#303030"/>
+
+  <g id="advice">
+    <text class="heading" x="26" y="45">Advice</text>
+    <text class="note" x="26" y="80">Support checks the warranty privately. Sales keeps the thread.</text>
+    <rect class="sales" x="28" y="105" width="192" height="92" rx="16"/>
+    <text class="actor" x="124" y="160">Sales bot</text>
+    <text class="message" x="380" y="141" style="fill:#b0cef5">Covered for one year</text>
+    <path class="line" stroke="#829dc2" d="M234 159H526 M508 147L526 159L508 171"/>
+    <rect class="buyer" x="540" y="105" width="192" height="92" rx="16"/>
+    <text class="actor" x="636" y="160">Buyer</text>
+  </g>
+
+  <path d="M26 223H734" stroke="#444"/>
+  <g id="transfer">
+    <text class="heading" x="26" y="267">Transfer</text>
+    <text class="note" x="26" y="302">Support takes the repair case. Sales loses permission to send.</text>
+    <rect class="support" x="28" y="327" width="192" height="92" rx="16"/>
+    <text class="actor" x="124" y="382">Support bot</text>
+    <text class="message" x="380" y="363" style="fill:#36d478">Repair booked</text>
+    <path class="line" stroke="#20b55b" d="M234 381H526 M508 369L526 381L508 393"/>
+    <rect class="buyer" x="540" y="327" width="192" height="92" rx="16"/>
+    <text class="actor" x="636" y="382">Buyer</text>
+  </g>
+
+  <path d="M26 445H734" stroke="#444"/>
+  <g id="takeover">
+    <text class="heading" x="26" y="489">Human takeover</text>
+    <text class="note" x="26" y="524">Both bots pause on this thread until the person releases it.</text>
+    <rect class="person" x="28" y="549" width="192" height="92" rx="16"/>
+    <text class="actor" x="124" y="604">Human</text>
+    <text class="message" x="380" y="585" style="fill:#ffc868">I’ll handle this.</text>
+    <path class="line" stroke="#e4ab4a" d="M234 603H526 M508 591L526 603L508 615"/>
+    <rect class="buyer" x="540" y="549" width="192" height="92" rx="16"/>
+    <text class="actor" x="636" y="604">Buyer</text>
+  </g>
+</svg>

@@ -34,33 +34,21 @@ If your runtime uses SOUL.md, character.md or profile.md, map the persona into i
 
 These four excerpts are ready to adapt for a fictional shop. Give each channel a separate account binding. Have the startup agent replace placeholders using the operator’s answers and private notes before enabling live traffic.
 
-<details>
-<summary>AGENTS.md · role and authority</summary>
+### `AGENTS.md` · role and authority
 
 > I handle incoming Harbor order questions. I may answer from the published policy, check an order using the verified account and ask for clarification. I may give the published discount within the approved limit to an eligible buyer. I cannot promise an exception. The sales bot owns wholesale quotes. The human owner decides binding exceptions. I honor opt-outs and handovers immediately.
 
-</details>
-
-<details>
-<summary>Routine.md · event and recovery</summary>
+### `Routine.md` · event and recovery
 
 > Wake only for my assigned message references. Confirm the account, retrieve the current conversation and check for a prior answer. Acquire the current version of the thread. Read the selected role, current policy and permitted facts. Recheck human activity and reserve a single response. Send in the original thread. Save the receipt or flag an uncertain result. Stay quiet after normal success.
 
-</details>
-
-<details>
-<summary>PERSONA.md · voice</summary>
+### `PERSONA.md` · voice
 
 > Use the sender’s language. In direct chat, lead with the practical answer and keep the first message short. Email can include hours, location and a next step in separate paragraphs. Avoid slang with first-time buyers. When someone is upset, acknowledge the specific problem before offering the remedy.
 
-</details>
-
-<details>
-<summary>Sources.md · audience and scope</summary>
+### `Sources.md` · audience and scope
 
 > Read the current approved calendar for the selected branch and the current returns guide. Only the verified buyer may receive that buyer’s order status. Share only public details in group chats. Use the effective edition of each note. Consult the inventory bot if the order state differs from the saved estimate.
-
-</details>
 
 ## Choose a starting role
 
@@ -73,6 +61,8 @@ These four excerpts are ready to adapt for a fictional shop. Give each channel a
 | Specialist | Answer the owning bot’s narrow question from approved sources | Return the evidence and leave dispatch to the owner |
 
 ## Learn a voice from selected conversations
+
+[Create a private PERSONA.md from WhatsApp](voice/README.md). The guide includes the exact MCP calls, a copyable prompt, an example file and Grok Bot setup.
 
 1. Ask the user which private chats the agent may learn from, who wrote each message, and which audiences must stay separate. Use only the owner’s authorized outgoing writing. Prefer a few representative examples across situations. Skip quoted history, forwarded text, signatures and personal facts.
 2. Summarize features such as typical sentence length, contractions, languages, greeting frequency, directness, emoji usage and whether the user usually signs off. Record a different pattern for close friends, colleagues and first-time contacts when justified.
@@ -93,7 +83,6 @@ Sales owns thread A. A customer switches from pricing to a broken part. In both 
 
 **Ask for advice.** Sales needs one fact to finish the purchase conversation. Support returns the fact privately. The next customer message still belongs to Sales.
 
-
 ```mermaid
 sequenceDiagram
     participant C as Buyer
@@ -108,7 +97,6 @@ sequenceDiagram
 ```
 
 **Transfer the conversation.** The customer needs ongoing repair help. Sales passes a short case reference and next action. Support reads the original thread and checks the new ownership version. Subsequent repair messages go directly to Support.
-
 
 ```mermaid
 sequenceDiagram

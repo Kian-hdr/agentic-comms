@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="738" viewBox="0 0 780 738" role="img" aria-labelledby="title description">
+  <title id="title">Sales keeps thread A between runs</title>
+  <desc id="description">A buyer asks for a quote for 20 units. Sales claims A and replies. The run ends but the shared store keeps the claim. When the buyer asks about 50 units, Sales wakes again. Sales reserves the reply and a duplicate attempt stops.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f2f2 }
+    .heading { font-size: 23px; font-weight: 650 }
+    .actor { font-size: 25px; font-weight: 600; text-anchor: middle }
+    .message { font-size: 22px; font-weight: 500; text-anchor: middle }
+    .action { font-size: 19px; text-anchor: middle; fill: #c4cbd3 }
+    .note { font-size: 21px; font-weight: 550; fill: #f2f2f2; text-anchor: middle }
+    .buyer { fill: #222629; stroke: #72849d; stroke-width: 2.3 }
+    .sales { fill: #1c2b40; stroke: #629de4; stroke-width: 2.3 }
+    .ask { stroke: #8296b1; stroke-width: 3.4; fill: none }
+    .reply { stroke: #20b55b; stroke-width: 4.5; fill: none }
+    .event { fill: #36d478; font-weight: 600 }
+  </style>
+  <rect x="1" y="1" width="778" height="736" rx="18" fill="#191919" stroke="#303030"/>
+
+  <g id="first-run">
+    <text class="heading" x="24" y="44">First message in thread A</text>
+    <rect class="buyer" x="28" y="71" width="204" height="140" rx="18"/>
+    <rect class="sales" x="548" y="71" width="204" height="140" rx="18"/>
+    <text class="actor" x="130" y="149">Buyer</text>
+    <text class="actor" x="650" y="136">Sales bot</text>
+    <text class="action" x="650" y="165">Claims A</text>
+    <text class="message" x="390" y="108">How much for 20?</text>
+    <path class="ask" d="M246 120H534 M520 110L534 120L520 130"/>
+    <text class="message event" x="390" y="163">Quote for 20</text>
+    <path class="reply" d="M534 176H246 M263 165L246 176L263 187"/>
+  </g>
+
+  <g id="stored-claim">
+    <path d="M24 243H756 M24 311H756" stroke="#363636"/>
+    <text class="note" x="390" y="284">The run ends. The router remembers that Sales owns A.</text>
+  </g>
+
+  <g id="second-run">
+    <text class="heading" x="24" y="358">Next message in thread A</text>
+    <rect class="buyer" x="28" y="385" width="204" height="140" rx="18"/>
+    <rect class="sales" x="548" y="385" width="204" height="140" rx="18"/>
+    <text class="actor" x="130" y="463">Buyer</text>
+    <text class="actor" x="650" y="450">Sales bot</text>
+    <text class="action" x="650" y="479">Resumes A</text>
+    <text class="message" x="390" y="422">What about 50?</text>
+    <path class="ask" d="M246 434H534 M520 424L534 434L520 444"/>
+    <text class="message event" x="390" y="477">Updated quote for 50</text>
+    <path class="reply" d="M534 490H246 M263 479L246 490L263 501"/>
+  </g>
+
+  <path d="M24 557H756" stroke="#363636"/>
+  <g id="reply-reservation">
+    <text class="heading" x="24" y="601">What if the follow-up wakes two bots?</text>
+    <rect x="28" y="626" width="352" height="82" rx="15" fill="#19291f" stroke="#18ac54" stroke-width="2.3"/>
+    <text class="message event" x="204" y="660">Sales reserves the reply</text>
+    <text class="action" x="204" y="688">Sends once</text>
+    <rect class="buyer" x="400" y="626" width="352" height="82" rx="15"/>
+    <text class="message" x="576" y="660">Another bot sees the claim</text>
+    <text class="action" x="576" y="688">Stops before sending</text>
+  </g>
+</svg>

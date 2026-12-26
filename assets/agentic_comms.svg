@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="82" viewBox="0 0 96 96" role="img" aria-labelledby="name">
+  <title id="name">Agentic Comms</title>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="#191919" stroke="#42474d" stroke-width="2"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 33H71Q82 33 82 44V60Q82 71 71 71V81L57 71H37Q26 71 26 60V44Q26 33 37 33Z" fill="#19c567"/>
+    <path d="M24 17H56Q67 17 67 28V46Q67 57 56 57H37L22 68V57Q12 56 12 46V28Q12 17 24 17Z" fill="#242b33" stroke="#191919" stroke-width="9"/>
+    <path d="M24 17H56Q67 17 67 28V46Q67 57 56 57H37L22 68V57Q12 56 12 46V28Q12 17 24 17Z" fill="none" stroke="#9bb2cb" stroke-width="3"/>
+  </g>
+  <g fill="#f3f6fa">
+    <circle cx="27" cy="37" r="3.6"/>
+    <circle cx="39.5" cy="37" r="3.6"/>
+    <circle cx="52" cy="37" r="3.6"/>
+  </g>
+</svg>

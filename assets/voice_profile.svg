@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="603" viewBox="0 0 780 603" role="img" aria-labelledby="name detail">
+  <title id="name">One voice, two different answers</title>
+  <desc id="detail">A private profile describes the owner's outgoing writing. For the question Can we do four, an available slot leads to a booking question. A confirmed booking gets a short confirmation.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f2f2; font-size: 23px }
+    .title { font-size: 25px; font-weight: 650 }
+    .caption { font-size: 20px; fill: #c1c6cb }
+    .label { font-size: 21px; font-weight: 600; text-anchor: middle }
+    .hint { fill: #36d478; font-weight: 600 }
+    .arrow { stroke: #20b55b; stroke-width: 4; fill: none }
+  </style>
+  <rect x="1" y="1" width="778" height="601" rx="18" fill="#191919" stroke="#303030"/>
+  <g id="learn">
+    <text class="title" x="26" y="46">How do you usually write?</text>
+    <rect x="28" y="78" width="212" height="106" rx="17" fill="#222629" stroke="#72849d" stroke-width="2"/>
+    <text class="label" x="134" y="125">Your outgoing</text>
+    <text class="label" x="134" y="152">messages</text>
+    <text class="label" x="390" y="117">Writing agent</text>
+    <path d="M253 136H527 M510 125L527 136L510 147" class="arrow"/>
+    <rect x="540" y="78" width="212" height="106" rx="17" fill="#19291f" stroke="#18ac54" stroke-width="2"/>
+    <text class="label hint" x="646" y="125">PERSONA.md</text>
+    <text class="label" x="646" y="152">Your voice</text>
+    <text class="caption" x="26" y="226">Answer first. Use one line. Skip the greeting in an ongoing chat.</text>
+  </g>
+  <path d="M26 257H754" stroke="#393939"/>
+  <g id="apply">
+    <text class="title" x="26" y="306">The customer asks, “Can we do four?”</text>
+    <text class="caption" x="26" y="346">Same voice, different calendar.</text>
+    <rect x="28" y="378" width="226" height="82" rx="16" fill="#222629" stroke="#72849d" stroke-width="2"/>
+    <text class="label" x="141" y="427">Slot available</text>
+    <path d="M268 419H343 M327 408L343 419L327 430" class="arrow"/>
+    <rect x="357" y="378" width="395" height="82" rx="16" fill="#19291f" stroke="#18ac54" stroke-width="2"/>
+    <text class="label" x="554" y="427">4 works. Want me to book it?</text>
+    <rect x="28" y="482" width="226" height="82" rx="16" fill="#222629" stroke="#72849d" stroke-width="2"/>
+    <text class="label" x="141" y="531">Booking confirmed</text>
+    <path d="M268 523H343 M327 512L343 523L327 534" class="arrow"/>
+    <rect x="357" y="482" width="395" height="82" rx="16" fill="#19291f" stroke="#18ac54" stroke-width="2"/>
+    <text class="label" x="554" y="531">Yep, see you at 4.</text>
+  </g>
+</svg>

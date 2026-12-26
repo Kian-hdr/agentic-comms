@@ -22,6 +22,10 @@ sequenceDiagram
     WA-->>Phone: WhatsApp reply
 ```
 
+## Choose how the bot sounds
+
+To write in your voice, pair the [read-only WhatsApp MCP and build PERSONA.md](../../roles/voice/README.md) from your own outgoing messages. Attach the approved profile to the bot that owns this inbox. The steps below connect that bot to live messages.
+
 ## Connect one session
 
 1. Choose a [WasenderAPI plan](https://wasenderapi.com/pricing/) that covers your sessions, webhooks and MCP access. Basic is the starting point for one session. Check that your account permits the intended messaging use.

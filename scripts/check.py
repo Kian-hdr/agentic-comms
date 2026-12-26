@@ -14,6 +14,8 @@ def check_links(root):
     count = 0
     for document in documents:
         body = document.read_text(encoding="utf-8")
+        if document.name == "README.md" and re.search(r"<(?:details|summary)\b", body, re.I):
+            raise ValueError(f"Keep README sections visible in {document.relative_to(root)}")
         for link in re.findall(r"\]\(([^)]+)\)", body):
             if link.startswith(("http://", "https://", "#")):
                 continue
