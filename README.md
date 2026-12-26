@@ -29,6 +29,8 @@ If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-
 
 [How it works](#how-it-works) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
 
+---
+
 ## How it works
 
 A new message wakes the bot that owns the conversation. It checks the latest chat, looks up approved facts and decides whether to answer, ask for a missing detail or bring in a person. It saves the result for the next turn.
@@ -212,6 +214,8 @@ The difference is **who can send the next message**. A specialist giving advice 
 
 [Follow a transfer](roles/README.md#passing-a-thread-to-another-bot) · [Trace an escalation and return](policies/README.md#what-the-owner-sees)
 
+---
+
 ## Why these parts work together
 
 The shop can update the calendar without touching the WhatsApp connector. It can also change the bot’s booking authority without changing pickup hours.
@@ -237,6 +241,8 @@ The shop can update the calendar without touching the WhatsApp connector. It can
 **Cloud hosting mattered too.** I wanted the bots to keep replying after I shut my laptop. Grok Bot provides a [persistent cloud computer](https://docs.grok.com/grok-bot/computer-and-apps) and [webhook triggers](https://docs.grok.com/grok-bot/routine-triggers). The tools the routine relies on also need to be reachable. For example, I can keep chat analysis local and give the cloud bot a small, approved writing profile.
 
 All three let you adjust the writing style. [Anthropic’s policy](https://www.anthropic.com/legal/aup) requires disclosure for consumer-facing bots interacting directly with external users at the start of each session or in the interface. [OpenAI’s terms](https://openai.com/policies/terms-of-use/) and [xAI’s policy](https://x.ai/legal/acceptable-use-policy) also set boundaries on misrepresenting who wrote a message.
+
+---
 
 ## Build your first inbox
 
@@ -311,6 +317,8 @@ Enable the verified writer within the live scope you authorized. Observe the fir
 Ask **“Can we do four?”** twice with the same profile. An available time can produce “4 works. Want me to book it?” A confirmed booking can produce “Yep, see you at 4.” Only the second case permits a confirmation.
 
 **Check:** A fresh session loads the right voice and preserves the facts. To [add another inbox](channels/README.md), repeat steps 1–6 with its own sender and history. [Step 7 instructions](setup/README.md#7-personalize-whatsapp-and-expand)
+
+---
 
 ## Troubleshooting and reference
 
