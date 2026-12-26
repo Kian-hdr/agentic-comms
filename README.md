@@ -8,7 +8,9 @@
 
 </div>
 
-## Copy setup prompt
+---
+
+### Copy setup prompt
 
 Copy the prompt below into **Grok Bot**, **Codex** or **Claude**.
 
@@ -31,11 +33,13 @@ If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-
 
 ---
 
-## How it works
+### How it works
 
 A new message wakes the bot that owns the conversation. It checks the latest chat, looks up approved facts and decides whether to answer, ask for a missing detail or bring in a person. It saves the result for the next turn.
 
-### How three bots share an inbox
+---
+
+#### How three bots share an inbox
 
 A buyer asks for a quote while someone applies for a job and another customer reports a broken part. Sales, Hiring and Support work in parallel. When the buyer adds “What about 50 units?”, Sales picks up where it left off.
 
@@ -43,7 +47,9 @@ A buyer asks for a quote while someone applies for a job and another customer re
 
 **A, B and C are separate threads in one account.** A follow-up goes back to its owner even when the subject changes. If the buyer asks about a job during a quote, Sales can consult Hiring or hand over the conversation.
 
-### What happens between the webhook and the reply?
+---
+
+#### What happens between the webhook and the reply?
 
 A customer asks on WhatsApp, **“Can I pick up my order on Saturday?”** WhatsApp sends a webhook with a message ID. The receiver checks whether it has seen that ID before. For a new message it wakes the assigned bot, which opens the conversation through its connector.
 
@@ -68,7 +74,7 @@ flowchart TB
 
 **MCP** (Model Context Protocol) lets the bot call tools to read the thread and send a reply. **Memory** supplies facts. **Policy** sets the bot’s authority. A [voice profile](roles/README.md) guides the phrasing. Look for [separate receipts](troubleshooting/README.md#three-receipts-answer-three-questions) when the bot wakes and when it sends.
 
-#### What the customer sees
+##### What the customer sees
 
 The shop can explain the pickup rule immediately. Booking an appointment requires an available slot and the customer’s agreement.
 
@@ -81,7 +87,9 @@ The shop can explain the pickup rule immediately. Booking an appointment require
 | Reply | “Saturday pickup at Harbor is by appointment. What time would suit you?” |
 | Verification | The bot checks the sent record and saves the receipt. Booking still requires a confirmed slot. |
 
-### How a bot claims a thread
+---
+
+#### How a bot claims a thread
 
 The router checks **channel + connected account + thread ID** before it considers the topic. For a new thread it picks a role. For a follow-up it returns to the previous owner. The bot can finish a run and go idle while its claim stays in the shared store.
 
@@ -89,7 +97,9 @@ The router checks **channel + connected account + thread ID** before it consider
 
 **What if two bots race for A?** Both can see the same event. Only one claim succeeds. The other bot stops before dispatch. The winner still reserves the individual reply, because even a single bot can be woken twice. [See the race and handoff](architecture/README.md#two-bots-claim-the-same-thread)
 
-### Webhook or schedule?
+---
+
+#### Webhook or schedule?
 
 With **polling**, the agent asks the server for updates at regular intervals. With a **webhook**, the server notifies the agent when a message arrives.
 
@@ -108,7 +118,7 @@ The clock measures time until the agent can start. Provider delivery, model work
 | 10:02 · “I need 50.” | Sales continues with the quantity | Waits three minutes |
 | 10:05 | Idle if caught up | Reads both messages together |
 
-##### How much AI work does that save?
+###### How much AI work does that save?
 
 For **20 eligible messages a day over 30 days**, a five-minute model check starts 8,640 runs. Waking once per message starts 600. That saves **8,040 starts, or 93.1%**, before counting the cost of the actual replies.
 
@@ -116,7 +126,9 @@ For **20 eligible messages a day over 30 days**, a five-minute model check start
 
 A lightweight timer can check for missed events without calling the model. Keep that recovery path for dropped notifications. A scheduled digest can summarize completed work on request. Neither needs to run an inbox agent on an empty thread. [Adjust the inputs](costs/README.md) · [See how recovery works](architecture/README.md#recover-a-missing-event)
 
-### How an agent answers from Isolinear Memory
+---
+
+#### How an agent answers from Isolinear Memory
 
 A buyer asks on WhatsApp, **“When can I pick up the 50 kits, and what price did we agree on?”** The answer is missing from the chat. The Sales bot checks who’s in the conversation, finds the approved pickup rule and the buyer’s current quote, then replies directly.
 
@@ -136,7 +148,7 @@ That fictional reply combines two sources. With the right permissions in place, 
 
 </div>
 
-#### Who can see which facts?
+##### Who can see which facts?
 
 In this example, the owner stores approved notes in **Google Drive** and connects Isolinear Memory through **MCP**. Before searching, the agent checks the sender’s identity and the clearance of everyone who can read the reply. A group can receive only the facts every member is allowed to see.
 
@@ -146,7 +158,7 @@ In this example, the owner stores approved notes in **Google Drive** and connect
 | The agreed price for 50 kits | Restricted to the verified buyer and their purchasing team | Include it in a private reply to that buyer. Omit it when an unverified guest joins the chat. |
 | The shop’s cost and margin | Internal finance team | Keep both out of the buyer’s reply, including totals that would reveal them. |
 
-#### What if the buyer asks for a file?
+##### What if the buyer asks for a file?
 
 If the buyer follows up with **“Can you make that a PDF for purchasing?”**, Sales can turn the same approved facts into a one-page quote and attach it to the conversation.
 
@@ -162,7 +174,9 @@ If the buyer follows up with **“Can you make that a PDF for purchasing?”**, 
 
 [Isolinear’s read-only MCP tools](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) retrieve the facts. Your [communication policy](policies/README.md) determines what each person may receive. The agent uses separately authorized tools to [create and deliver the requested file](memory/README.md#creating-a-document-for-a-customer).
 
-### When does a human step in?
+---
+
+#### When does a human step in?
 
 A customer asks for a discount. Sales has a **5% limit** in the [fictional policy](sandbox/policy.json). The bot can use approved facts, ask the sender for missing information, or get help from another bot. A person sees only a decision that needs their authority or a case the bots cannot resolve.
 
@@ -189,13 +203,13 @@ flowchart TD
 
 The owner gets a specific question: **“This order qualifies for 5%. The buyer asked for 10%. May I make a one-time exception?”** Other threads continue. The owner’s answer applies to this case unless they explicitly change the standing policy.
 
-#### What happens while the owner decides?
+##### What happens while the owner decides?
 
 ![A one-time exception pauses only thread A. Sales checks the latest messages once the owner decides.](assets/owner_decision.svg)
 
 Sales can continue if the order still qualifies and nobody has already replied. An owner who takes over the conversation must release it before the bot can resume. [See the alternative outcomes](policies/README.md#after-the-human-responds).
 
-#### How the hiring bot answers a job inquiry
+##### How the hiring bot answers a job inquiry
 
 | What the bot knows | What it does |
 |---|---|
@@ -206,7 +220,9 @@ Sales can continue if the order still qualifies and nobody has already replied. 
 
 Change the role, evidence or authority in the [policy interview](policies/README.md). Try the result with [fictional messages](sandbox/README.md).
 
-### Advice, transfer or human takeover?
+---
+
+#### Advice, transfer or human takeover?
 
 The difference is **who can send the next message**. A specialist giving advice leaves the existing bot in charge. A transfer changes the writer. A person taking over pauses automated replies for that conversation.
 
@@ -216,7 +232,7 @@ The difference is **who can send the next message**. A specialist giving advice 
 
 ---
 
-## Why these parts work together
+### Why these parts work together
 
 The shop can update the calendar without touching the WhatsApp connector. It can also change the bot’s booking authority without changing pickup hours.
 
@@ -228,7 +244,9 @@ The shop can update the calendar without touching the WhatsApp connector. It can
 | A customer asks for an exception | [Delegated limits](#when-does-a-human-step-in) | The bot sends one precise question to the owner and keeps other threads moving. |
 | An inbox should run overnight | [Hosted runtime](#why-i-chose-grok-bot) | The receiver, tools and agent can stay available when your computer sleeps. |
 
-### Why I chose Grok Bot
+---
+
+#### Why I chose Grok Bot
 
 **Grok sounded the most like me.** I wanted the bot to match the way I already write on WhatsApp. In a short exchange, an extra greeting or a formal sign-off was enough to make a reply sound wrong to me.
 
@@ -244,13 +262,15 @@ All three let you adjust the writing style. [Anthropic’s policy](https://www.a
 
 ---
 
-## Build your first inbox
+### Build your first inbox
 
 Start with **one account, one bot and one kind of question**. This tutorial follows the same WhatsApp pickup request. If you pasted the [setup prompt](#copy-setup-prompt), use each check to follow your agent’s progress. To do the work yourself, follow the [detailed setup guide](setup/README.md).
 
 Use **steps 1–3** to learn offline, **steps 4–6** to connect and verify a live sender, and **step 7** to personalize or expand. The repository provides instructions, sample data and a [reference receiver](relay/README.md). Live operation requires your own connected accounts.
 
-### 1. Pick one inbox and a budget
+---
+
+#### 1. Pick one inbox and a budget
 
 Choose **sandbox** to try steps 1–3 offline with fictional messages. Choose **live** to continue through the first authorized reply. For a live pilot, check who already answers that inbox and confirm the provider plan supports incoming events and replies before subscribing.
 
@@ -264,7 +284,9 @@ The [three-channel example](costs/README.md) costs **$46 per month on average**,
 
 **Check:** You know which mode you chose. A live inbox also has a named owner, a single sender and a budget. [Step 1 instructions](setup/README.md#1-pick-one-inbox-and-a-budget)
 
-### 2. Prepare a private workspace
+---
+
+#### 2. Prepare a private workspace
 
 Reuse your agent’s checkout or [create a private copy from the template](https://github.com/Kian-hdr/agentic-comms/generate). Open the copy in the agent’s workspace. Keep customer records and credentials outside the checkout.
 
@@ -276,7 +298,9 @@ python3 sandbox/demo.py
 
 **Check:** The demo prints a reply for Friday pickup and escalates the 10% discount request. The next step explains the difference. [Step 2 instructions](setup/README.md#2-prepare-a-private-workspace)
 
-### 3. Define what the bot may decide
+---
+
+#### 3. Define what the bot may decide
 
 Give the shop bot one [role](roles/README.md), a source for the pickup hours and a person to ask about exceptions. A [memory note](memory/README.md) tells it when Harbor opens. The [policy](policies/README.md) tells it whether it may promise a slot.
 
@@ -288,13 +312,17 @@ Give the shop bot one [role](roles/README.md), a source for the pickup hours and
 
 **Check:** You can explain who may answer, which fact is missing and which decision belongs to a person. [Try changing the limit](sandbox/README.md) and rerun the demo. **Stop here for sandbox mode.** [Step 3 instructions](setup/README.md#3-define-what-the-bot-may-decide)
 
-### 4. Set up one runtime
+---
+
+#### 4. Set up one runtime
 
 Choose where the bot runs. In Grok Bot, save the role, install the policy skill and prepare a webhook routine. With Codex or Claude, assign a running process to receive events and call the configured tools. Keep dispatch paused for the new route while you bind the account.
 
 **Check:** The saved role, rules and trigger are still there when you reopen the bot. Leave the new sender paused for the account check. [Step 4 instructions](setup/README.md#4-set-up-one-runtime)
 
-### 5. Connect the selected account
+---
+
+#### 5. Connect the selected account
 
 Open the guide for your pilot. [WhatsApp](channels/whatsapp/README.md) and [LinkedIn](channels/linkedin/README.md) both use a receiver. [Email](channels/email/README.md) can use a native trigger or a mailbox adapter. Confirm the sending identity and tool permissions before enabling the inbound subscription.
 
@@ -302,13 +330,17 @@ For dashboard steps such as linking an account or configuring a webhook, use [Op
 
 **Check:** The tools read the intended thread, the trigger points to the assigned routine and only one writer can send. If a bot already handles that account, keep it as the writer. [Step 5 instructions](setup/README.md#5-connect-the-selected-account)
 
-### 6. Verify one real reply
+---
+
+#### 6. Verify one real reply
 
 Enable the verified writer within the live scope you authorized. Observe the first eligible inbound message or use a conversation you control. Match its ID to the run and the sent item. [Trace the three receipts](troubleshooting/README.md#three-receipts-answer-three-questions).
 
 **Check:** Look for one reply in the correct thread. A webhook acknowledgment alone proves only that the receiver accepted a request. If the send is uncertain, check history before retrying. [Pause or resume the account](setup/README.md#pause-and-resume) if the writer needs attention. [Step 6 instructions](setup/README.md#6-verify-one-real-reply)
 
-### 7. Personalize WhatsApp and expand
+---
+
+#### 7. Personalize WhatsApp and expand
 
 **Optional voice setup.** Once WhatsApp can read and reply in the same chat, [build a private voice profile](roles/voice/README.md) from approved examples you wrote. For email or LinkedIn, use a writing guide for that audience.
 
@@ -320,7 +352,7 @@ Ask **“Can we do four?”** twice with the same profile. An available time can
 
 ---
 
-## Troubleshooting and reference
+### Troubleshooting and reference
 
 | Situation | Visual guide |
 |---|---|
@@ -332,7 +364,9 @@ Ask **“Can we do four?”** twice with the same profile. An available time can
 | The customer asks for a callback on Friday | [When to use a timer](architecture/README.md#choose-the-right-trigger-for-each-job) |
 | You want your bots to sound like you | [How a private voice profile works](memory/README.md#teach-the-bot-a-voice) |
 
-### What you can run locally
+---
+
+#### What you can run locally
 
 Use Python 3.9+ and Node.js 22+ from the repository root. Use these checks for the installed memory bundle, local documentation links, relay events and thread ownership.
 
@@ -343,7 +377,9 @@ python3 -m unittest discover -s architecture
 
 [Reference Worker](relay/README.md) · [Agent memory index](INDEX.md) · [Policy skill](skills/communication-policy/SKILL.md) · [Testing and contributions](CONTRIBUTING.md)
 
-## License
+---
+
+### License
 
 The [Star View galaxy](https://github.com/Kian-hdr/star-view/blob/main/docs/screenshots/Galaxy.webp) comes from the [Star View project](https://github.com/Kian-hdr/star-view/blob/main/LICENSE). Its upstream credits and MIT notices apply.
 
