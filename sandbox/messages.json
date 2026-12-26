@@ -1,0 +1,93 @@
+[
+  {
+    "channel": "whatsapp",
+    "account": "shop",
+    "message": "sample-0",
+    "question": "When can I collect on Friday?",
+    "topic": "pickup"
+  },
+  {
+    "channel": "linkedin",
+    "account": "shop",
+    "message": "sample-1",
+    "question": "What are your costs?",
+    "topic": "margin"
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-2",
+    "question": "Can I get 10% off?",
+    "topic": "discount",
+    "percent": 10,
+    "eligible": true
+  },
+  {
+    "channel": "whatsapp",
+    "account": "shop",
+    "message": "sample-3",
+    "question": "Can you give me a discount?",
+    "topic": "discount"
+  },
+  {
+    "channel": "linkedin",
+    "account": "shop",
+    "message": "sample-4",
+    "question": "Any design jobs?",
+    "topic": "hiring",
+    "job": "design"
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-5",
+    "question": "Do you need a diver?",
+    "topic": "hiring",
+    "job": "diver"
+  },
+  {
+    "channel": "whatsapp",
+    "account": "shop",
+    "message": "sample-6",
+    "question": "Can I apply for a repair job?",
+    "topic": "hiring",
+    "job": "repair"
+  },
+  {
+    "channel": "linkedin",
+    "account": "shop",
+    "message": "sample-7",
+    "question": "Can I return this?",
+    "topic": "warranty"
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-8",
+    "question": "Stop contacting me",
+    "topic": "pickup",
+    "stop": true
+  },
+  {
+    "channel": "whatsapp",
+    "account": "shop",
+    "message": "sample-9",
+    "question": "Are you answering?",
+    "topic": "pickup",
+    "human": true
+  },
+  {
+    "channel": "linkedin",
+    "account": "shop",
+    "message": "sample-10",
+    "question": "Are these old hours still valid?",
+    "topic": "old_hours"
+  },
+  {
+    "channel": "whatsapp",
+    "account": "shop",
+    "message": "sample-0",
+    "question": "When can I collect on Friday?",
+    "topic": "pickup"
+  }
+]

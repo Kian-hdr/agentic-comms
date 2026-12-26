@@ -1,0 +1,11 @@
+{
+  "catalog": {
+    "pickup": {"audience": "public", "current": true, "answer": "Our Friday pickup desk closes at 4 pm."},
+    "margin": {"audience": "internal", "current": true, "answer": "Internal costs"},
+    "old_hours": {"audience": "public", "current": false, "answer": "Previous schedule"}
+  },
+  "discount_limit": 5,
+  "open_roles": ["repair"],
+  "future_roles": ["design"],
+  "specialists": {"warranty": "service"}
+}

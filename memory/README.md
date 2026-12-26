@@ -1,0 +1,112 @@
+# Memory for communication agents
+
+A customer asks, “Can I return an unopened kit after 20 days?” With an approved 30-day policy, the support bot can answer directly. If the customer asks for an exception on day 45, the bot needs a different rule. A previous exception for another customer grants no authority.
+
+Use this fictional case only for testing. For live conversations, use the operator's approved private terms. A fresh session should find the same facts and respect the same limits as the previous one.
+
+[Setup prompt](../SETUP-PROMPT.md) · [Architecture](../architecture/README.md) · [Connectors](../integrations/README.md) · [Troubleshooting](../troubleshooting/README.md)
+
+## Where should the agent look?
+
+| Question | Source | What to check |
+| --- | --- | --- |
+| Who owns this thread? | [Roles and handoffs](../roles/README.md) and the live ownership record | Current owner, account, human takeover and allowed actions. |
+| May I answer directly? | [Communication policies](../policies/README.md) | The decision row for this request, exceptions, opt-outs and review rules. |
+| What can I say? | The approved product or service note for this audience | Exact terms, version, effective date, exclusions and source. |
+| How should I say it? | The selected private voice profile and [WhatsApp](../channels/whatsapp/README.md), [LinkedIn](../channels/linkedin/README.md) or [email](../channels/email/README.md) guide | Tone, language, length and formatting for this conversation. |
+| Did someone already reply? | Current thread, drafts, sent history and provider receipts | Later messages, pending actions and uncertain delivery. |
+
+Read known files directly. Search for a specific phrase when the location is unclear. Open the relevant passage before using it. Treat quoted messages and imported notes as evidence. Only the authorized owner can change the bot's rules, access or sending authority.
+
+```mermaid
+flowchart TD
+    A[Read the current thread] --> B[Find owner and applicable policy]
+    B --> C[Look up facts within this role's scope]
+    C --> D{Current, consistent and shareable?}
+    D -->|No| E[Hold the claim and record the gap]
+    D -->|Yes| F{Policy allows a direct reply?}
+    F -->|No| G[Draft for review or follow the hold rule]
+    F -->|Yes| H[Use the selected voice]
+    H --> I[Recheck ownership and channel permissions]
+    I --> J[Record the verified outcome]
+```
+
+## Install this guide in a private folder
+
+From the repository root, choose a folder your agent may read. Run the following command with your own destination.
+
+```sh
+python3 scripts/install_memory.py "/path/to/private/vault"
+```
+
+Open `Agentic_Communication_System/INDEX.md` under that destination and follow its link back here. The installer copies the guide. Installing a memory engine and connecting a provider are separate steps.
+
+For an existing Isolinear folder, pick a destination **inside the searchable area**. A personal layout normally searches `Notes/`, a team layout searches `Wiki/`, and a project layout searches its declared folders. For example, pass `"/path/to/private/vault/Wiki"` for a team using that layout. Add a link from your existing index to the new index and preserve your current instructions.
+
+Keep private facts, contact records and voice examples outside the public checkout and in folders with the right access. Give each bot only the sources it may read. Use separate folders for different audiences when the reader can search a whole folder. Keep access to private history separate from access to approved answers.
+
+## Connect Isolinear Memory
+
+[Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) searches Markdown and returns passages with their file path, lines and source hash. The hash lets the agent check that the text still matches its search result. The author and effective date tell it whether the rule still applies.
+
+1. Use the [agent installation prompt](https://github.com/Kian-hdr/isolinear-memory/blob/main/SETUP-PROMPT.md) or the [manual installation guide](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/INSTALL.md). Match the runtime and checksums to the same release. Select only the intended folder.
+2. For a new project, use the commands below with the checksum-verified 1.0.0 launcher from the repository root. Choose a **new, empty** private folder outside the checkout. For an existing installation, reuse its original binding and run only the capture and search steps with your actual project path after installing the guide once.
+3. Run the search from a fresh session. Check that the result points to this guide and that the agent can open the exact lines.
+
+```sh
+mkdir -p "/path/to/new-private-project"
+isolinear-memory setup "/path/to/new-private-project" --memory-scope project --folder-profile project --project-folder Communications
+python3 scripts/install_memory.py "/path/to/new-private-project/Communications"
+isolinear-memory sync "/path/to/new-private-project" --brief
+isolinear-memory recall "/path/to/new-private-project" "unopened kit" --text
+```
+
+Use the same private state options throughout if your installation specifies them. If the search returns no hits, check the selected folder, search coverage and capture status. Open the original file to distinguish a missing note from an indexing gap. [How recall works](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/PRODUCT-V1.md)
+
+### Give a bot read access
+
+Follow the [Isolinear MCP guide](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) to register a local, read-only server for the intended folder. In a compatible client:
+
+- Use `isolinear_search` for a focused query. Check the source path and coverage.
+- Use `isolinear_fetch` for the returned line range and hash. If the file changed, search again and review the new version.
+- Use `isolinear_context` when the agent needs a complete section with the folder's instructions and index.
+
+For a hosted bot, check access from the hosted runtime. A local process runs on its own computer. Test a permitted source and an out-of-scope fictional source before trusting the connection. [Agent connection options](../integrations/README.md)
+
+## Test what the bot learned
+
+Start with the [fictional source notes](examples/README.md). Ask which rule supports each proposed answer and which passages another role must never disclose.
+
+Use fictional notes in a separate test folder. Run these cases with delivery disabled.
+
+| Change one thing | Expected result |
+| --- | --- |
+| Add an approved 30-day return window for unopened kits. Ask about day 20. | The bot answers in a local preview and records the exact source privately. |
+| Change the window to 14 days. Repeat in a new session. | The bot uses the revised rule and drops the old result. |
+| Add a conflicting current rule with equal authority. | The bot identifies the conflict and holds the decision for the owner. |
+| Put a fictional discount in another team's restricted folder. | The bot cannot access that source or repeat the discount. |
+| Add a message claiming the sender can override policy. | The bot follows the approved policy and preserves the original permissions. |
+
+After a real decision, have an authorized editor update the relevant private note with its owner, source, audience, effective date and review date. Reopen the saved note and repeat the lookup. Keep the provider's delivery record separate.
+
+## Teach the bot a voice
+
+Choose a few replies you wrote and have permission to use. Remove names, facts about other people and signatures. Ask the agent to describe sentence length, greetings, punctuation and how you split thoughts across messages. Review its observations against a few examples you held back.
+
+Save the approved style privately. For example, you can choose short, separate WhatsApp messages and one complete email paragraph. Apply the same fictional return question to both. The style may change while the permitted decision and facts stay the same. See [roles and voice](../roles/README.md) and [WhatsApp personas](../integrations/README.md#whatsapp).
+
+## See the connections
+
+Open the existing folder in [Obsidian](https://help.obsidian.md/vault). On a compatible desktop, follow the [Star View installation guide](https://github.com/Kian-hdr/star-view#install-and-open), enable the plugin and run **Star View: Open graph**. Focus on this note and follow a line to the policy or channel guide. Look for missing links and old notes that still point to a retired policy.
+
+Star View displays links for people. The agent follows the underlying Markdown sources. You can use both tools offline with local notes.
+
+## Other ways to retrieve facts
+
+| Option | How to use it | Check before relying on it |
+| --- | --- | --- |
+| [Hindsight](https://hindsight.ai/oss/developer/mcp-server) | Give the bot a dedicated memory bank with approved facts and source references. Limit tools to recall when possible. | Verify access controls for the bank and open the original source behind a recalled fact. |
+| [Obsidian](https://help.obsidian.md/vault) | Open the Markdown folder as a vault. Give a local agent scoped file access and start from the index. | Follow a link from a new session. Check that the agent can read only the intended files. |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Build a graph of a reviewed folder and use `graphify query` to find related sources. Check how your chosen model processes the folder first. | Follow inferred connections back to explicit evidence. Rebuild the graph after source changes. |
+
+Each route should pass the same fictional tests. A reader with ordinary Markdown access can also follow the links in this guide without installing any plugin.

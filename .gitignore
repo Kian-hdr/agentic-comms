@@ -1,0 +1,14 @@
+# Private configurations and local build files
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+private/
+*.sqlite*
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.wrangler*
+*.pem
+*.key
