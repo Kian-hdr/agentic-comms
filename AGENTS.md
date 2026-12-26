@@ -5,7 +5,7 @@ Read [the startup prompt](SETUP-PROMPT.md) on installation. For an existing depl
 | Task | Read next |
 |---|---|
 | Install, resume or diagnose | [Setup](setup/README.md), [costs](costs/README.md), [troubleshooting](troubleshooting/README.md) |
-| Set up a personal voice | [Build PERSONA.md](roles/voice/README.md) using only owner-authorized examples. Keep profiles private and verify the intended audience. |
+| Set up a personal voice | After WhatsApp read and reply are verified, [build PERSONA.md](roles/voice/README.md) from approved examples accessible through that connection. Keep the profile private. |
 | Answer from memory | [Check recipient clearance](memory/README.md#google-drive-and-recipient-clearance) before retrieval. Reply directly by default. When a file is requested, [create it in the requested format](memory/README.md#creating-a-document-for-a-customer) and verify access before sending. |
 | Bind an account | [Channels](channels/README.md), the selected channel guide, [relay](relay/README.md) |
 | Handle a message | [Ownership](architecture/README.md), [policy](policies/README.md), [role](roles/README.md), the matching channel and private facts |

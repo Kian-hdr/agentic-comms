@@ -45,7 +45,7 @@ A webhook tells the receiver that something happened. A connector lets a bot rea
 
 ## Set up the channel you use
 
-- **WhatsApp.** Use [WasenderAPI](../channels/whatsapp/README.md) for the webhook and reply tools. Give the assigned bot a private [writing profile](../roles/voice/README.md) if you want it to match your tone.
+- **WhatsApp.** Use [WasenderAPI](../channels/whatsapp/README.md) for the webhook and reply tools. After confirming it reads messages and replies in the same chat, [build a writing profile](../roles/voice/README.md) from your own outgoing examples the connection can read.
 - **LinkedIn.** Use [ConnectSafely](../channels/linkedin/README.md) for message notifications and same-thread replies.
 - **Email.** Use the [Gmail connector or push guide](../channels/email/README.md) and check the intended mailbox and sender.
 

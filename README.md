@@ -18,7 +18,8 @@ github.com/Kian-hdr/agentic-comms
 
 Read and follow SETUP-PROMPT.md.
 Ask which channels to connect.
-Offer to learn my writing style.
+Once WhatsApp can read and reply,
+offer to learn my writing style.
 Offer Isolinear Memory setup.
 Reply automatically within my rules.
 Keep chats and secrets private.
@@ -56,13 +57,13 @@ All three let you adjust the writing style. [Anthropic’s policy](https://www.a
 
 ### Create your own PERSONA.md from WhatsApp
 
-Give a writing agent a few examples of replies you personally wrote on WhatsApp. It can turn them into a private **`PERSONA.md`** with rules for greetings, language, sentence length and how you say yes or no. Then give the approved profile to the bot that owns your [WasenderAPI inbox](channels/whatsapp/README.md).
+First [connect WhatsApp](channels/whatsapp/README.md) and verify that the bot can read a test conversation and reply in it. Then let it read approved examples of your own outgoing messages through the same connection. It can turn those examples into a private **`PERSONA.md`** with rules for greetings, language, sentence length and how you say yes or no.
 
 ![One customer question gets a different reply depending on the calendar. The writing profile stays the same.](assets/voice_profile.svg)
 
 Try all three agents with the same profile and the same question: **“Can we do four?”** If the slot is open, a good answer might be “4 works. Want me to book it?” Once the booking is confirmed, “Yep, see you at 4” fits. The tone stays familiar, and the promise follows the facts.
 
-[Generate your voice profile with one prompt](roles/voice/README.md) · [Connect the live WhatsApp inbox](channels/whatsapp/README.md) · [Give different bots different voices](roles/README.md)
+[Connect and verify WhatsApp](channels/whatsapp/README.md) · [Build your voice profile](roles/voice/README.md) · [Give different bots different voices](roles/README.md)
 
 ## Choose your channels
 

@@ -22,10 +22,6 @@ sequenceDiagram
     WA-->>Phone: WhatsApp reply
 ```
 
-## Choose how the bot sounds
-
-[Build a private PERSONA.md](../../roles/voice/README.md) from selected replies you wrote in WhatsApp. Give that profile to the bot that owns this inbox. Pair the account with WasenderAPI for incoming notifications and live replies.
-
 ## Connect one session
 
 1. Choose a [WasenderAPI plan](https://wasenderapi.com/pricing/) that covers your sessions, webhooks and MCP access. Basic is the starting point for one session. Check that your account permits the intended messaging use.
@@ -55,6 +51,10 @@ Persist the event and a pending dispatch together before acknowledging it. For e
 Let a bot assigned to the exact thread take precedence over the general inbox bot. Retrieve the event, recent private thread history and relevant memory. Before sending, check for a newer message, a human reply, an opt-out or a change in ownership.
 
 Call `send_text_message` once for the bound session and verified peer. Save the returned message ID. Use `get_message_info` to distinguish provider acceptance from delivery. If the request times out, reconcile the session logs and message state before considering another attempt.
+
+## Build your voice profile after verification
+
+Once the agent has read a test message and sent an authorized reply in the same conversation, [build a private PERSONA.md](../../roles/voice/README.md). With your permission, the agent can look for your own outgoing messages in the history available through this connection. If it can’t find enough examples you personally wrote, give it a small selection from WhatsApp.
 
 ## Diagnose a quiet chat
 

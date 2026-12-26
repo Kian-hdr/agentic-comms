@@ -131,4 +131,6 @@ Read the [price examples](../costs/README.md). Choose an account and one role. U
 
 Follow [WhatsApp](../channels/whatsapp/README.md), [LinkedIn](../channels/linkedin/README.md) or [Gmail](../channels/email/README.md). Ensure the connector has the right identity and the receiver knows the correct destination before enabling the provider subscription. A connected authorized live channel replies automatically. Observe the first eligible event, same-thread reply and receipt. Record the type of evidence the provider offers.
 
+**Then personalize WhatsApp.** After a test proves the connection can read an incoming message and send an authorized reply in the same chat, [create the voice profile](../roles/voice/README.md). Use approved outgoing messages the same connection can read. The bot can use its default tone until the profile is ready.
+
 **Pause** by stopping dispatch in the private owner store first. Pause the routine or provider subscription, preserve pending events and reconcile uncertain sends. To resume, compare the provider thread and last handled ID, recheck current rules and re-enable one owner. If you only want to experiment, choose the [offline sandbox](../sandbox/README.md) before connecting a live account.

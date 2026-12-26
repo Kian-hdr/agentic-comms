@@ -16,12 +16,6 @@ sensitive topics, escalation boundaries and optional summaries. Offer a short
 starter set based on relevant memory. Show why each proposed rule fits, using a
 fictional case. Use the policy interview if context is incomplete.
 
-Ask if I want to use my own writing style. If I do, follow roles/voice/README.md.
-Reuse a selected private PERSONA.md or ask which outgoing examples I authorize.
-Keep each audience separate. Never import entire private chats into the template.
-For Grok Bot use an approved private copy or skill and verify the routine can
-read the selected voice. Profile access alone grants no sending authority.
-
 Offer optional Isolinear Memory using memory/README.md. Use a private local or
 cloud source I choose. If connected, verify all recipients before a lookup,
 search only their approved sources and answer directly in the conversation.
@@ -47,6 +41,14 @@ chosen runtime. Verify identity, tool access and event routing without unsolicit
 test messages. Respect existing holds and other writers. Start automatic replies
 as each authorized channel becomes ready. Do not queue routine replies for review.
 If I explicitly ask for a sandbox, isolate it from real recipients and writes.
+
+After WhatsApp can read messages and send an authorized same-thread reply,
+offer a voice profile. Follow roles/voice/README.md. Reuse an existing approved
+PERSONA.md or ask which chats and audience I authorize for style learning.
+Read my own outgoing examples through the working connector where available.
+If it lacks enough examples I wrote, ask for a small sample. Keep each audience
+separate. Save only approved style rules and fictional examples in private
+storage, then verify the assigned bot can load the profile.
 
 Create one private capability record per account. Bind actual available tool
 names for identity lookup, history, thread lookup, reply and receipt checks.

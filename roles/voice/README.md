@@ -6,11 +6,15 @@ Name your private writing guide **`PERSONA.md`**. Give each audience its own ver
 
 ![A writing agent turns the account owner’s own outgoing messages into private style rules. The bot uses those rules to phrase verified facts.](../../assets/voice_profile.svg)
 
-## 1. Pick your own WhatsApp replies
+## 1. Connect and verify WhatsApp
 
-Choose messages you personally wrote for one audience, such as customers or friends. Copy a small set of approved examples into a private workspace. Skip forwarded text, other participants’ writing, previous automated replies, names and identifying details. Save a few examples to test the result.
+Follow the [WhatsApp setup](../../channels/whatsapp/README.md) in the agent you’ll use for messaging. With a chat you control, verify that it can read the incoming message, send an authorized reply in the same thread and retrieve the result. Set up your voice once both directions work.
 
-The template uses [WasenderAPI for WhatsApp](../../channels/whatsapp/README.md). If you already have a WasenderAPI message ID, [Get Message Info](https://wasenderapi.com/api-docs/messages/get-message-info) can help recover the details of that specific message. Its [message logs](https://wasenderapi.com/api-docs/sessions/get-message-logs) list messages sent through the API. For your own replies from before setup, select examples in WhatsApp. Check authorship even when a message was sent from your account.
+## 2. Read your own replies through that connection
+
+Tell the agent which conversations and audience it can use. Ask it to read the available history through the working connector and select messages you personally wrote. Skip forwards, copied quotes, automatic replies, names and identifying details. Use separate examples for friends and customers. Save a few examples to test the result.
+
+For WasenderAPI, [Get Message Info](https://wasenderapi.com/api-docs/messages/get-message-info) can retrieve a message when the agent knows its ID. [Message logs](https://wasenderapi.com/api-docs/sessions/get-message-logs) list messages sent through the API. Check what history the connector or its private event store actually exposes. Ask for a few manually selected replies only if there aren’t enough examples you wrote in the accessible history.
 
 | Look for | Turn it into an instruction |
 |---|---|
@@ -19,14 +23,16 @@ The template uses [WasenderAPI for WhatsApp](../../channels/whatsapp/README.md).
 | Which language you choose | Match the current conversation and level of formality |
 | How you decline | Give the answer in one line and offer an alternative when one exists |
 
-## 2. Generate the file
+## 3. Generate the file
 
-Give the writing agent approved examples in a private location. Keep the source messages local if you want to share only the derived voice with a hosted bot. Paste this prompt with the selected examples or their location.
+Paste this after the agent has verified WhatsApp access. Have it store the writing rules and fictional examples privately. If the source messages must stay local, build the profile in a local workspace and share only the approved result with the hosted bot.
 
 ```text
 Build my private PERSONA.md.
-Use only these examples of my writing.
-Ask which audience they are for.
+Use my verified WhatsApp connection.
+Ask which chats and audience I approve.
+Read examples I personally wrote.
+Ask for a small sample only if needed.
 Ignore identifying facts, quotes,
 forwards and automated messages.
 
@@ -63,7 +69,7 @@ Open slot: “4 works. Want me to book it?”
 No opening: “I’m booked at 4. Would 5 work?”
 ```
 
-## 3. Bind it to the assigned bot
+## 4. Bind it to the assigned bot
 
 Give the bot the approved Markdown through its private workspace or a [Grok Bot skill](https://docs.grok.com/grok-bot/skills-routines-and-automations). Put the profile’s path and intended audience in the role instructions. Keep each version separate.
 
