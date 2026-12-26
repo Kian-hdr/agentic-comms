@@ -62,7 +62,7 @@ These four excerpts are ready to adapt for a fictional shop. Give each channel a
 
 ## Learn a voice from selected conversations
 
-[Create a private PERSONA.md from WhatsApp](voice/README.md). The guide includes the exact MCP calls, a copyable prompt, an example file and Grok Bot setup.
+[Create a private PERSONA.md from WhatsApp](voice/README.md). The guide includes a copyable prompt, an example file and Grok Bot setup.
 
 1. Ask the user which private chats the agent may learn from, who wrote each message, and which audiences must stay separate. Use only the owner’s authorized outgoing writing. Prefer a few representative examples across situations. Skip quoted history, forwarded text, signatures and personal facts.
 2. Summarize features such as typical sentence length, contractions, languages, greeting frequency, directness, emoji usage and whether the user usually signs off. Record a different pattern for close friends, colleagues and first-time contacts when justified.

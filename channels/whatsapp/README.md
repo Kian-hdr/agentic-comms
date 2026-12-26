@@ -24,7 +24,7 @@ sequenceDiagram
 
 ## Choose how the bot sounds
 
-To write in your voice, pair the [read-only WhatsApp MCP and build PERSONA.md](../../roles/voice/README.md) from your own outgoing messages. Attach the approved profile to the bot that owns this inbox. The steps below connect that bot to live messages.
+[Build a private PERSONA.md](../../roles/voice/README.md) from selected replies you wrote in WhatsApp. Give that profile to the bot that owns this inbox. Pair the account with WasenderAPI for incoming notifications and live replies.
 
 ## Connect one session
 

@@ -195,7 +195,7 @@ The underlying hours come from the same authorized calendar. The writing example
 
 Choose a few replies you wrote and have permission to use. Remove names, facts about other people and signatures. Ask the agent to describe sentence length, greetings, punctuation and how you split thoughts across messages. Review its observations against a few examples you held back.
 
-Save the approved style privately. For example, you can choose short, separate WhatsApp messages and one complete email paragraph. Apply the same fictional return question to both. The style may change while the permitted decision and facts stay the same. See [roles and voice](../roles/README.md) and [WhatsApp personas](../integrations/README.md#whatsapp).
+Save the approved style privately. For example, you can choose short, separate WhatsApp messages and one complete email paragraph. Apply the same fictional return question to both. The style may change while the permitted decision and facts stay the same. See [roles and voice](../roles/README.md) and [the WhatsApp voice guide](../roles/voice/README.md).
 
 ## See the connections
 

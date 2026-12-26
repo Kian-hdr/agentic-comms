@@ -47,8 +47,8 @@
   <path d="M24 393H756" stroke="#363636"/>
   <g id="webhook">
     <text class="heading" x="24" y="435">Webhook</text>
-    <text class="message" x="650" y="481">Message arrives</text>
-    <g fill="#222629" stroke="#72849d" stroke-width="2.3">
+    <text class="message event" x="650" y="481">Message arrives</text>
+    <g fill="#19291f" stroke="#18ac54" stroke-width="2.3">
       <rect x="28" y="498" width="204" height="138" rx="18"/>
       <rect x="548" y="498" width="204" height="138" rx="18"/>
     </g>

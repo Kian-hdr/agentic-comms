@@ -26,6 +26,8 @@ Keep chats and secrets private.
 
 If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
 
+For dashboard steps such as linking an account or configuring a webhook, use [OpenAI Skydive](setup/README.md#use-skydive-for-dashboard-setup) if it’s available in your ChatGPT desktop app. You handle the consent screen and enter secrets directly.
+
 [Why Grok Bot?](#why-i-chose-grok-bot) · [Memory](#how-an-agent-answers-from-isolinear-memory) · [Voice profiles](roles/voice/README.md) · [Setup](setup/README.md) · [Costs](costs/README.md)
 
 ## How three bots share an inbox
@@ -54,7 +56,7 @@ All three let you adjust the writing style. [Anthropic’s policy](https://www.a
 
 ### Create your own PERSONA.md from WhatsApp
 
-Pair [our WhatsApp MCP](https://github.com/Kian-hdr/whatsapp-mcp) in read-only mode. Choose conversations where you wrote the replies. An agent can turn your outgoing messages into a short **`PERSONA.md`** file that captures how you greet people, switch languages, break up sentences and say yes or no.
+Give a writing agent a few examples of replies you personally wrote on WhatsApp. It can turn them into a private **`PERSONA.md`** with rules for greetings, language, sentence length and how you say yes or no. Then give the approved profile to the bot that owns your [WasenderAPI inbox](channels/whatsapp/README.md).
 
 ![One customer question gets a different reply depending on the calendar. The writing profile stays the same.](assets/voice_profile.svg)
 
@@ -68,7 +70,7 @@ To work in your own repository, [create a private copy from this template](https
 
 | Message | Webhook | Agent tools |
 |---|---|---|
-| [WhatsApp](channels/whatsapp/README.md) | WasenderAPI → Cloudflare Worker | WhatsApp MCP |
+| [WhatsApp](channels/whatsapp/README.md) | WasenderAPI → Cloudflare Worker | WasenderAPI MCP |
 | [LinkedIn](channels/linkedin/README.md) | ConnectSafely → Cloudflare Worker | LinkedIn messaging MCP |
 | [Email](channels/email/README.md) | Connected inbox trigger or Gmail push | Gmail connector or API |
 
@@ -248,7 +250,7 @@ flowchart TB
   E --> F[Read latest chat through MCP]
   F --> G[Check facts and permissions]
   G --> H[Reserve one reply]
-  H --> I[Send through WhatsApp MCP]
+  H --> I[Send through WasenderAPI MCP]
   I --> J[Save provider message ID]
   classDef infra fill:#dbeafe,stroke:#2563eb,color:#172554
   classDef bot fill:#ede9fe,stroke:#7c3aed,color:#3b0764

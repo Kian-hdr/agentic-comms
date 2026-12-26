@@ -26,6 +26,32 @@ python3 scripts/install_memory.py "$HOME/PrivateNotes/Notes"
 
 The clone command requires repository access. Run the last command only if that destination belongs to your private workspace. The installer copies plain Markdown. It does not provision an account. If you already use [Isolinear Memory](../memory/README.md), point it at the appropriate notes directory and link the installed index from your project. You can skip installation and give the bot read access to a pinned copy of the guides.
 
+## Use Skydive for dashboard setup
+
+[OpenAI Skydive](https://openai.com/index/meet-skydive/) is useful when setup moves from code into a provider’s dashboard. If it’s available in your ChatGPT desktop app for macOS, use it alongside you to find the connected account, open the webhook or MCP settings, fill in public endpoint URLs and check the saved settings. Availability depends on your plan and region. Keep repo edits and repeatable commands in the setup agent.
+
+| Step | How to handle it |
+|---|---|
+| Find the right dashboard | Open the provider’s official site. Confirm the account, workspace and intended sender before changing settings. |
+| Connect an account | Use the provider’s normal consent screen. Review the requested scopes and complete passkeys, codes, account verification and required approvals yourself. |
+| Move a key or signing secret | Have the assistant navigate to the credential field. Pause it while the key is displayed or copied. Enter it yourself through the destination’s secret field or approved secret manager. Keep the value out of chat, screenshots, command history and Git. |
+| Check the saved setup | Reopen the configuration after the secret is masked. Confirm the correct account, endpoint, enabled event and scope. Use a read-only check or a fictional test event where supported. |
+
+Copy this into Skydive when you reach a dashboard step. Replace the bracketed fields with the service you’re configuring.
+
+```text
+Help me configure [provider] in its official dashboard.
+Use only my selected account and workspace.
+Find the webhook or connector settings.
+Fill in the non-secret settings from the guide.
+Stop for sign-in, scope consent, required approval,
+payment or any API key or signing secret.
+After I enter the secret, verify the saved settings
+without reading or showing its value.
+```
+
+If a dashboard blocks a step, use the provider’s documented recovery or approval process. If Skydive is unavailable, follow the same steps by hand.
+
 ## 2. Choose the runtime
 
 | Runtime | What starts the work | What to configure |

@@ -37,6 +37,9 @@ rules and voice profiles outside the repository. Follow costs/README.md and the
 selected channel guides. Explain required subscriptions and usage costs before
 incurring charges. Guide me through personal consent or pairing when required.
 Use the provider's own secret entry and authorization surfaces.
+For UI-only dashboard steps, offer the Skydive walkthrough in setup/README.md
+if available. Use it to navigate and verify masked settings. Hand back to me
+for required sign-in, consent, approvals and secret entry.
 
 For each authorized account bind one inbound webhook, one conversation owner,
 scoped read/reply tools and a receipt store. Configure the Grok Bot routine or my
