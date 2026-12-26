@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="714" viewBox="0 0 780 714" role="img" aria-labelledby="title description">
   <title id="title">Traditional API polling and webhooks</title>
-  <desc id="description">Polling makes three requests from the app to the server. Each time the server replies no. With a webhook, the server sends one notification to the app when a new message arrives.</desc>
+  <desc id="description">Polling makes three requests from the agent to the server. Each time the server replies no. With a webhook, the server sends one notification to the agent when a new message arrives.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f2f2 }
     .heading { font-size: 22px; font-weight: 650 }
@@ -20,7 +20,7 @@
       <rect x="548" y="82" width="204" height="242" rx="18"/>
     </g>
     <g class="actor">
-      <text x="130" y="211">Your app</text>
+      <text x="130" y="211">Agent</text>
       <text x="650" y="211">Server</text>
     </g>
     <g id="first-check">
@@ -41,23 +41,23 @@
       <text class="message" x="390" y="305">No</text>
       <path class="poll" d="M534 315H246 M260 305L246 315L260 325"/>
     </g>
-    <text class="caption" x="24" y="367">Your app keeps checking, even when the inbox is empty.</text>
+    <text class="caption" x="24" y="367">The agent keeps checking, even when the inbox is empty.</text>
   </g>
 
   <path d="M24 393H756" stroke="#363636"/>
   <g id="webhook">
     <text class="heading" x="24" y="435">Webhook</text>
-    <text class="message event" x="650" y="481">Message arrives</text>
-    <g fill="#19291f" stroke="#18ac54" stroke-width="2.3">
+    <text class="message" x="650" y="481">Message arrives</text>
+    <g fill="#222629" stroke="#72849d" stroke-width="2.3">
       <rect x="28" y="498" width="204" height="138" rx="18"/>
       <rect x="548" y="498" width="204" height="138" rx="18"/>
     </g>
     <g class="actor">
-      <text x="130" y="575">Your app</text>
+      <text x="130" y="575">Agent</text>
       <text x="650" y="575">Server</text>
     </g>
     <text class="message event" x="390" y="555">New message!</text>
     <path class="push" d="M534 574H246 M267 561L246 574L267 587"/>
-    <text class="caption" x="24" y="683">The server notifies your app as soon as a message arrives.</text>
+    <text class="caption" x="24" y="683">The server notifies the agent as soon as a message arrives.</text>
   </g>
 </svg>

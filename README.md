@@ -4,7 +4,7 @@
 
 **Autonomous replies for WhatsApp, LinkedIn and email.**
 
-![Agentic Comms](assets/agentic_comms.svg)
+![One inbox routes messages to three agents.](assets/agentic_comms.svg)
 
 </div>
 
@@ -111,9 +111,9 @@ The router checks **channel + connected account + thread ID** before it consider
 
 ## Webhook or schedule?
 
-With **polling**, your app asks the server for updates at a set interval. With a **webhook**, the server tells your app when a message arrives.
+With **polling**, the agent asks the server for updates at regular intervals. With a **webhook**, the server notifies the agent when a message arrives.
 
-![Three empty checks between the app and server above a single webhook notification from the server to the app.](assets/polling_vs_webhook.svg)
+![The agent checks an empty inbox three times. With a webhook, the server sends one notification to the agent when a message arrives.](assets/polling_vs_webhook.svg)
 
 A buyer asks about the blue kit at **10:01** and adds “I need 50” at **10:02**. Sales can start working as soon as the webhook arrives. A five-minute timer first sees both messages at **10:05**.
 

@@ -1,14 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="82" height="82" viewBox="0 0 96 96" role="img" aria-labelledby="name">
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="82" viewBox="0 0 178 88" role="img" aria-labelledby="name description">
   <title id="name">Agentic Comms</title>
-  <rect x="1" y="1" width="94" height="94" rx="23" fill="#191919" stroke="#42474d" stroke-width="2"/>
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M37 33H71Q82 33 82 44V60Q82 71 71 71V81L57 71H37Q26 71 26 60V44Q26 33 37 33Z" fill="#19c567"/>
-    <path d="M24 17H56Q67 17 67 28V46Q67 57 56 57H37L22 68V57Q12 56 12 46V28Q12 17 24 17Z" fill="#242b33" stroke="#191919" stroke-width="9"/>
-    <path d="M24 17H56Q67 17 67 28V46Q67 57 56 57H37L22 68V57Q12 56 12 46V28Q12 17 24 17Z" fill="none" stroke="#9bb2cb" stroke-width="3"/>
-  </g>
-  <g fill="#f3f6fa">
-    <circle cx="27" cy="37" r="3.6"/>
-    <circle cx="39.5" cy="37" r="3.6"/>
-    <circle cx="52" cy="37" r="3.6"/>
+  <desc id="description">One inbox routes conversations to three agents, shown as blue, violet and amber endpoints.</desc>
+  <g stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <g id="routes" fill="none">
+      <path d="M56 44H60Q76 44 76 27Q76 10 92 10H159" stroke="#549ef5"/>
+      <path d="M56 44H159" stroke="#af85f6"/>
+      <path d="M56 44H60Q76 44 76 61Q76 78 92 78H159" stroke="#e9a23c"/>
+    </g>
+    <g id="agents">
+      <circle cx="159" cy="10" r="6.4" stroke="#549ef5" fill="#192638"/>
+      <circle cx="159" cy="44" r="6.4" stroke="#af85f6" fill="#2b223e"/>
+      <circle cx="159" cy="78" r="6.4" stroke="#e9a23c" fill="#332716"/>
+    </g>
+    <g id="inbox">
+      <path d="M22 23H57Q67 23 67 33V53Q67 63 57 63H36L26 72V63H22Q12 63 12 53V33Q12 23 22 23Z" fill="#192638" stroke="#549ef5"/>
+      <g fill="#89c4ff">
+        <circle cx="29" cy="43" r="2.7"/>
+        <circle cx="39.5" cy="43" r="2.7"/>
+        <circle cx="50" cy="43" r="2.7"/>
+      </g>
+    </g>
   </g>
 </svg>
