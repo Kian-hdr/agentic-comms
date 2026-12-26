@@ -110,25 +110,11 @@ sequenceDiagram
 
 ## Webhook or schedule?
 
-One buyer writes at **10:01** and adds a detail at **10:02**. Both systems receive the same traffic. The webhook can start a reply while the customer is still in the chat. The scheduled agent can first see both messages at 10:05.
+With **polling**, your app asks the server for updates at a set interval. With a **webhook**, the server tells your app when a message arrives.
 
-```mermaid
-flowchart TB
-  A["10:01 · Blue kit in stock?"] --> W["Webhook<br/>Event arrives"]
-  A --> P["Schedule<br/>Last check 10:00"]
-  W --> B["10:01 · Sales checks stock"]
-  P --> Q["10:01 · Waiting"]
-  B --> C["10:02 · I need 50<br/>Sales checks quantity"]
-  Q --> D["10:02 · I need 50<br/>Both messages wait"]
-  C --> E["10:05 · Idle if done"]
-  D --> F["10:05 · Read both<br/>Start first reply"]
-  classDef live fill:#ccfbf1,stroke:#0d9488,color:#134e4a,stroke-width:2px
-  classDef wait fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
-  classDef neutral fill:#253047,stroke:#94a3b8,color:#ffffff
-  class W,B,C,E live
-  class P,Q,D,F wait
-  class A neutral
-```
+![Three empty checks between the app and server above a single webhook notification from the server to the app.](assets/polling_vs_webhook.svg)
+
+A buyer writes at **10:01** and adds a detail at **10:02**. A webhook can wake Sales for each message as it arrives. An agent scheduled at five-minute intervals first sees both at **10:05**.
 
 <details>
 <summary><strong>See the four-minute wait on a timeline</strong></summary>
@@ -162,13 +148,7 @@ The clock measures time until the agent can start. Provider delivery, model work
 
 For **20 eligible messages a day over 30 days**, a five-minute model check starts 8,640 runs. Waking once per message starts 600. That saves **8,040 starts, or 93.1%**, before counting the cost of the actual replies.
 
-```mermaid
-xychart-beta
-    title "Model starts in 30 days"
-    x-axis ["Schedule · 8640", "Webhook · 600"]
-    y-axis "Starts" 0 --> 9000
-    bar [8640, 600]
-```
+![Model starts over 30 days on a shared scale. Scheduled checks 8,640. Webhook 600.](assets/model_starts.svg)
 
 A lightweight timer can check for missed events without calling the model. Keep that recovery path for dropped notifications. A scheduled digest can summarize completed work on request. Neither needs to run an inbox agent on an empty thread. [Adjust the inputs](costs/README.md) · [See how recovery works](architecture/README.md#recover-a-missing-event)
 

@@ -16,6 +16,7 @@ def install(parent):
         raise ValueError("Choose a private destination outside the template.")
     destination.mkdir(parents=True, exist_ok=False, mode=0o700)
     paths = [ROOT / name for name in ("README.md", "SETUP-PROMPT.md", "AGENTS.md", "CONTRIBUTING.md", "LICENSE")]
+    paths.extend((ROOT / "assets").glob("*.svg"))
     for folder in GUIDES:
         paths.extend((ROOT / folder).rglob("*.md"))
     for example in ("sandbox/policy.json", "sandbox/messages.json", "relay/events.mjs",
