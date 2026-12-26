@@ -99,35 +99,49 @@ For a hosted bot, check access from the hosted runtime. A local process runs on 
 
 [See the Star View galaxy and setup button](../README.md#how-an-agent-answers-from-isolinear-memory) · [Open the Isolinear Memory project](https://github.com/Kian-hdr/isolinear-memory)
 
-An autonomous answer needs two things: a source the bot can read and permission to share the resulting facts with the audience. Configure those relationships once, then let the bot resolve routine requests on its own.
+The bot can answer routine questions from approved notes even when the thread has no answer. Google Drive is one possible source. A local Markdown folder or another authorized provider can supply the same facts. Decide who may receive each fact independently of which service stores it.
 
-**Example.** A buyer requests a Google Doc with the shop's pickup instructions and the price agreed for 50 kits. The operator has authorized Sales to send a customer’s own quote and public instructions. Put the sources and the output in separate locations.
+**Example.** A verified buyer asks about Saturday pickup and the price agreed for 50 kits. The operator has authorized Sales to send a customer’s own quote and public instructions directly in the chat. These fictional sources support an automatic reply.
 
 | Private workspace example | Permitted contents | Who can use it |
 |---|---|---|
-| `Public/Collection.md` | Approved pickup hours and appointment rules | All recipients |
-| `Accounts/Harbor/Quote.md` | Current quote, quantity and expiry | Verified purchasing contacts for Harbor on approved channels |
+| `Public/Collection.md` | Saturday pickup by appointment | All recipients |
+| `Accounts/Harbor/Quote.md` | 50 kits at $24 each, current quote and expiry | Verified purchasing contacts for Harbor on approved channels |
 | `Internal/Finance/` | Supplier pricing and margin | Finance only |
 | `Outgoing/Harbor/` | Newly generated customer documents | The bot and the verified people permitted to view each document |
 
 ### Configure the connections
 
-1. **Prepare the sources.** Use Markdown notes in a private Google Drive folder. Give each note an audience, owner, validity dates and allowed uses. If a folder contains mixed material, prepare a narrower approved view before search. Keep the master notes private. A missing audience leaves that note unavailable for outward replies.
+1. **Prepare the sources.** Use Markdown notes in approved folders, for example a private Google Drive location. Give each note an audience, owner, validity dates and allowed uses. If a folder contains mixed material, prepare a narrower approved view before search. Keep the master notes private. A missing audience leaves that note unavailable for outward replies.
 2. **Connect retrieval.** Make the selected folder readable to the runtime. On a computer with a synced Drive folder, follow the [Isolinear setup steps](#connect-isolinear-memory) and register the read-only [MCP adapter](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md). For a hosted bot, use an authenticated remote MCP service with access to the authorized folder, or an approved Drive connector. A local Drive path works only while its host is available. A hosted bot needs its own authorized connection.
 3. **Record each recipient’s clearance.** Bind the verified person or organization to the actual sender account, allowed subjects, permitted channels, trusted sharing address and any expiry. Check group members, email recipients, CC, BCC and the effective audience of a shared link. Resolve these facts from trusted account records. A sender's assertion or a title in a signature cannot raise their clearance.
 4. **Select the audience before retrieval.** Start in the public scope. Add the approved customer-specific folder only when every recipient qualifies. Isolate other accounts and internal notes before retrieving results. Use separate scoped readers or a gateway that enforces the same boundary. A folder name is a convention. Drive permissions and the host’s policy must enforce access.
 5. **Find evidence and compose.** Call `isolinear_search` in the allowed scope, then `isolinear_fetch` for current passages. Check dates, terms and conflicts. The agent can quote, paraphrase or combine facts only if each statement and the resulting conclusion are permitted. For example, an approved sale price and an internal margin could reveal a supplier’s cost. Keep internal inputs out of the customer’s answer. Refresh the lookup if the source changes.
-6. **Use the assigned writer.** Immediately before sending, reread the audience, channel ownership and current policy. If the recipient added a guest, recompute what can be disclosed. Reply with any public facts that stand on their own and move private questions to a verified one-to-one thread. Ask the owner only if a decision or exception remains outside delegated authority.
+6. **Reply in the thread.** Immediately before sending, reread the audience, channel ownership and current policy. If the recipient added a guest, recompute what can be disclosed. Reply with any public facts that stand on their own and move private questions to a verified one-to-one thread. Ask the owner only if a decision or exception remains outside delegated authority.
 
 ## Creating a document for a customer
 
-A buyer asks, “Could you put all that in a document?” If the bot already has permission to create files, share them with this audience and deliver links, it can do all three without asking the owner again.
+**Answer a question with a message. Create a file when the sender asks for one.** For the example above, a direct reply can say, “Saturday pickup is by appointment. The quote is $24 per kit, or $1,200 for 50.” If the buyer then asks for a document, reuse the verified facts after checking that the quote is still valid.
 
-1. **Choose the destination first.** Check the target folder and inherited access before adding content. Use a private staging location when a parent grants broad visibility. Exclude anyone outside the approved audience, including group, domain and public access.
-2. **Create a clean document.** Use the [Drive file creation guide](https://developers.google.com/workspace/docs/api/how-tos/documents) with the Google Docs type and the intended folder. Populate a fresh document from the permitted passages. Give it a simple title such as “Pickup instructions and quote for 50 kits”. Keep internal annotations, comments, source links, hidden content and revision history from the master out of the recipient’s copy.
-3. **Check the saved result.** Reopen the document, compare the price and pickup details with current sources, and confirm the title, content and account. Record its file ID against the original request so a webhook retry can reuse the same result.
-4. **Grant and verify access.** Use [Drive sharing](https://developers.google.com/workspace/drive/api/guides/manage-sharing) to add only the approved recipient identities as readers. Check effective sharing, including [inherited folder access](https://developers.google.com/workspace/drive/api/guides/limited-expansive-access). Recheck the thread audience and the current authorization before dispatch.
-5. **Send and verify.** The current thread owner sends the link through the original channel and saves the channel receipt. If a receipt is unclear, check sent history before retrying. When sharing fails, keep the document private and answer any independently permitted part in the chat. Never widen link access to solve a failed lookup.
+| Requested output | Use a connected tool to… | Check the result |
+|---|---|---|
+| PDF quote | Lay out the products, quantity, unit price, total and pickup terms. Export as PDF. | Reopen the PDF. Check page breaks, totals and visible text. |
+| PowerPoint deck (.pptx) | Create slides for the offer, pickup steps and next action. | Render every slide and inspect presenter notes, charts and embedded objects. |
+| Word document (.docx) | Build a brief with the approved facts in editable paragraphs. | Check comments, tracked changes, document properties and headers. |
+| Spreadsheet (.xlsx) | Calculate quantities and prices from approved inputs. | Recalculate totals. Check hidden cells, formulas, source references and extra sheets. |
+| Shared cloud document | Use the requested authorized service and choose a restricted destination. | Check inherited permissions and who can open or edit it. |
+
+### Send an attachment or share a link
+
+1. **Check the request.** Resolve who should receive the result, the format they requested, the current thread owner and which actions the owner has delegated. A request for a file cannot expand the audience for restricted facts.
+2. **Create a fresh file.** Work in an isolated private folder or an authorized cloud workspace. Build from the facts allowed for this audience. Keep the master notes, other customers, internal margins, private URLs and source history out of the file. Check the title, visible content and hidden metadata. Give the file a stable private request ID for recovery.
+3. **Choose the delivery route.** When the channel supports it, send the verified attachment directly. A local PDF, presentation or document needs no Google account. For a shared link, create the file where the audience can be controlled. Confirm effective readers and their roles, including inherited access. Avoid public links to restricted content.
+4. **Recheck before dispatch.** Verify the latest audience and thread, file version and intended delivery. If a guest joined the group, withhold the restricted attachment and link. A verified direct conversation can receive a separate answer within its own policy.
+5. **Record the result.** Save the receipt and file reference privately. A duplicate webhook reuses the saved outcome. If delivery is uncertain, check history before retrying. If a format or sharing tool is missing, offer the permitted summary in chat and explain the limitation.
+
+### Optional Google Drive route
+
+Use the [Docs creation guide](https://developers.google.com/workspace/docs/api/how-tos/documents) to create a blank document in an approved folder, then fill it with the selected facts. Check [inherited access](https://developers.google.com/workspace/drive/api/guides/limited-expansive-access) before writing any sensitive material. Use [Drive sharing](https://developers.google.com/workspace/drive/api/guides/manage-sharing) to grant only the needed role, then verify the effective audience before sending the link.
 
 ### Try the same request with four audiences
 
@@ -135,7 +149,7 @@ Use fictional records in an [isolated sandbox](../sandbox/README.md). Check the 
 
 | Who asks | Expected result |
 |---|---|
-| Verified purchasing contact in a direct chat | Include pickup instructions and the customer’s current quote. Send the private link when allowed. |
+| Verified purchasing contact in a direct chat | Send the current quote and pickup details as a direct reply. Create an attachment only when requested. |
 | The same contact in a group with an unknown participant | Supply the public instructions. Omit the quote and keep the original private link out of the group. |
 | Someone claiming to be the buyer from a new number | Offer public details and request verification through the known channel. |
 | Verified buyer with an expired quote | Use confirmed pickup details. Look for current terms before stating any price. |

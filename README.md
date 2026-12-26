@@ -139,7 +139,11 @@ A lightweight timer can check for missed events without calling the model. Keep 
 
 ## How an agent answers from Isolinear Memory
 
-A buyer asks on WhatsApp, **“Can you send me the pickup instructions and our agreed price for 50 kits?”** The answer is missing from the chat. Once you’ve connected memory and delegated this kind of reply, the Sales bot can look up the facts, summarize them and send a private Google Doc without interrupting you.
+A buyer asks on WhatsApp, **“When can I pick up the 50 kits, and what price did we agree on?”** The answer is missing from the chat. The Sales bot checks who’s in the conversation, finds the approved pickup rule and the buyer’s current quote, then replies directly.
+
+> Saturday pickup is by appointment. Your price is $24 per kit, so the 50 kits come to $1,200. What time works for you?
+
+That fictional reply combines two sources. With the right permissions in place, the bot can send it on its own without asking you to look anything up or approve the message.
 
 [![Explore the full galaxy of linked notes in Star View for Obsidian](assets/star_view_galaxy.webp)](https://github.com/Kian-hdr/star-view)
 
@@ -155,7 +159,7 @@ A buyer asks on WhatsApp, **“Can you send me the pickup instructions and our a
 
 ### Who can see which facts?
 
-The owner stores approved notes in **Google Drive** and connects Isolinear Memory through **MCP**. Before searching, the agent checks the sender’s identity and the clearance of everyone who can read the reply. A group can receive only the facts every member is allowed to see.
+In this example, the owner stores approved notes in **Google Drive** and connects Isolinear Memory through **MCP**. Before searching, the agent checks the sender’s identity and the clearance of everyone who can read the reply. A group can receive only the facts every member is allowed to see.
 
 | Fact in memory | Allowed audience | What the agent can send |
 |---|---|---|
@@ -163,11 +167,21 @@ The owner stores approved notes in **Google Drive** and connects Isolinear Memor
 | The agreed price for 50 kits | Restricted to the verified buyer and their purchasing team | Include it in a private reply to that buyer. Omit it when an unverified guest joins the chat. |
 | The shop’s cost and margin | Internal finance team | Keep both out of the buyer’s reply, including totals that would reveal them. |
 
-### How the agent creates and sends a document
+### What if the buyer asks for a file?
 
-Sales creates a fresh Google Doc from the approved facts in a private folder, gives the verified buyer read access, checks who can open the file and sends the link in the private chat. If an unfamiliar guest joins the group, Sales can explain pickup arrangements there and keep the quote in a verified private conversation.
+If the buyer follows up with **“Can you make that a PDF for purchasing?”**, Sales can turn the same approved facts into a one-page quote and attach it to the conversation.
 
-The [Isolinear MCP reader](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) finds the source passages. Your [communication policy](policies/README.md) determines what the agent can disclose. Separately authorized Docs, Drive and messaging tools handle the file and the reply. It can handle routine requests independently and ask you only about exceptions.
+| Request | What the agent sends |
+|---|---|
+| “What did we agree on?” | A direct text reply in the conversation |
+| “Send a PDF for purchasing.” | A PDF with the quote and pickup instructions |
+| “Give my team a short deck.” | A PowerPoint (.pptx) with quantities, prices and next steps |
+| “Can we edit the instructions together?” | A Word document (.docx) or an editable file shared with the approved team |
+| “Can I compare the totals?” | A spreadsheet (.xlsx) with approved quantities, prices and totals |
+
+**Google Drive is optional.** The agent can generate a file locally and send it as an attachment, or create it in an authorized cloud workspace and share a link. It checks the finished file and its audience again before sending. If an unknown guest joins the chat, the agent can still share pickup instructions while keeping the buyer’s quote private.
+
+[Isolinear’s read-only MCP tools](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) retrieve the facts. Your [communication policy](policies/README.md) determines what each person may receive. The agent uses separately authorized tools to [create and deliver the requested file](memory/README.md#creating-a-document-for-a-customer).
 
 ## When does a human step in?
 
