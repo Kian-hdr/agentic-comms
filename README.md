@@ -1,6 +1,6 @@
 <div align="center">
 
-# Agentic Communication System
+# Agentic Comms
 
 **Give each conversation one owner, a memory and a way to reply.**
 

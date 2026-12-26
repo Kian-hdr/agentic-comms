@@ -1,4 +1,4 @@
-# Agentic Communication System
+# Agentic Comms
 
 [Memory map](memory/README.md) · [Role definitions](roles/README.md) · [Setup](SETUP-PROMPT.md) · [Policies](policies/README.md) · [Overview](README.md)
 

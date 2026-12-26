@@ -4,7 +4,7 @@ Copy this block into Grok Bot, Codex, Claude or another agent. Replace the repos
 
 ```text
 Set up my autonomous communication system from
-https://github.com/Kian-hdr/agentic-communication-system
+https://github.com/Kian-hdr/agentic-comms
 Use my existing copy if available. Otherwise fetch the repository at one revision
 into a new folder or read its Markdown at that revision. Never overwrite my work.
 Start with AGENTS.md and setup/README.md. Follow relative links. If you lack

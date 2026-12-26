@@ -19,8 +19,8 @@ flowchart TD
 Use GitHub’s **Use this template → Create a new repository**. Choose **Private**. With Git installed, clone the copy from its Code menu. For local use you can also download the source ZIP and extract it. Keep a second private directory outside this checkout for live rules and configuration.
 
 ```sh
-git clone https://github.com/Kian-hdr/agentic-communication-system.git
-cd agentic-communication-system
+git clone https://github.com/Kian-hdr/agentic-comms.git
+cd agentic-comms
 python3 scripts/install_memory.py "$HOME/PrivateNotes/Notes"
 ```
 
