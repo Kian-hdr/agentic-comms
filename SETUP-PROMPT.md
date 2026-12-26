@@ -73,14 +73,15 @@ provider receipt in the same thread. Never send an unsolicited test. Distinguish
 a configured account from a verified reply. Check sent history before retrying
 an uncertain send.
 
-7. Personalize WhatsApp and expand.
+7. Personalize how the agent talks to each person (persona.md).
 After WhatsApp can read messages and send an authorized same-thread reply,
-offer a voice profile. Follow roles/voice/README.md. Reuse an existing approved
-PERSONA.md or ask which chats and audience I authorize for style learning.
+offer to create persona.md for each audience. Follow roles/voice/README.md.
+Reuse the approved profile or ask which chats I authorize for style learning.
 Read my own outgoing examples through the working connector where available.
 If it lacks enough examples I wrote, ask for a small sample. Keep each audience
 separate. Save only approved style rules and fictional examples in private
-storage, then verify the assigned bot can load the profile.
+storage. Check the right profile loads for each audience. Draft the same
+fictional fact for two different people and compare tone without changing facts.
 
 Repeat these checks on each additional inbox I requested. If an account is
 blocked, finish the other authorized accounts and identify the remaining step.

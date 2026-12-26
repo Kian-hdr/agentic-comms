@@ -174,7 +174,7 @@ After a real decision, have an authorized editor update the relevant private not
 
 ## Teach the bot a voice
 
-[Create PERSONA.md](../roles/voice/README.md) from selected messages. Use different voice notes for family and customers. Keep voice examples separate from order facts and permissions.
+[Create `persona.md`](../roles/voice/README.md) from selected messages. Use different voice notes for family and customers. Keep voice examples separate from order facts and permissions.
 
 ```mermaid
 flowchart TD

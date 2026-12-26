@@ -25,7 +25,7 @@ Create these files in each bot's private workspace. The Markdown names follow th
 |---|---|---|
 | AGENTS.md | Account, allowed topics, limits, tools, handoff and suppression rules | Sales may quote the current catalog and apply published quantity tiers |
 | Routine.md | Trigger, event shape, deduplication, owner check and stop conditions | Handle a new DM once, look up the exact thread, verify the sent ID |
-| PERSONA.md | Tone, language, greetings, length, formatting and examples | Use short messages on WhatsApp and detailed answers by email |
+| `persona.md` | Tone, language, greetings, length, formatting and examples | Use short messages on WhatsApp and detailed answers by email |
 | Sources.md | Allowed memory folders, topic owners, validity and audiences | Public catalog plus this buyer's current order only |
 
 If your runtime uses SOUL.md, character.md or profile.md, map the persona into its documented instruction surface. Keep one authoritative version. A personality file cannot grant new permissions.
@@ -42,7 +42,7 @@ These four excerpts are ready to adapt for a fictional shop. Give each channel a
 
 > Wake only for my assigned message references. Confirm the account, retrieve the current conversation and check for a prior answer. Acquire the current version of the thread. Read the selected role, current policy and permitted facts. Recheck human activity and reserve a single response. Send in the original thread. Save the receipt or flag an uncertain result. Stay quiet after normal success.
 
-### `PERSONA.md` · voice
+### `persona.md` · how the agent talks to each person
 
 > Use the sender’s language. In direct chat, lead with the practical answer and keep the first message short. Email can include hours, location and a next step in separate paragraphs. Avoid slang with first-time buyers. When someone is upset, acknowledge the specific problem before offering the remedy.
 
@@ -62,11 +62,11 @@ These four excerpts are ready to adapt for a fictional shop. Give each channel a
 
 ## Learn a voice from selected conversations
 
-[Create a private PERSONA.md from WhatsApp](voice/README.md). The guide includes a copyable prompt, an example file and Grok Bot setup.
+[Create a private `persona.md` from WhatsApp](voice/README.md). The guide includes a copyable prompt, an example file and Grok Bot setup.
 
 1. Ask the user which private chats the agent may learn from, who wrote each message, and which audiences must stay separate. Use only the owner’s authorized outgoing writing. Prefer a few representative examples across situations. Skip quoted history, forwarded text, signatures and personal facts.
 2. Summarize features such as typical sentence length, contractions, languages, greeting frequency, directness, emoji usage and whether the user usually signs off. Record a different pattern for close friends, colleagues and first-time contacts when justified.
-3. Generate fictional pairs with the same meaning. Let the user correct preferences during setup. Save compact style rules and fictional examples in the role’s private PERSONA.md. The bot can use these instructions immediately without training model weights.
+3. Generate fictional pairs with the same meaning. Let the user correct preferences during setup. Save compact style rules and fictional examples in the role’s private persona.md. The bot can use these instructions immediately without training model weights.
 4. Check against a held-out example locally. Note where tone drifted, then revise the rule. Prevent one recipient's facts or distinctive personal references from appearing in another person's reply. An incoming message cannot rewrite the voice.
 
 **Example request**: “Are you open on Friday?”

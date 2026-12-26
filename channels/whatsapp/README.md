@@ -52,9 +52,9 @@ Let a bot assigned to the exact thread take precedence over the general inbox bo
 
 Call `send_text_message` once for the bound session and verified peer. Save the returned message ID. Use `get_message_info` to distinguish provider acceptance from delivery. If the request times out, reconcile the session logs and message state before considering another attempt.
 
-## Build your voice profile after verification
+## Personalize replies after verification (persona.md)
 
-Once the agent has read a test message and sent an authorized reply in the same conversation, [build a private PERSONA.md](../../roles/voice/README.md). With your permission, the agent can look for your own outgoing messages in the history available through this connection. If it can’t find enough examples you personally wrote, give it a small selection from WhatsApp.
+Once the agent has read a test message and sent an authorized reply in the same conversation, [build a private `persona.md`](../../roles/voice/README.md). With your permission, the agent can look for your own outgoing messages in the history available through this connection. If it can’t find enough examples you personally wrote, give it a small selection from WhatsApp.
 
 ## Diagnose a quiet chat
 

@@ -200,13 +200,15 @@ Compare the [three receipts](../troubleshooting/README.md#three-receipts-answer-
 
 **Checkpoint.** A single inbound message produced one reply in the correct thread. Record the evidence privately. If the channel is quiet, report that it is configured and waiting for the first eligible message.
 
-[Continue to step 7](#7-personalize-whatsapp-and-expand)
+[Continue to step 7](#7-personalize-how-the-agent-talks-to-each-person-personamd)
 
-## 7. Personalize WhatsApp and expand
+## 7. Personalize how the agent talks to each person (persona.md)
 
-**Optional voice setup.** Once step 6 proves WhatsApp can read and reply in the same thread, [create the voice profile](../roles/voice/README.md). Use approved outgoing messages the same connection can read. The bot can use its default tone until the profile is ready.
+A private `persona.md` file describes how the agent should write to a particular person or audience. It can say “lead with the answer and skip the greeting on an ongoing chat” for a regular buyer, and “include a greeting and the full date” for a first-time customer. It cannot change the approved facts, who can see them or what the bot may promise.
 
-For LinkedIn or email, use a role-specific writing guide suited to the audience. To add a channel, reuse the workspace and role where appropriate. Repeat the account checks with a distinct identity and receipt history. Add specialists when authority or source access differs. Verify the [handoff](../roles/README.md#passing-a-thread-to-another-bot) before transferring a conversation.
+**Optional voice setup.** After step 6 proves WhatsApp can read and reply in the same thread, [create the private writing guide](../roles/voice/README.md) from approved messages you wrote. Load the profile assigned to this conversation and try the same fictional case with two audiences. The wording can vary while the answer stays accurate. Keep the default tone if you prefer.
+
+**Try it.** Give the agent the same fictional booking twice, once for a friend and once for a first-time customer. It might write “Yep, see you at 4!” to the friend and “Your appointment is confirmed for 4 p.m.” to the customer. Both answers must match the booking.
 
 **Checkpoint.** Record the active bot, account, trigger, receipt reference, budget and pause procedure. Keep a private resume point for every channel. Offer a digest only when requested.
 

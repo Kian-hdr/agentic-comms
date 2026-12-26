@@ -1,8 +1,8 @@
 [Overview](../../README.md) · [Roles and voice](../README.md) · [WhatsApp setup](../../channels/whatsapp/README.md)
 
-# Write in your own voice with PERSONA.md
+# How your agent talks to each person (persona.md)
 
-Name your private writing guide **`PERSONA.md`**. Give each audience its own version. A bot can learn that you answer the question first, send short follow-ups on WhatsApp and use longer sentences in email. The guide shapes the wording. Current facts and the role policy determine what the bot can say.
+Use **`persona.md`** for the agent’s private writing instructions. Choose one profile per audience and give a particular person a separate profile when your tone with them differs. For example, you might send a friend a one-line answer and include pickup hours and directions for a new customer. The facts and the agent’s authority stay the same.
 
 ![A writing agent turns the account owner’s own outgoing messages into private style rules. The bot uses those rules to phrase verified facts.](../../assets/voice_profile.svg)
 
@@ -28,7 +28,7 @@ For WasenderAPI, [Get Message Info](https://wasenderapi.com/api-docs/messages/ge
 Paste this after the agent has verified WhatsApp access. Have it store the writing rules and fictional examples privately. If the source messages must stay local, build the profile in a local workspace and share only the approved result with the hosted bot.
 
 ```text
-Build my private PERSONA.md.
+Build my private persona.md.
 Use my verified WhatsApp connection.
 Ask which chats and audience I approve.
 Read examples I personally wrote.
@@ -73,7 +73,7 @@ No opening: “I’m booked at 4. Would 5 work?”
 
 Give the bot the approved Markdown through its private workspace or a [Grok Bot skill](https://docs.grok.com/grok-bot/skills-routines-and-automations). Put the profile’s path and intended audience in the role instructions. Keep each version separate.
 
-> For customer WhatsApp messages, read my private customer PERSONA.md at the start of the routine. Use its rules to phrase the reply. Check the current conversation, sources and policy before stating facts or making commitments. Use the authorized sender identity and follow the channel’s disclosure rules.
+> For customer WhatsApp messages, read my private customer persona.md at the start of the routine. Use its rules to phrase the reply. Check the current conversation, sources and policy before stating facts or making commitments. Use the authorized sender identity and follow the channel’s disclosure rules.
 
 Ask the bot in a fresh session to name the audience, describe one style rule and draft a fictional reply to “Can we do four?” with an open slot and again with a confirmed booking. Update the profile if the wording feels wrong. Correct the data or role policy if the reply makes an unsupported promise. The [inbox connection](../../channels/whatsapp/README.md) handles live messages and sends. Profile access alone grants no sending authority.
 

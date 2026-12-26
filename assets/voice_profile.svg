@@ -18,7 +18,7 @@
     <text class="label" x="390" y="117">Writing agent</text>
     <path d="M253 136H527 M510 125L527 136L510 147" class="arrow"/>
     <rect x="540" y="78" width="212" height="106" rx="17" fill="#19291f" stroke="#18ac54" stroke-width="2"/>
-    <text class="label hint" x="646" y="125">PERSONA.md</text>
+    <text class="label hint" x="646" y="125">persona.md</text>
     <text class="label" x="646" y="152">Your voice</text>
     <text class="caption" x="26" y="226">Answer first. Use one line. Skip the greeting in an ongoing chat.</text>
   </g>

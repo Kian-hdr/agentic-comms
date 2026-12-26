@@ -19,7 +19,7 @@ github.com/Kian-hdr/agentic-comms
 Read and follow SETUP-PROMPT.md.
 Ask which channels to connect.
 Once WhatsApp can read and reply,
-offer to learn my writing style.
+offer to create my persona.md.
 Offer Isolinear Memory setup.
 Reply automatically within my rules.
 Keep chats and secrets private.
@@ -316,15 +316,29 @@ Enable the verified writer within the live scope you authorized. Observe the fir
 
 ---
 
-### 7. Personalize WhatsApp and expand
+### 7. Personalize how the agent talks to each person (persona.md)
 
-**Optional voice setup.** Once WhatsApp can read and reply in the same chat, [build a private voice profile](roles/voice/README.md) from approved examples you wrote. For email or LinkedIn, use a writing guide for that audience.
+**`persona.md` is a private writing guide.** It tells the agent how you speak to the person on the other end of the chat. It covers language, greetings, directness, punctuation and how long your replies tend to be.
+
+For example, the same confirmed appointment could sound like this:
+
+| Who you’re talking to | How the agent might reply |
+|---|---|
+| A friend | “Yep, see you at 4!” |
+| A returning customer | “You’re booked for 4. See you then.” |
+| A new client | “Your appointment is confirmed for 4 p.m.” |
+
+**Optional setup.** Once WhatsApp can read and reply in the same conversation, [build your private `persona.md`](roles/voice/README.md) from approved replies you wrote for that audience. Keep different audiences separate. The agent can use its default tone until the file is ready.
+
+#### Same voice, different facts
 
 ![One customer question gets a different reply depending on the calendar. The writing profile stays the same.](assets/voice_profile.svg)
 
 Ask **“Can we do four?”** twice with the same profile. An available time can produce “4 works. Want me to book it?” A confirmed booking can produce “Yep, see you at 4.” Only the second case permits a confirmation.
 
-**Check:** A fresh session loads the right voice and preserves the facts. To [add another inbox](channels/README.md), repeat steps 1–6 with its own sender and history. [Step 7 instructions](setup/README.md#7-personalize-whatsapp-and-expand)
+**Check:** Start a fresh chat with the bot. Have it draft the same fictional confirmation for a friend and a customer. The tone should change while the time and booking status stay the same. [Step 7 instructions](setup/README.md#7-personalize-how-the-agent-talks-to-each-person-personamd)
+
+**Adding an inbox?** Repeat steps 1–6 for [each new account](channels/README.md). Reuse a profile only when its audience and channel match.
 
 ## Troubleshooting and reference
 
