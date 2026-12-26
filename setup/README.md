@@ -68,6 +68,29 @@ For Claude Code, open the folder and point its private project instructions at A
 
 ## 3. Give it rules and a budget
 
+### From the first prompt to autonomous replies
+
+
+```mermaid
+flowchart TD
+    A[Startup prompt] --> B{Authorized memory available?}
+    B -->|Yes| C[Suggest rules from past decisions]
+    B -->|No| D[Ask for a few typical cases]
+    C --> E[Set authority and escalation rules]
+    D --> E
+    E --> F{Sandbox requested?}
+    F -->|Yes| G[Show fictional replies only]
+    F -->|No| H[Connect the selected inboxes]
+    H --> I[Enable each ready account]
+    I --> J[Reply autonomously]
+    classDef live fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef test fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    class I,J live
+    class G test
+```
+
+The user can choose different authority for each bot during setup. Routine replies then proceed on their own. A test session stays isolated until the user asks for live setup.
+
 A policy skill is a folder containing a SKILL.md entry point. Copy the [skill](../skills/communication-policy/SKILL.md) together with its linked guides into your private bot knowledge. Keep the relative paths intact. When a platform imports only the skill directory, replace the relative links in the private copy with addresses the bot can read through its file connector. Ask the bot to retrieve the specific rule for a hiring inquiry and name its revision. Check that a new routine can find it without the original setup chat.
 
 Use this interview to connect a runtime that has a different set of MCP names:

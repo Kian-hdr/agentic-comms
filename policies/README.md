@@ -36,6 +36,66 @@ flowchart TD
  H -->|Human decision required| K[Escalate once]
 ```
 
+## What the owner sees
+
+Sales has a 5% discount limit. A buyer asks for 10% on an eligible order. The bot checks whether there is an approved offer, consults a pricing specialist if useful and sends one private decision request only if the exception still needs a person. While that decision is pending, thread B can keep moving.
+
+
+```mermaid
+sequenceDiagram
+    participant A as Thread A
+    participant S as Sales
+    participant H as Owner
+    participant B as Thread B
+    A->>S: Can you offer 10 percent?
+    S->>H: Limit is 5. Allow 10 on A?
+    Note over A,S: Hold the exception in A
+    B->>S: What time do you open?
+    S-->>B: Friday at 9
+    A->>S: Any news?
+    Note over S,H: Update the same case
+    H-->>S: Allow 10 for this order
+    S->>A: Read latest order and thread
+    S-->>A: Confirm approved offer
+```
+
+The operator can **decide one point** or **take control**. A decision allows the bot to continue within the answer. Taking control suspends that writer until the person releases it. Use the private owner channel configured during setup and include only the facts needed for the decision.
+
+| Include | Example |
+|---|---|
+| Decision | May I offer 10% on this order? |
+| Evidence | Eligible order, limit 5%, no applicable promotion |
+| Default if declined | Offer the standard 5% |
+| Scope | This order and this request only |
+| What changed while waiting | The buyer changed quantity, so eligibility needs a fresh check |
+
+### After the human responds
+
+
+
+```mermaid
+flowchart TD
+    A[Owner response] --> B{Decision or takeover?}
+    B -->|Takeover| C[Pause automation on A]
+    C -->|Explicit release| D[Reread thread A]
+    B -->|Decision| D
+    D --> E{Already answered?}
+    E -->|Yes| F[Record outcome and stop]
+    E -->|No| G{Same order and terms?}
+    G -->|Yes| H[Apply decision once]
+    G -->|No| I[Reevaluate changed facts]
+    classDef hold fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef live fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    class C,I hold
+    class F,H live
+```
+
+If the owner says “Yes for this buyer,” record an exception on A. If the owner says “From now on all eligible orders over 50 units get 10%,” update the private rule with its start date and eligibility conditions. Keep the two records separate.
+
+### An order exception is different from a failed send
+
+If the sales tool times out, the bot first checks sent history. Asking for a higher discount or repeating the original message cannot resolve a missing receipt. [Follow delivery recovery](../architecture/README.md#recover-a-missing-event).
+
 ## Starter table
 
 Customize this table privately. The examples describe fictional businesses. Apply opt-outs, takeover, duplicates and scope limits across all roles.

@@ -44,6 +44,33 @@ flowchart TD
 - [LinkedIn](../channels/linkedin/README.md): check the API seat, actual connected identity, webhook scope, latest thread and reply permission. Distinguish a test notification from an incoming DM.
 - [Gmail](../channels/email/README.md): check watch expiration, Pub/Sub permissions and the saved mailbox cursor. A notification may cover multiple messages. A separate bot mailbox will have different history.
 
+## Three receipts answer three questions
+
+A buyer says they never heard back. Trace the same message ID from intake to the channel before the bot decides to retry.
+
+
+```mermaid
+flowchart TD
+    A["Provider saw HTTP 200"] --> B{"Stored a new event?"}
+    B -->|No| C[Check filters and duplicates]
+    B -->|Yes| D["Routine accepted the wake"]
+    D --> E{"Did the bot run?"}
+    E -->|No| F[Check trigger and limits]
+    E -->|Yes| G{"Provider returned a send ID?"}
+    G -->|Yes| H[Inspect delivery status]
+    G -->|Unknown| I[Compare sent history]
+    I -->|Found| J[Save ID and stop]
+    I -->|Ambiguous| K[Hold the affected reply]
+    classDef check fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef hold fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef ok fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    class A,D check
+    class C,F,K hold
+    class H,J ok
+```
+
+In the example receiver, a 200 can mean an ignored event or duplicate. A successful wake shows the routine accepted the reference. The outbound provider ID is the evidence that the sender submitted a reply. Delivery and read status depend on the channel.
+
 ## Recover without double sending
 
 Pause only the affected writer. Compare the last accepted inbound ID, the run, the dispatch reservation, the sent folder and the latest human activity. Recover the original event when there is evidence the action never ran. If the provider has already accepted a reply, record that result. Escalate once when an ambiguous delivery cannot be reconciled.

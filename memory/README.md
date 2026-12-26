@@ -6,6 +6,29 @@ Use this fictional case only for testing. For live conversations, use the operat
 
 [Setup prompt](../SETUP-PROMPT.md) · [Architecture](../architecture/README.md) · [Connectors](../integrations/README.md) · [Troubleshooting](../troubleshooting/README.md)
 
+## How a fact becomes a reply
+
+A buyer asks if an unopened kit can be returned after 20 days. Follow the [sample note](examples/README.md) through the public returns rule and a private purchase check.
+
+
+```mermaid
+flowchart TD
+  A["Can I return this after 20 days?"] --> B["Search the assigned notes"]
+  B --> C["Read the current 30-day rule"]
+  C --> D{What does the buyer need?}
+  D -->|General rule| E["Explain the 30-day window"]
+  D -->|Specific order| F{"Verified buyer?"}
+  F -->|No| G["Ask for verification privately"]
+  F -->|Yes| H[Check delivery date and item status]
+  H --> I["Answer from this order"]
+  classDef fact fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef reply fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  class B,C,H fact
+  class E,I reply
+```
+
+The buyer gets a direct answer to a general question without sharing an order number. A bot needs stronger evidence to discuss an individual purchase.
+
 ## Where should the agent look?
 
 | Question | Source | What to check |
@@ -90,6 +113,25 @@ Use fictional notes in a separate test folder. Run these cases with delivery dis
 After a real decision, have an authorized editor update the relevant private note with its owner, source, audience, effective date and review date. Reopen the saved note and repeat the lookup. Keep the provider's delivery record separate.
 
 ## Teach the bot a voice
+
+
+
+```mermaid
+flowchart TD
+    A[Permitted outgoing examples] --> B[Separate by audience]
+    B --> C[Messages to friends]
+    B --> D[Messages to customers]
+    C --> E[Casual voice]
+    D --> F[Service voice]
+    E --> G["Friday till 4"]
+    F --> H["Our Friday desk closes at 4 pm"]
+    classDef personal fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef work fill:#dbeafe,stroke:#2563eb,color:#172554
+    class C,E,G personal
+    class D,F,H work
+```
+
+The underlying hours come from the same authorized calendar. The writing examples influence the phrasing. Save the [voice profile](../roles/README.md) separately from business facts.
 
 Choose a few replies you wrote and have permission to use. Remove names, facts about other people and signatures. Ask the agent to describe sentence length, greetings, punctuation and how you split thoughts across messages. Review its observations against a few examples you held back.
 

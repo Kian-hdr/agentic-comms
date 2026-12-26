@@ -54,7 +54,54 @@ Example after provider validation. Keep real identifiers in private infrastructu
 
 The receiver knows which account its subscription belongs to. It constructs this envelope from verified fields. The bot resolves the message and any later activity through scoped tools. Native email triggers can perform this handoff internally. A single email notification may contain changes for several threads.
 
-## Prevent two bots answering the same person
+## Two bots claim the same thread
+
+Sales and Support both see a message about a purchase. An atomic claim allows one writer to proceed. If Support wins, reverse the names in this example. The bot that gets an empty result stops.
+
+
+```mermaid
+sequenceDiagram
+    participant S as Sales
+    participant L as Shared store
+    participant T as Support
+    par Same thread A
+      S->>L: Claim A
+    and Same thread A
+      T->>L: Claim A
+    end
+    L-->>S: Granted revision 1
+    L-->>T: Already owned
+    Note over L,T: Support stops
+    S->>L: Reserve reply to ID 17
+    L-->>S: Granted
+    S->>L: Repeat reservation for 17
+    L-->>S: Already reserved
+```
+
+A **claim** assigns a thread to a role. A **reservation** protects one outbound action. Two concurrent runs of the same role can both read the existing claim. Only one can reserve the same message. The sample tracks a role and revision. If two bots share a role, give them distinct writer identities in the host or serialize execution for that role.
+
+### When a thread changes hands
+
+Sales transfers A to Support after learning the order needs repair. The revision is a number that changes with each handoff. A draft can survive in an old bot’s memory, but it no longer carries permission to send.
+
+
+```mermaid
+flowchart TB
+    A["A · Sales owns revision 1"] --> B{"Reply already reserved?"}
+    B -->|Yes| C["Resolve pending send first"]
+    B -->|No| D["Transfer ownership to Support"]
+    D --> E["A · Support owns revision 2"]
+    E --> F["Old Sales run<br/>Revision 1 refused"]
+    E --> G["New Support run<br/>Revision 2 allowed"]
+    classDef hold fill:#fef3c7,color:#78350f,stroke:#d97706
+    classDef ok fill:#ccfbf1,color:#134e4a,stroke:#0d9488
+    classDef revoked fill:#ffe4e6,color:#881337,stroke:#e11d48
+    class C hold
+    class F revoked
+    class G,E ok
+```
+
+### Run the ownership example
 
 Try the included SQLite example from the repository root with `python3 -m unittest discover -s architecture`. The test makes two bots compete for one fictional thread, transfers ownership, then races two send reservations.
 
@@ -103,11 +150,64 @@ stateDiagram-v2
 
 If a second message arrives during drafting, reread the thread. Combine related requests and mark covered IDs in the same transaction. If an earlier writer may already have sent, reconcile before transferring. Never let an expired lease alone authorize another send. When a group conversation is enabled, bind it to the group and its visibility rules, even if the same person has a direct chat.
 
+## Recover a missing event
+
+A webhook gives the fast path. A separate program compares the provider's history against saved message IDs. If a webhook was lost while the receiver was unavailable, the program can recover the same reference without asking a model to reread every conversation.
+
+
+```mermaid
+flowchart TD
+    A[Push notification] --> C{Message recorded?}
+    B[Compare provider history] --> C
+    C -->|No| D[Store event once]
+    C -->|Yes| E{Reply state?}
+    D --> F[Wake thread owner]
+    E -->|Sent| G[Skip]
+    E -->|Wake missed| F
+    E -->|Send unclear| H[Read sent history]
+    H -->|Match| I[Save receipt]
+    H -->|Unresolved| J[Hold this send]
+    classDef safe fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef gap fill:#fef3c7,stroke:#d97706,color:#78350f
+    class G,I safe
+    class H,J gap
+```
+
+**Example:** Gmail reports a history change while the webhook endpoint is down. On recovery, [the adapter](../channels/email/README.md) lists changes after the last stored cursor. It finds four message IDs. Three already have receipts. Only the fourth needs a new model run, provided no human has answered.
+
 ## Why use both push and recovery?
 
 A recurring model prompt loads instructions even when an inbox is empty. A webhook can discard unrelated events before the model starts. A delayed callback or revoked subscription can still leave a gap. Use a lightweight cursor check, provider replay or a delivery retry to recover missing references. Wake a model only for eligible work. A timed reminder can handle a promised follow-up without repeatedly reading the inbox.
 
 For an optional digest, read resolved outcomes since the last successful digest. Group decisions, unresolved cases and unusual events. Save the last included event ID after delivery. A digest job never claims or answers the underlying thread.
+
+## Choose the right trigger for each job
+
+The same bot might answer a question now, remember to follow up tomorrow and prepare a Friday summary. These jobs need different triggers.
+
+
+```mermaid
+flowchart TD
+    A{What starts the work?} -->|Inbound| B[Webhook]
+    A -->|A promised date| C[One-time reminder]
+    A -->|Digest requested| D[Scheduled summary]
+    B --> E[Resume thread owner]
+    C --> F{Still waiting on sender?}
+    F -->|No| G[Cancel reminder]
+    F -->|Yes| H[Recheck permission and timing]
+    H -->|Allowed| E
+    H -->|Suppressed| G
+    D --> I[Read completed outcomes]
+    I --> J[Send private digest]
+    classDef push fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef clock fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef digest fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    class B,E push
+    class C,F,H clock
+    class D,I,J digest
+```
+
+For example, the buyer asks to be contacted on Friday and then places the order on Wednesday. Cancel the Friday sales reminder as soon as the order is confirmed. A digest, if enabled, can still include the successful order.
 
 ## How to recognize success
 

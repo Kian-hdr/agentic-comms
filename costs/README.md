@@ -41,6 +41,32 @@ Before paying for a full year, check account eligibility, channel permissions an
 
 ## Why a webhook can save credits
 
+Consider the same five-minute inbox check implemented three ways. The first loads the model on every tick. The second uses a small program to check for changes. The third waits for the provider to announce a change.
+
+
+```mermaid
+flowchart TB
+    A["An hour with zero messages"] --> B["Timer calls AI"]
+    A --> C["Timer checks IDs"]
+    A --> D["Webhook waits"]
+    B --> E["12 inbox prompts"]
+    C --> F["12 API checks"]
+    D --> G["0 notifications"]
+    E --> X["12 model starts"]
+    F --> Y["0 model starts"]
+    G --> Z["0 model starts"]
+    classDef idle fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef busy fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef check fill:#dbeafe,stroke:#2563eb,color:#172554
+    class B,E,X busy
+    class C,F check
+    class Y,Z,D,G idle
+```
+
+The two right-hand paths both avoid idle model usage. A webhook can act before the next timer tick. A low-frequency code check can recover missed notifications. Give the check a saved cursor so it reads only the changes.
+
+### One month with messages
+
 A five-minute schedule runs **8,640 checks** per inbox in 30 days. A webhook can wait for activity and let a small program discard duplicate events and your own outbound echoes before waking a model. It also avoids an average 2½-minute wait for the next check when arrivals are uniformly distributed.
 
 | Example for one inbox over 30 days | Agent starts | Input tokens at 500 per start |
