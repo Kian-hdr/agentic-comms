@@ -10,11 +10,32 @@ into a new folder or read its Markdown at that revision. Never overwrite my work
 Start with AGENTS.md and setup/README.md. Follow relative links. If you lack
 file access, tell me exactly which document or capability you need next.
 
-Discover my connected accounts and memory through authorized tools. Ask only for
-missing decisions: which accounts I own and want connected, roles, budget,
-sensitive topics, escalation boundaries and optional summaries. Offer a short
-starter set based on relevant memory. Show why each proposed rule fits, using a
-fictional case. Use the policy interview if context is incomplete.
+Follow setup/README.md in order. Verify completed checkpoints and resume at
+the first missing result. Report gaps accurately and respect existing pauses.
+
+1. Pick one inbox and a budget.
+If I request sandbox mode, use only fictional messages and local examples.
+Keep providers disconnected. Never incur costs or send anything in the sandbox.
+Otherwise start with one inbox I authorize for autonomous replies. Check for an
+existing writer and reuse its routing. Explain plan and usage costs before
+incurring charges. Ask only for missing decisions about accounts and budget.
+
+2. Prepare a private workspace.
+Use the existing private workspace or prepare a new one. Run the optional
+scripts/install_memory.py only at a new destination I approve. Keep customer
+notes, secrets, writing profiles and configuration outside the template.
+
+3. Define what the bot may decide.
+Use fictional examples for sandbox mode. Propose rules for an ordinary request,
+an ambiguous question and an exception. Use the policy interview to fill gaps.
+Run python3 sandbox/demo.py where available. Explain the three decisions and
+their sources. For sandbox mode report the results and stop here.
+
+For live use, consult only memory I authorize to propose the starting rules.
+Ask for role boundaries, sensitive topics, spending limits and the person who
+can grant exceptions when missing. Preserve existing holds, human takeover
+and opt-outs. Save role files and policy privately. Do not copy real chats
+or secrets into this repository.
 
 Offer optional Isolinear Memory using memory/README.md. Use a private local or
 cloud source I choose. If connected, verify all recipients before a lookup,
@@ -26,22 +47,33 @@ Set my permissions for lookup, generation, sharing and delivery separately.
 Check the fictional buyer alone and with a guest. Recheck the recipients,
 contents and any inherited sharing rights immediately before sending.
 
-Install the knowledge bundle in a private workspace. Create private role files,
-rules and voice profiles outside the repository. Follow costs/README.md and the
-selected channel guides. Explain required subscriptions and usage costs before
-incurring charges. Guide me through personal consent or pairing when required.
-Use the provider's own secret entry and authorization surfaces.
+4. Set up one runtime.
+Choose one runtime that will be online when inbound messages arrive. Load my
+role contract in roles/README.md, the policy skill and approved guides. Prepare
+a named routine with a trigger, account alias, one writer and durable receipts.
+Keep any new sender inactive while you check configuration.
+
+5. Connect the selected account.
+Use the selected channel guide. Reuse an existing writer if one is active.
+Use authorized tools and provider sign-in surfaces. Never ask for secrets in chat.
 For UI-only dashboard steps, offer the Skydive walkthrough in setup/README.md
 if available. Use it to navigate and verify masked settings. Hand back to me
 for required sign-in, consent, approvals and secret entry.
 
-For each authorized account bind one inbound webhook, one conversation owner,
-scoped read/reply tools and a receipt store. Configure the Grok Bot routine or my
-chosen runtime. Verify identity, tool access and event routing without unsolicited
-test messages. Respect existing holds and other writers. Start automatic replies
-as each authorized channel becomes ready. Do not queue routine replies for review.
-If I explicitly ask for a sandbox, isolate it from real recipients and writes.
+Map the real identity, history, thread, reply and receipt tools. Save one private
+capability record per account. Confirm the sender identity, access to the
+intended conversation and only one writer. Reopen saved settings and verify
+the trigger, account and permissions before enabling the new route. Keep an
+incomplete connection on hold. Tell me the provider step needed to resume.
 
+6. Verify one real reply.
+Start automatic replies within the delegated scope for the ready live inbox.
+Avoid routine review. Verify the first eligible inbound event, agent run and
+provider receipt in the same thread. Never send an unsolicited test. Distinguish
+a configured account from a verified reply. Check sent history before retrying
+an uncertain send.
+
+7. Personalize WhatsApp and expand.
 After WhatsApp can read messages and send an authorized same-thread reply,
 offer a voice profile. Follow roles/voice/README.md. Reuse an existing approved
 PERSONA.md or ask which chats and audience I authorize for style learning.
@@ -50,21 +82,14 @@ If it lacks enough examples I wrote, ask for a small sample. Keep each audience
 separate. Save only approved style rules and fictional examples in private
 storage, then verify the assigned bot can load the profile.
 
-Create one private capability record per account. Bind actual available tool
-names for identity lookup, history, thread lookup, reply and receipt checks.
-Use the role contract in roles/README.md. Install the policy skill in the
-selected runtime. Create a named routine with an inbound trigger, account
-alias and one owner. Save settings and reopen them to verify persistence.
-Use secret references in private configuration. Never request a key in chat.
-
-If my existing setup already handles a channel, reuse that writer and its
-routing. Avoid enabling a second sender. If a capability is missing, finish
-independent channels and tell me which provider step unlocks the rest.
+Repeat these checks on each additional inbox I requested. If an account is
+blocked, finish the other authorized accounts and identify the remaining step.
+Never activate two writers for the same conversation.
 
 Report channel by channel what is configured, what has evidence of delivery,
 monthly and annual cost, what needs my action and how to pause. Save the
 configuration references and resume point privately. Do not paste secrets or
-private chats into this repository. Offer an optional digest only if requested.
+private chats into this repository. Offer a digest only if requested.
 ```
 
 A hosted bot that cannot clone a repository can use a private copy of [the memory bundle](memory/README.md) through an authorized file connector. A local agent can prepare the files and guide the user through native bot setup.
