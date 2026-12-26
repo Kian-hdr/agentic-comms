@@ -19,13 +19,14 @@ github.com/Kian-hdr/agentic-comms
 Read and follow SETUP-PROMPT.md.
 Ask which channels to connect.
 Offer to learn my writing style.
+Offer Isolinear Memory setup.
 Reply automatically within my rules.
 Keep chats and secrets private.
 ```
 
-If the agent can’t access [this repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
+If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
 
-[Why Grok Bot?](#why-i-chose-grok-bot) · [Voice profiles](roles/voice/README.md) · [Setup](setup/README.md) · [Costs](costs/README.md)
+[Why Grok Bot?](#why-i-chose-grok-bot) · [Memory](#how-an-agent-answers-from-isolinear-memory) · [Voice profiles](roles/voice/README.md) · [Setup](setup/README.md) · [Costs](costs/README.md)
 
 ## How three bots share an inbox
 
@@ -73,7 +74,7 @@ To work in your own repository, [create a private copy from this template](https
 
 The [three-channel example](costs/README.md) costs **$46 per month on average**, or **$552 per year** at the listed rates. The first month is $156 with annual LinkedIn prepayment. Your existing subscriptions and extra usage change that total.
 
-For a full workspace, pair [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) with [Obsidian](https://obsidian.md/) and [Star View](https://github.com/Kian-hdr/star-view). The agent can find a fact in a note while you explore how that note connects to the rest of your knowledge. [Browse the companion tools](integrations/README.md).
+Explore the [memory and clearance example](#how-an-agent-answers-from-isolinear-memory) or open the [companion projects](integrations/README.md) for additional connectors.
 
 | I want to… | Open |
 |---|---|
@@ -135,6 +136,38 @@ For **20 eligible messages a day over 30 days**, a five-minute model check start
 ![Model starts over 30 days on a shared scale. Scheduled checks 8,640. Webhook 600.](assets/model_starts.svg)
 
 A lightweight timer can check for missed events without calling the model. Keep that recovery path for dropped notifications. A scheduled digest can summarize completed work on request. Neither needs to run an inbox agent on an empty thread. [Adjust the inputs](costs/README.md) · [See how recovery works](architecture/README.md#recover-a-missing-event)
+
+## How an agent answers from Isolinear Memory
+
+A buyer asks on WhatsApp, **“Can you send me the pickup instructions and our agreed price for 50 kits?”** The answer is missing from the chat. Once you’ve connected memory and delegated this kind of reply, the Sales bot can look up the facts, summarize them and send a private Google Doc without interrupting you.
+
+[![Explore the full galaxy of linked notes in Star View for Obsidian](assets/star_view_galaxy.webp)](https://github.com/Kian-hdr/star-view)
+
+[Star View](https://github.com/Kian-hdr/star-view) shows 8,690 notes as stars in [Obsidian](https://obsidian.md/). Lines connect related notes. [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) helps the agent find the few passages it needs for this reply.
+
+<div align="center">
+
+[![Set up Isolinear Memory](assets/setup_isolinear.svg)](https://github.com/Kian-hdr/isolinear-memory)
+
+[Copy the installation prompt](https://github.com/Kian-hdr/isolinear-memory/blob/main/SETUP-PROMPT.md#copy-the-install-prompt) · [Connect MCP](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) · [Configure Google Drive and access rules](memory/README.md#google-drive-and-recipient-clearance)
+
+</div>
+
+### Who can see which facts?
+
+The owner stores approved notes in **Google Drive** and connects Isolinear Memory through **MCP**. Before searching, the agent checks the sender’s identity and the clearance of everyone who can read the reply. A group can receive only the facts every member is allowed to see.
+
+| Fact in memory | Allowed audience | What the agent can send |
+|---|---|---|
+| Saturday pickup requires an appointment | Public | Anyone can receive the pickup instructions. |
+| The agreed price for 50 kits | Restricted to the verified buyer and their purchasing team | Include it in a private reply to that buyer. Omit it when an unverified guest joins the chat. |
+| The shop’s cost and margin | Internal finance team | Keep both out of the buyer’s reply, including totals that would reveal them. |
+
+### How the agent creates and sends a document
+
+Sales creates a fresh Google Doc from the approved facts in a private folder, gives the verified buyer read access, checks who can open the file and sends the link in the private chat. If an unfamiliar guest joins the group, Sales can explain pickup arrangements there and keep the quote in a verified private conversation.
+
+The [Isolinear MCP reader](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) finds the source passages. Your [communication policy](policies/README.md) determines what the agent can disclose. Separately authorized Docs, Drive and messaging tools handle the file and the reply. It can handle routine requests independently and ask you only about exceptions.
 
 ## When does a human step in?
 
@@ -241,4 +274,6 @@ python3 -m unittest discover -s architecture
 
 ## License
 
-[MIT](LICENSE) · Kian Konrad. Connected services and linked projects have their own terms.
+The [Star View galaxy](https://github.com/Kian-hdr/star-view/blob/main/docs/screenshots/Galaxy.webp) comes from the [Star View project](https://github.com/Kian-hdr/star-view/blob/main/LICENSE). Its upstream credits and MIT notices apply.
+
+Created by Kian Konrad. [MIT license](LICENSE). Connected services and linked projects have their own terms.

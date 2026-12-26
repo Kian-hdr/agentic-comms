@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="52" viewBox="0 0 294 52" role="img" aria-labelledby="name">
+  <title id="name">Set up Isolinear Memory</title>
+  <rect x="1" y="1" width="292" height="50" rx="11" fill="#192638" stroke="#549ef5" stroke-width="2"/>
+  <g stroke="#86bdff" stroke-width="1.8" fill="#192638">
+    <path d="M21 27 31 16 39 31 21 27Z"/>
+    <circle cx="21" cy="27" r="3" fill="#86bdff"/>
+    <circle cx="31" cy="16" r="3" fill="#86bdff"/>
+    <circle cx="39" cy="31" r="3" fill="#86bdff"/>
+  </g>
+  <text x="54" y="32" fill="#f3f6fa" font-size="17" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">Set up Isolinear Memory</text>
+  <path d="M255 26H275M267 18L275 26L267 34" stroke="#86bdff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>

@@ -17,6 +17,7 @@ def install(parent):
     destination.mkdir(parents=True, exist_ok=False, mode=0o700)
     paths = [ROOT / name for name in ("README.md", "SETUP-PROMPT.md", "AGENTS.md", "CONTRIBUTING.md", "LICENSE")]
     paths.extend((ROOT / "assets").glob("*.svg"))
+    paths.append(ROOT / "assets/star_view_galaxy.webp")
     for folder in GUIDES:
         paths.extend((ROOT / folder).rglob("*.md"))
     for example in ("sandbox/policy.json", "sandbox/messages.json", "relay/events.mjs",

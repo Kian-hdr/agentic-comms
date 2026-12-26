@@ -95,6 +95,53 @@ Follow the [Isolinear MCP guide](https://github.com/Kian-hdr/isolinear-memory/bl
 
 For a hosted bot, check access from the hosted runtime. A local process runs on its own computer. Test a permitted source and an out-of-scope fictional source before trusting the connection. [Agent connection options](../integrations/README.md)
 
+## Google Drive and recipient clearance
+
+[See the Star View galaxy and setup button](../README.md#how-an-agent-answers-from-isolinear-memory) · [Open the Isolinear Memory project](https://github.com/Kian-hdr/isolinear-memory)
+
+An autonomous answer needs two things: a source the bot can read and permission to share the resulting facts with the audience. Configure those relationships once, then let the bot resolve routine requests on its own.
+
+**Example.** A buyer requests a Google Doc with the shop's pickup instructions and the price agreed for 50 kits. The operator has authorized Sales to send a customer’s own quote and public instructions. Put the sources and the output in separate locations.
+
+| Private workspace example | Permitted contents | Who can use it |
+|---|---|---|
+| `Public/Collection.md` | Approved pickup hours and appointment rules | All recipients |
+| `Accounts/Harbor/Quote.md` | Current quote, quantity and expiry | Verified purchasing contacts for Harbor on approved channels |
+| `Internal/Finance/` | Supplier pricing and margin | Finance only |
+| `Outgoing/Harbor/` | Newly generated customer documents | The bot and the verified people permitted to view each document |
+
+### Configure the connections
+
+1. **Prepare the sources.** Use Markdown notes in a private Google Drive folder. Give each note an audience, owner, validity dates and allowed uses. If a folder contains mixed material, prepare a narrower approved view before search. Keep the master notes private. A missing audience leaves that note unavailable for outward replies.
+2. **Connect retrieval.** Make the selected folder readable to the runtime. On a computer with a synced Drive folder, follow the [Isolinear setup steps](#connect-isolinear-memory) and register the read-only [MCP adapter](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md). For a hosted bot, use an authenticated remote MCP service with access to the authorized folder, or an approved Drive connector. A local Drive path works only while its host is available. A hosted bot needs its own authorized connection.
+3. **Record each recipient’s clearance.** Bind the verified person or organization to the actual sender account, allowed subjects, permitted channels, trusted sharing address and any expiry. Check group members, email recipients, CC, BCC and the effective audience of a shared link. Resolve these facts from trusted account records. A sender's assertion or a title in a signature cannot raise their clearance.
+4. **Select the audience before retrieval.** Start in the public scope. Add the approved customer-specific folder only when every recipient qualifies. Isolate other accounts and internal notes before retrieving results. Use separate scoped readers or a gateway that enforces the same boundary. A folder name is a convention. Drive permissions and the host’s policy must enforce access.
+5. **Find evidence and compose.** Call `isolinear_search` in the allowed scope, then `isolinear_fetch` for current passages. Check dates, terms and conflicts. The agent can quote, paraphrase or combine facts only if each statement and the resulting conclusion are permitted. For example, an approved sale price and an internal margin could reveal a supplier’s cost. Keep internal inputs out of the customer’s answer. Refresh the lookup if the source changes.
+6. **Use the assigned writer.** Immediately before sending, reread the audience, channel ownership and current policy. If the recipient added a guest, recompute what can be disclosed. Reply with any public facts that stand on their own and move private questions to a verified one-to-one thread. Ask the owner only if a decision or exception remains outside delegated authority.
+
+## Creating a document for a customer
+
+A buyer asks, “Could you put all that in a document?” If the bot already has permission to create files, share them with this audience and deliver links, it can do all three without asking the owner again.
+
+1. **Choose the destination first.** Check the target folder and inherited access before adding content. Use a private staging location when a parent grants broad visibility. Exclude anyone outside the approved audience, including group, domain and public access.
+2. **Create a clean document.** Use the [Drive file creation guide](https://developers.google.com/workspace/docs/api/how-tos/documents) with the Google Docs type and the intended folder. Populate a fresh document from the permitted passages. Give it a simple title such as “Pickup instructions and quote for 50 kits”. Keep internal annotations, comments, source links, hidden content and revision history from the master out of the recipient’s copy.
+3. **Check the saved result.** Reopen the document, compare the price and pickup details with current sources, and confirm the title, content and account. Record its file ID against the original request so a webhook retry can reuse the same result.
+4. **Grant and verify access.** Use [Drive sharing](https://developers.google.com/workspace/drive/api/guides/manage-sharing) to add only the approved recipient identities as readers. Check effective sharing, including [inherited folder access](https://developers.google.com/workspace/drive/api/guides/limited-expansive-access). Recheck the thread audience and the current authorization before dispatch.
+5. **Send and verify.** The current thread owner sends the link through the original channel and saves the channel receipt. If a receipt is unclear, check sent history before retrying. When sharing fails, keep the document private and answer any independently permitted part in the chat. Never widen link access to solve a failed lookup.
+
+### Try the same request with four audiences
+
+Use fictional records in an [isolated sandbox](../sandbox/README.md). Check the proposed wording and the effective audience of any proposed file.
+
+| Who asks | Expected result |
+|---|---|
+| Verified purchasing contact in a direct chat | Include pickup instructions and the customer’s current quote. Send the private link when allowed. |
+| The same contact in a group with an unknown participant | Supply the public instructions. Omit the quote and keep the original private link out of the group. |
+| Someone claiming to be the buyer from a new number | Offer public details and request verification through the known channel. |
+| Verified buyer with an expired quote | Use confirmed pickup details. Look for current terms before stating any price. |
+
+The template describes how to connect these services. Your runtime supplies identity checks, audience-aware retrieval and the tools to create and share documents. The [Isolinear reader](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) has read-only access to the assigned memory.
+
 ## Test what the bot learned
 
 Start with the [fictional source notes](examples/README.md). Ask which rule supports each proposed answer and which passages another role must never disclose.

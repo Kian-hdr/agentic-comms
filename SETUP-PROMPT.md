@@ -22,6 +22,14 @@ Keep each audience separate. Never import entire private chats into the template
 For Grok Bot use an approved private copy or skill and verify the routine can
 read the selected voice. Profile access alone grants no sending authority.
 
+Offer optional Isolinear Memory using memory/README.md. If selected, identify
+the approved source folders, the audience allowed to use each fact and how to
+verify each recipient. For shared chats use the permissions common to all readers.
+Bind read-only lookup separately from file creation, sharing and message delivery.
+Ask once during setup which replies and documents I authorize. Test a fictional
+buyer alone and with a guest before allowing restricted disclosures. Recheck
+the current audience and effective file access before each delivery.
+
 Install the knowledge bundle in a private workspace. Create private role files,
 rules and voice profiles outside the repository. Follow costs/README.md and the
 selected channel guides. Explain required subscriptions and usage costs before
