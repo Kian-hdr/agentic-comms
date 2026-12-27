@@ -10,7 +10,11 @@ We use agents to find angels and funds, assess their investment history and cont
 
 [Set up the connectors and routines](Fundraising_Setup.md) · [Investor Fit and Conviction](#how-to-calculate-fit-and-conviction) · [Founder meeting](#the-founder-meeting) · [Practice offline](#try-it-with-offline-records)
 
+<div align="center">
+
 ![Research, outreach, calendar handoff, the investor call, documents and payment verification.](../assets/fundraising_overview.svg)
+
+</div>
 
 **The normal path needs one founder action during the conversation: taking the call.** The agent manages the research, qualified introductions, replies, files, scheduling, meeting notes and follow-through. A human handles any required approvals, unusual terms and signatures.
 
@@ -21,9 +25,17 @@ We use agents to find angels and funds, assess their investment history and cont
 | Turn the call into a completed follow-up | [Transcript, email and document delivery](Investor_Call.md) |
 | Keep the same case across apps | [Cross-channel continuation](Investor_Call.md#continue-on-the-right-channel) |
 
+<div align="center">
+
 [![How we qualify investors](../assets/research_guide.svg)](Investor_Research.md)
 
+</div>
+
+<div align="center">
+
 [![How call follow-up works](../assets/call_guide.svg)](Investor_Call.md)
+
+</div>
 
 ---
 
@@ -47,7 +59,11 @@ Set the channel, sender, contact limits and permitted outreach separately. The f
 
 ### 2. Research, qualify and route
 
+<div align="center">
+
 ![The agent evaluates an investment mandate, identifies the decision maker and reconciles the right opportunity.](../assets/fundraising_discovery.svg)
+
+</div>
 
 [Follow the Crunchbase and Apify research steps](Investor_Research.md#turn-a-batch-into-a-shortlist).
 
@@ -105,7 +121,11 @@ The field names below follow the workflow. Stage preferences, check range and th
 
 #### How to calculate fit and conviction
 
+<div align="center">
+
 ![Angel 1’s investment mandate and evidence of interest are tracked separately.](../assets/fundraising_score.svg)
+
+</div>
 
 **Investor Fit** measures alignment with the round. The scout compares the investor’s current thesis, stage at entry, check range, geography, comparable deals and founder fit against the private round brief. For each criterion, record a match, conflict or unknown with a dated source. Apply the scoring rules configured in your CRM. Leave the score pending when required evidence is missing.
 
@@ -161,7 +181,11 @@ When a directly authorized route exists, the assigned sender can initiate outrea
 
 ### 5. Carry the conversation forward
 
+<div align="center">
+
 ![Angel 1 asks for files in email, checks the receipt in WhatsApp and requests a meeting on LinkedIn.](../assets/fundraising_threads.svg)
+
+</div>
 
 #### How the first outreach works
 
@@ -187,7 +211,11 @@ For Angel 1, the writer checks the private board before each reply.
 
 ### 6. Prepare the right diligence materials
 
+<div align="center">
+
 ![From checking Angel 1’s identity to retrieving a verified deck and recording one file receipt in Attio.](../assets/fundraising_files.svg)
+
+</div>
 
 #### Connect a Google Drive data room
 
@@ -215,7 +243,11 @@ A private note can mix an approved pilot result and a restricted customer name. 
 
 #### The founder meeting
 
+<div align="center">
+
 ![Grok Bot shares the booking page and waits for a verified reservation before briefing the founder.](../assets/fundraising_handoff.svg)
+
+</div>
 
 | What the founder sees before the call | What the agent already handled |
 |---|---|
@@ -226,7 +258,11 @@ A private note can mix an approved pilot result and a restricted customer name. 
 
 #### After the call
 
+<div align="center">
+
 ![The scheduled bot reads the final transcript, resolves promises and sends the owner-authorized reply in the existing email thread.](../assets/fundraising_call.svg)
+
+</div>
 
 When the founder promises to send the deck, the agent checks whether Angel 1 already has that revision. If the founder specified a newer deck, the agent sends the newer one. It can generate a budget PDF, answer operational questions and give the investor restricted access to the appropriate financials when the agreed conditions are met.
 

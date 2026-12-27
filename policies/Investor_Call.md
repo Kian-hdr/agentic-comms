@@ -6,7 +6,11 @@ In the regular workflow the founder has one scheduled job: **speak with the inve
 
 At **Exlumina** we use a scheduled routine to retrieve completed Wispr Flow notes through MCP. The webhook is an optional extension. Angel 1 is the example investor label. We omit the transcript, exact times, private correspondence and document references.
 
+<div align="center">
+
 ![A completed call becomes a checked set of commitments, approved documents, one email and a verified CRM update.](../assets/fundraising_call.svg)
+
+</div>
 
 ---
 
@@ -28,7 +32,11 @@ Angel 1 asks to meet on LinkedIn. The fundraising Grok Bot reads the existing De
 
 The original workflow runs on a **schedule**. Begin there. Adding a webhook later makes the same follow-up happen sooner. Keep a scheduled recovery check for late files and missed callbacks.
 
+<div align="center">
+
 ![A five-minute schedule and an optional event feed the same durable work item.](../assets/fundraising_trigger.svg)
+
+</div>
 
 | Which trigger? | How to configure it | What proves the notes are ready? |
 |---|---|---|
@@ -86,7 +94,11 @@ For every action, keep a private case ID, event ID, speaker, supporting time ref
 
 ### Prepare and deliver what was promised
 
+<div align="center">
+
 ![The writer confirms recipients and uses approved memory and Drive materials before dispatch.](../assets/fundraising_files.svg)
+
+</div>
 
 | Promise | How to fulfill it | Check before delivery |
 |---|---|---|
@@ -120,7 +132,11 @@ If Angel 1 asks again, check the receipt first. If access changes, recheck the r
 
 ### Continue on the right channel
 
+<div align="center">
+
 ![Email, WhatsApp and LinkedIn messages refer to one verified investor record while each thread keeps its own writer.](../assets/fundraising_threads.svg)
+
+</div>
 
 In this example, a new WhatsApp message asks, “Can you remind me where you sent those files?” The agent verifies Angel 1, reads the saved email receipt and answers in WhatsApp that the files went by email. It can share them there only if that channel and everyone present qualify. The same rule applies to LinkedIn, email and other [supported connectors](../channels/README.md).
 

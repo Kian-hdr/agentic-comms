@@ -4,7 +4,11 @@
 
 Use **`persona.md`** for the agent’s private writing instructions. Choose one profile per audience and give a particular person a separate profile when your tone with them differs. For example, you might send a friend a one-line answer and include pickup hours and directions for a new customer. The facts and the agent’s authority stay the same.
 
+<div align="center">
+
 ![A writing agent turns the account owner’s own outgoing messages into private style rules. The bot uses those rules to phrase verified facts.](../../assets/voice_profile.svg)
+
+</div>
 
 ---
 

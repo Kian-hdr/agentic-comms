@@ -51,7 +51,11 @@ Before paying for a full year, check account eligibility, channel permissions an
 
 Consider the same five-minute inbox check implemented three ways. The first loads the model on every tick. The second uses a small program to check for changes. The third waits for the provider to announce a change.
 
+<div align="center">
+
 ![During a quiet hour, five-minute AI checks start the model 12 times. Code-only polling and webhooks both start it zero times.](../assets/idle_hour.svg)
+
+</div>
 
 Both the webhook and a code-only check avoid starting the model when the inbox is empty. A webhook can act before the next timer tick. A low-frequency code check can recover missed notifications. Give the check a saved cursor so it reads only the changes.
 

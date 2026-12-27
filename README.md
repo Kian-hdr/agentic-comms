@@ -4,7 +4,11 @@
 
 **Autonomous replies for WhatsApp, LinkedIn and email.**
 
+<div align="center">
+
 ![One inbox routes messages to three agents.](assets/agentic_comms.svg)
+
+</div>
 
 </div>
 
@@ -43,7 +47,11 @@ A new message wakes the bot that owns the conversation. It checks the latest cha
 
 A buyer asks for a quote while someone applies for a job and another customer reports a broken part. Sales, Hiring and Support work in parallel. When the buyer adds “What about 50 units?”, Sales picks up where it left off.
 
+<div align="center">
+
 ![Sales claims quote A, Hiring claims application B and Support claims repair C. Follow-ups return to each thread’s existing bot.](assets/thread_routing.svg)
+
+</div>
 
 **A, B and C are separate threads in one account.** A follow-up goes back to its owner even when the subject changes. If the buyer asks about a job during a quote, Sales can consult Hiring or hand over the conversation.
 
@@ -93,7 +101,11 @@ The shop can explain the pickup rule immediately. Booking an appointment require
 
 The router checks **channel + connected account + thread ID** before it considers the topic. For a new thread it picks a role. For a follow-up it returns to the previous owner. The bot can finish a run and go idle while its claim stays in the shared store.
 
+<div align="center">
+
 ![Sales claims thread A, quotes 20 units, then resumes the same thread for 50 units.](assets/thread_claim.svg)
+
+</div>
 
 **What if two bots race for A?** Both can see the same event. Only one claim succeeds. The other bot stops before dispatch. The winner still reserves the individual reply, because even a single bot can be woken twice. [See the race and handoff](architecture/README.md#two-bots-claim-the-same-thread)
 
@@ -103,11 +115,19 @@ The router checks **channel + connected account + thread ID** before it consider
 
 With **polling**, the agent asks the server for updates at regular intervals. With a **webhook**, the server notifies the agent when a message arrives.
 
+<div align="center">
+
 ![The agent checks an empty inbox three times. With a webhook, the server sends one notification to the agent when a message arrives.](assets/polling_vs_webhook.svg)
+
+</div>
 
 A buyer asks about the blue kit at **10:01** and adds “I need 50” at **10:02**. Sales can start working as soon as the webhook arrives. A five-minute timer first sees both messages at **10:05**.
 
+<div align="center">
+
 ![Two messages arrive at 10:01 and 10:02. Webhooks can wake the bot immediately. Scheduled checks wait until 10:05.](assets/webhook_timing.svg)
+
+</div>
 
 The clock measures time until the agent can start. Provider delivery, model work and sending take additional time.
 
@@ -122,11 +142,19 @@ The clock measures time until the agent can start. Provider delivery, model work
 
 For **20 eligible messages a day over 30 days**, a five-minute model check starts 8,640 runs. Waking once per message starts 600. That saves **8,040 starts, or 93.1%**, before counting the cost of the actual replies.
 
+<div align="center">
+
 ![Model starts over 30 days on a shared scale. Scheduled checks 8,640. Webhook 600.](assets/model_starts.svg)
+
+</div>
 
 A lightweight timer can check for missed events without calling the model. Keep that recovery path for dropped notifications. A scheduled digest can summarize completed work on request. Neither needs to run an inbox agent on an empty thread. [Adjust the inputs](costs/README.md) · [See how recovery works](architecture/README.md#recover-a-missing-event)
 
+<div align="center">
+
 [![How to set up webhooks](assets/webhook_guide.svg)](integrations/README.md#how-to-set-up-webhooks)
+
+</div>
 
 ---
 
@@ -138,7 +166,11 @@ A buyer asks on WhatsApp, **“When can I pick up the 50 kits, and what price di
 
 That fictional reply combines two sources. With the right permissions in place, the bot can send it on its own without asking you to look anything up or approve the message.
 
+<div align="center">
+
 [![Explore the full galaxy of linked notes in Star View for Obsidian](assets/star_view_galaxy.webp)](https://github.com/Kian-hdr/star-view)
+
+</div>
 
 [Star View](https://github.com/Kian-hdr/star-view) shows 8,690 notes as stars in [Obsidian](https://obsidian.md/). Lines connect related notes. [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) helps the agent find the few passages it needs for this reply.
 
@@ -207,7 +239,11 @@ The owner gets a specific question: **“This order qualifies for 5%. The buyer 
 
 #### What happens while the owner decides?
 
+<div align="center">
+
 ![A one-time exception pauses only thread A. Sales checks the latest messages once the owner decides.](assets/owner_decision.svg)
+
+</div>
 
 Sales can continue if the order still qualifies and nobody has already replied. An owner who takes over the conversation must release it before the bot can resume. [See the alternative outcomes](policies/README.md#after-the-human-responds).
 
@@ -228,7 +264,11 @@ Change the role, evidence or authority in the [policy interview](policies/README
 
 The difference is **who can send the next message**. A specialist giving advice leaves the existing bot in charge. A transfer changes the writer. A person taking over pauses automated replies for that conversation.
 
+<div align="center">
+
 ![Advice keeps Sales in charge. A transfer gives Support the reply. A takeover pauses bots while the human writes.](assets/reply_ownership.svg)
+
+</div>
 
 [Follow a transfer](roles/README.md#passing-a-thread-to-another-bot) · [Trace an escalation and return](policies/README.md#what-the-owner-sees)
 
@@ -238,9 +278,17 @@ The difference is **who can send the next message**. A specialist giving advice 
 
 We use Crunchbase and Apify MCP to find investors who backed similar companies at our stage. Grok Bot manages the conversation in Attio, sends the booking link and follows up on promises after the founder takes the call.
 
+<div align="center">
+
 ![Research checks fit. Qualified investors enter a conversation. A meeting leads to follow-up in the same thread.](assets/fundraising_overview.svg)
 
+</div>
+
+<div align="center">
+
 [![How fundraising works](assets/fundraising_guide.svg)](policies/Fundraising.md)
+
+</div>
 
 ---
 
@@ -368,7 +416,11 @@ For example, the same confirmed appointment could sound like this:
 
 #### Same voice, different facts
 
+<div align="center">
+
 ![One customer question gets a different reply depending on the calendar. The writing profile stays the same.](assets/voice_profile.svg)
+
+</div>
 
 Ask **“Can we do four?”** twice with the same profile. An available time can produce “4 works. Want me to book it?” A confirmed booking can produce “Yep, see you at 4.” Only the second case permits a confirmation.
 

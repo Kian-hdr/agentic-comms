@@ -4,7 +4,11 @@
 
 At Exlumina we work backward from comparable companies. We start with the stage and thesis in our private round brief, then look for the people who actually funded similar teams. **Angel 1** represents an example investor. The underlying investor list and board values stay private.
 
+<div align="center">
+
 ![Research starts with a mandate, checks current evidence and separates personal investments from fund investments before updating Attio.](../assets/fundraising_discovery.svg)
+
+</div>
 
 ---
 
