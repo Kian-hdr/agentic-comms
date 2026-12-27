@@ -29,7 +29,7 @@ Keep chats and secrets private.
 
 If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
 
-[How it works](#how-it-works) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
+[How it works](#how-it-works) · [Fundraising](#how-a-founder-runs-an-angel-round) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
 
 ---
 
@@ -229,6 +229,42 @@ The difference is **who can send the next message**. A specialist giving advice 
 ![Advice keeps Sales in charge. A transfer gives Support the reply. A takeover pauses bots while the human writes.](assets/reply_ownership.svg)
 
 [Follow a transfer](roles/README.md#passing-a-thread-to-another-bot) · [Trace an escalation and return](policies/README.md#what-the-owner-sees)
+
+---
+
+### How a founder runs an angel round
+
+A founder raising **$600,000** needs to know which angels fit, who is already talking to them and what they need before deciding. In this fictional example, Maya invests in industrial hardware and asks whether a **$50,000** check would fit.
+
+The reference setup connects **Attio CRM through MCP** to track the relationship. **Apify MCP** runs approved research jobs on permitted sources. Crunchbase, AngelList and investor websites can supply leads where access allows. The fundraising Grok Bot owns the conversation and uses **Isolinear Memory** to find approved facts and documents in a **Google Drive data room**.
+
+```mermaid
+flowchart TD
+    A[CRM and public investor sources] --> B[Research bot checks fit]
+    B --> C{Qualified and permitted?}
+    C -->|Missing evidence| D[Hold for research]
+    C -->|Opted out| E[Stop contact]
+    C -->|Yes| F[Use an introduction or approved outreach]
+    F --> G[Fundraising bot owns the thread]
+    G --> H[Retrieve approved facts from memory]
+    H --> I[Reply or send requested files]
+    I --> J{Next decision}
+    J -->|More questions| G
+    J -->|Special terms| K[Ask the founder]
+    J -->|Ready to invest| L[Verify signatures and payment separately]
+```
+
+| Stage | What the agent does and why |
+|---|---|
+| Find angels | Check the CRM first. Use MCP tools, Apify or another permitted scraper to find candidates in public directories. Confirm stage, sector, geography, personal check size and preferred contact route from current sources. |
+| Start a conversation | Maya prefers introductions. The agent finds an existing connection and follows the approved route. When she replies, the router checks for an existing owner before the fundraising Grok Bot claims the thread. |
+| Answer questions | Maya asks for pilot results. The bot checks her clearance, searches Isolinear Memory and answers directly. When she asks for a deck, it sends the latest approved version and can create a custom summary from the same verified facts. |
+| Get a decision | The bot arranges a founder call, keeps track of open questions and handles follow-ups. A request for a board seat goes to the founder. A pass ends the sequence. |
+| Verify the investment | “I’m in for $50,000” records intent. The signed agreement and confirmed payment each need their own evidence. |
+
+**Why two scores?** Maya scores **90/100 for Investor Fit** because her thesis, stage and check size match. Her **Investor Conviction** starts blank. Asking for trial results raises it to 50 in this example. A specific $50,000 proposal pending review raises it to 85. The proposed amount still counts as interest until the team verifies signatures and payment.
+
+[See the Attio fields and scoring example](policies/Fundraising.md#how-to-calculate-fit-and-conviction) · [Walk through the investor conversation](policies/Fundraising.md) · [Try the fictional round offline](policies/Fundraising.md#try-it-with-fictional-records)
 
 ---
 

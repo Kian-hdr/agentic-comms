@@ -4,6 +4,8 @@
 
 A policy answers three questions. What does the sender need? What evidence supports an answer? What may this bot do? Apply the first matching rule in the global controls, then the most specific applicable role rule. A voice profile changes the words, never the decision.
 
+[Fundraising example: qualify angels, handle diligence and verify the outcome](Fundraising.md)
+
 ## Guided interview
 
 Start with the owner's existing authorized memory, including a basic agent memory if that is all they use. Look for repeated choices, published terms and recent corrections. Propose one default at a time with a short reason. Ask for missing decisions during setup. Once configured, apply them autonomously.
