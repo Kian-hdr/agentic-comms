@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="727" viewBox="0 0 780 727" role="img" aria-labelledby="name detail">
+  <title id="name">Maya asks for the deck and the trial numbers</title>
+  <desc id="detail">Approved notes and the released deck supply authorized facts. Verified access is checked again before sharing.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill:#f4f4f5; font-size:22px }
+    .heading { font-size:26px; font-weight:650 }
+    .label { font-weight:650; text-anchor:middle }
+    .action { font-size:23px; font-weight:600 }
+    .hint { font-size:20px; fill:#c4cbd2 }
+  </style>
+  <rect x="1" y="1" width="778" height="725" rx="19" fill="#191919" stroke="#363636" stroke-width="2"/>
+  <text class="heading" x="26" y="45">Maya asks for the deck and the trial numbers</text>
+  <path d="M26 68H754" stroke="#414141"/>
+  <g id="step-1" transform="translate(0 87)">
+    <rect x="26" width="210" height="80" rx="14" fill="#192c43" stroke="#629ddd" stroke-width="2"/>
+    <text class="label" x="131" y="48" style="fill:#91c5ff">Recipient</text>
+    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#629ddd" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <text class="action" x="316" y="32">Check Maya and everyone copied</text>
+    <text class="hint" x="316" y="63">A new guest changes what may be shared.</text>
+    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-2" transform="translate(0 202)">
+    <rect x="26" width="210" height="80" rx="14" fill="#192c43" stroke="#629ddd" stroke-width="2"/>
+    <text class="label" x="131" y="48" style="fill:#91c5ff">Isolinear Memory</text>
+    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#629ddd" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <text class="action" x="316" y="32">Find the approved trial summary</text>
+    <text class="hint" x="316" y="63">Open its current source and verify the date.</text>
+    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-3" transform="translate(0 317)">
+    <rect x="26" width="210" height="80" rx="14" fill="#2b233b" stroke="#ac87e5" stroke-width="2"/>
+    <text class="label" x="131" y="48" style="fill:#d0b2ff">Google Drive</text>
+    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#ac87e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <text class="action" x="316" y="32">Retrieve the released deck</text>
+    <text class="hint" x="316" y="63">Check the revision and inherited access.</text>
+    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-4" transform="translate(0 432)">
+    <rect x="26" width="210" height="80" rx="14" fill="#2b233b" stroke="#ac87e5" stroke-width="2"/>
+    <text class="label" x="131" y="48" style="fill:#d0b2ff">Document tools</text>
+    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#ac87e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <text class="action" x="316" y="32">Create a one-page PDF if needed</text>
+    <text class="hint" x="316" y="63">Remove names, hidden notes and private links.</text>
+    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-5" transform="translate(0 547)">
+    <rect x="26" width="210" height="80" rx="14" fill="#192c25" stroke="#46bc8d" stroke-width="2"/>
+    <text class="label" x="131" y="48" style="fill:#81e8bc">Thread owner</text>
+    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#46bc8d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <text class="action" x="316" y="32">Send once and record the receipt</text>
+    <text class="hint" x="316" y="63">Save the revision and outcome in Attio.</text>
+  </g>
+  <path d="M26 666H754" stroke="#414141"/>
+  <text class="hint" x="26" y="703">A repeated webhook uses the saved receipt. It cannot authorize another send.</text>
+</svg>

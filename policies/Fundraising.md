@@ -4,6 +4,12 @@
 
 Harbor builds inspection cameras for factories. Its founder wants to raise $600,000 in pre-seed funding. Walk through the first investor conversation below. The company, people, amounts and messages are fictional. All examples run on paper.
 
+[Set up the connectors and routines](Fundraising_Setup.md) · [Investor Fit and Conviction](#how-to-calculate-fit-and-conviction) · [Founder meeting](#the-founder-meeting) · [Practice offline](#try-it-with-fictional-records)
+
+![Six stages from approved research through a confirmed calendar handoff.](../assets/fundraising_overview.svg)
+
+**What runs automatically?** A scheduled scout researches candidates. The fundraising bot acts on eligible contact tasks and inbound replies. It can initiate permitted outreach, continue the full conversation, share approved materials, send a scheduling link and keep the Deal current. The founder handles calls, exceptions and binding decisions. The following example illustrates how to configure the workflow with your own tools.
+
 ## 1. Tell the agent what counts as a fit
 
 Give the research bot access to the approved round brief and the existing relationship records. Start with a brief like this in a private workspace.
@@ -32,6 +38,21 @@ Save a source link, retrieval date, evidence, uncertainty, assigned owner and ne
 | Jo, an experienced operator | The CRM shows a request to stop investment outreach. | Suppress outreach. A fresh directory listing cannot reopen it. |
 
 If Maya is already talking to a founder, continue that relationship. A good match alone gives the research bot no sending authority.
+
+### How a source becomes a qualified opportunity
+
+```mermaid
+flowchart TD
+    A[Read round brief and previous contact] --> B[Check existing Attio records]
+    B --> C{Contact suppressed?}
+    C -->|Yes| D[Stop the outreach path]
+    C -->|No| E[Research gaps with approved sources]
+    E --> F{Current thesis and stage verified?}
+    F -->|Unknown| G[Keep a research task]
+    F -->|Mismatch| H[Record the mismatch and stop]
+    F -->|Yes| I["Check size, region and conflicts"]
+    I --> J[Save the assessment and read it back]
+```
 
 ## 3. Build the investor record in Attio
 
@@ -62,9 +83,11 @@ The field names below follow the workflow. Stage preferences, check range and th
 
 ### How to calculate fit and conviction
 
+![A strong mandate match stays at 90 while the fictional investor’s interest changes with evidence.](../assets/fundraising_score.svg)
+
 **Investor Fit** answers “Does this person invest in companies like ours at this stage?” **Investor Conviction** answers “How much interest has this person shown in our particular round?” Both use 0–100. Leave an unassessed score blank. Zero is an assessed value. The numbers below are fictional examples you can customize. A score of 85 does not mean an 85% probability of investing.
 
-**Example fit calculation for Maya.** The fit score goes into Investor Fit. Storing both as separate numbers would let them drift.
+**Maya’s fit score.** Save this number once as Investor Fit. The table shows how each component contributes.
 
 | Criterion | Maximum | Maya | Evidence |
 |---|---:|---:|---|
@@ -112,6 +135,8 @@ Return the verified Deal reference to the fundraising bot. Do not send as Scout.
 
 ## 4. Assign one writer
 
+**Outreach starts from a qualified task. Replies start from the channel webhook.** Researchers, founders and investment specialists can all help without sending competing messages.
+
 Once the introduction arrives in a verified email thread, the receiver records the inbound ID. The router checks the account and thread, finds the existing relationship and assigns the fundraising Grok Bot. A shared record grants one bot the right to send. The research and diligence bots can provide evidence privately.
 
 ```mermaid
@@ -134,9 +159,11 @@ When a directly authorized route exists, the assigned sender can initiate outrea
 
 ### How the first outreach works
 
+A second fictional investor, Pat, explicitly accepts first contact through a published submission address. The writer reserves the action against the investor and round, sends the approved introduction and saves the returned thread. Maya prefers an introduction, so the bot follows that route instead. If both contacts reply in the same minute, each gets an independent conversation owner.
+
 Use the approved route from the investor’s own instructions. For an invitation by email, check the existing thread, the recipient’s current role and recent contact across channels. A warm introduction takes precedence when that is the investor’s preference. A required application form goes to the form owner. Suppress other sequences while that route is active.
 
-The first contact should explain the specific fit, state one verified fact about the business and ask one question the investor can answer. A generic scraper match never authorizes an automated pitch. After the first send, the bot records the channel receipt in the private case record and updates the linked Deal. If a new reply requests material, answer that request before proposing a meeting.
+The first message identifies the sender, gives the specific reason for the match and asks one question. For example, Pat’s approved submission form requests the stage, check size and a short explanation of the factory use case. The agent completes those fields, saves the submission receipt and waits for an answer. If the route changes to email, it links the new conversation to the same Deal and stops the form follow-up.
 
 ### What the investor actually receives
 
@@ -147,12 +174,14 @@ Maya has accepted the introduction. The following turns show how the same writer
 | “What are you building?” | Current approved company description and use case | “We build cameras that flag defects on factory lines. We’re raising $600,000 to put the first units into customer trials.” |
 | “I usually invest $50,000. Would that fit?” | Current round limits and available allocation | “Yes, that’s within the range we’re discussing. What would you like to see before deciding?” |
 | “Send the deck and your pilot results.” | Latest released deck, permission to share trial data and actual results | “Here’s the deck and a one-page trial summary. The table separates bench tests from factory trials.” |
-| “Can we talk Thursday?” | Founder availability, time zone and meeting authority | “Thursday at 2 p.m. Eastern is available. Would that work?” |
-| “Yes. Can you also give me a board seat?” | Booking permission, calendar receipt and authority to negotiate governance | “I’ve booked Thursday at 2 p.m. Eastern. I’ll raise the board seat request with the founder.” |
+| “Can we speak with the founder?” | Correct meeting type, verified founder and no existing booking | “Here’s the founder’s 25-minute booking page: `{{founder_booking_url}}`. Pick a time that suits you.” |
+| “I booked Thursday. Can we discuss a board seat?” | Matching confirmed event and authority to negotiate governance | “I see Thursday’s booking. I’ve added the board seat request to the founder’s agenda.” |
 
-The last reply requires a confirmed booking and an actual handoff. The bot asks the founder one question privately, together with the proposed amount and the relevant exception. It can handle other threads while the founder decides. If the founder replies personally, the bot waits for release before resuming.
+The last reply requires a confirmed booking and an actual handoff. The bot flags the governance request privately and records the proposed amount and the open decision. It can handle other threads while the founder decides. If the founder replies personally, the bot waits for release before resuming.
 
 ## 6. Prepare the right diligence materials
+
+![From checking Maya’s identity to retrieving a verified deck and recording one file receipt in Attio.](../assets/fundraising_files.svg)
 
 ### Connect a Google Drive data room
 
@@ -174,9 +203,26 @@ Use [Isolinear Memory](../memory/README.md) to retrieve facts within the verifie
 | “How does the capital get spent?” | Generate a PDF or spreadsheet from the approved operating plan. Recalculate totals, label assumptions and check hidden sheets. |
 | “I added someone from another firm.” | Recheck every recipient. Keep restricted files and previous private links out of the expanded conversation. |
 
-A private source can contain both an approved result and a confidential customer name. Search the approved extract for that audience. Keep the date, units and limitations with the result. If no current fact supports a claim, leave it out and route the missing question to its owner.
+A private note can mix an approved pilot result and a restricted customer name. Search the approved extract for that audience. Keep the date, units and limitations with the result. If no current fact supports a claim, leave it out and route the missing question to its owner.
 
 [File creation and delivery](../memory/README.md#creating-a-document-for-a-customer) can use attachments or controlled links. Store the file revision, verified audience and provider receipt privately. A duplicate webhook should reuse the recorded outcome.
+
+### The founder meeting
+
+![Grok Bot sends the founder’s booking page. The calendar confirms the appointment, Attio stops reminders and the founder receives a private brief.](../assets/fundraising_handoff.svg)
+
+In the [Google Calendar or Calendly setup](Fundraising_Setup.md#6-connect-the-founders-calendar), link delivery starts **Awaiting booking**. The first matching active booking changes it to **Meeting booked**. The bot continues authorized logistics until a human takes over. A request to change terms can go to the founder immediately even before a meeting.
+
+| Founder’s private brief | Example |
+|---|---|
+| Why this investor | Maya invests personally in pre-seed factory technology. Fit 90. |
+| Evidence of interest | Requested trial results, booked diligence and named a decision date. Conviction 70 in this example. |
+| Already covered | Current deck and approved trial summary delivered once in the existing thread. |
+| Open decision | Maya asked about a board seat. The bot made no governance commitment. |
+| Before the call | Check the event, attendees, local time, transcript references and audience permissions. |
+| After the call | Record the founder’s decision and any authorized follow-up. Resume the bot only if current ownership permits it. |
+
+**Fictional investment sequence.** The founder confirms a standard investment path after the call. The bot records a conditional $50,000 proposal, supplies the agreed diligence responses and tracks the authorized signing process. If only $20,000 arrives against a signed $50,000 amount, finance records $20,000 received and $30,000 outstanding. The fundraising bot can update the CRM when it gets authoritative confirmation of the balance.
 
 ## 7. Track the decision and verify the outcome
 
@@ -216,9 +262,11 @@ Show who may contact each person and what evidence supports that decision.
 For Maya, show an Attio card before contact and after the first reply.
 Keep fit independent of conviction. Replay the deck request twice.
 Then add an unverified guest.
+Ask for a founder conversation. Compare sending the scheduling link with
+receiving a confirmed booking. Simulate a duplicate event and a reschedule.
 Ask for a board seat, simulate a founder takeover and request a follow-up.
 Finally simulate a $50,000 statement of interest, a signed document and
 a $20,000 payment. Show the proposed private records at each stage.
 ```
 
-**Check your result.** Maya gets one deck, the new guest sees no private material, the founder controls the exception and the bot stops writing during takeover. Alex stays in research and Jo receives nothing. The last record shows $50,000 signed, $20,000 received and $30,000 outstanding.
+**Check your result.** Maya gets one deck and one current booking, the new guest sees no private material, the founder controls the exception and the bot stops writing during takeover. Alex stays in research and Jo receives nothing. The last record shows $50,000 signed, $20,000 received and $30,000 outstanding.
