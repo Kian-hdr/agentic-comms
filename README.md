@@ -234,29 +234,35 @@ The difference is **who can send the next message**. A specialist giving advice 
 
 ### How a founder runs an angel round
 
-**The founder sets the mandate once.** The scout finds matching angels. The fundraising Grok Bot then starts eligible conversations, replies to questions, delivers diligence materials and arranges founder calls within the authority it received.
+**The founder takes the investor call. The agents handle the digital work before and after it.** Once the founder has set the round criteria and delegated authority, the system can find investors, start eligible conversations, manage diligence, book meetings and deliver what was promised.
 
-![Research through Apify, qualification in Attio, one conversation owner, approved data room replies and a confirmed founder meeting.](assets/fundraising_overview.svg)
+![The automated fundraising cycle from finding angels and VCs to a verified booking, founder call, document delivery and ongoing conversation.](assets/fundraising_overview.svg)
 
-[Set up the automation](policies/Fundraising_Setup.md) · [Follow an investor conversation](policies/Fundraising.md) · [Run the offline exercise](policies/Fundraising.md#try-it-with-fictional-records)
+[Follow the full round](policies/Fundraising.md) · [Copy the setup prompt](policies/Fundraising_Setup.md#copy-the-fundraising-setup-prompt) · [Connect the tools](policies/Fundraising_Setup.md) · [Choose research tools](policies/Investor_Research.md) · [Automate the follow-up](policies/Investor_Call.md)
 
-#### What happens before the first message?
+#### How does the agent know whom to contact?
 
-A fictional factory camera startup is raising **$600,000 at pre-seed**. Its research bot checks **Attio CRM via MCP** for prior discussions and opt-outs. It uses **Apify MCP** and permitted sources such as Crunchbase, AngelList, fund websites and investment announcements to find people whose thesis, stage and check size fit.
+Harbor, a fictional startup building factory inspection cameras, is raising **$600,000 at pre-seed**. Its scout checks Attio CRM through MCP, then uses Apify MCP, permitted Crunchbase and AngelList lookups, investor websites and portfolio announcements to fill gaps. It verifies who makes the decision, the investment thesis, stage, geography and check size.
 
-Maya invests $25,000 to $75,000 in industrial hardware. Her **Investor Fit is 90/100**. Her **Investor Conviction is still unknown** because she hasn’t said anything about this round. The agent saves both assessments, supporting evidence and the next action on [one Attio Deal](policies/Fundraising.md#what-belongs-on-the-card).
+Maya invests $25,000 to $75,000 in industrial hardware. Her [Investor Fit is 90/100](policies/Fundraising.md#how-to-calculate-fit-and-conviction). Her conviction is unknown until she shows interest. A second source mentioning the same deal updates the existing Attio card.
 
-#### Who handles the conversation?
+#### Who keeps the conversation going?
 
-Maya welcomes introductions. Once introduced, the fundraising bot claims the thread. When she asks for pilot results, the bot looks up approved evidence in Isolinear Memory, answers in the conversation and sends the current deck from Google Drive. If she needs a shorter brief, the bot can create one from the same authorized facts and attach it.
+The fundraising Grok Bot takes the approved contact route, claims the thread and handles the replies. Maya asks for pilot data by email, follows up on WhatsApp and requests a call on LinkedIn. The bot uses the verified relationship history to keep its place. It checks the audience on each channel before disclosing anything.
 
-Every reply updates the CRM. New evidence of interest changes [Investor Conviction](policies/Fundraising.md#how-to-calculate-fit-and-conviction). A follow-up from the bot leaves the investor’s last signal unchanged.
+![The conversation continues across email, WhatsApp and LinkedIn. A booking replaces the invitation reminders.](assets/fundraising_threads.svg)
 
-#### When does the founder join?
+When Maya wants to meet, the bot sends the founder’s [Google Calendar booking page or Calendly link](policies/Fundraising_Setup.md#6-connect-the-founders-calendar). A verified booking stops the reminders and triggers a private brief for the founder.
 
-When Maya wants to speak, the bot sends the founder’s **Google Workspace Calendar booking link** or a **Calendly** event link in the same thread. A confirmed booking stops invitation reminders and delivers a private brief to the founder with Maya’s questions, proposed amount, documents already shared and decisions still open.
+#### What happens when the call ends?
 
-[Configure the booking page and handoff](policies/Fundraising_Setup.md#6-connect-the-founders-calendar) · [Track intent, signatures and funds](policies/Fundraising.md#7-track-the-decision-and-verify-the-outcome)
+The founder says **“I’ll send you our updated pitch deck and a breakdown of how we’ll use the funds.”** A scheduled routine picks up the completed meeting record from Wispr Flow Notetaker, Gemini notes in Google Meet or Granola. A supported webhook can start the same work sooner.
+
+![After the founder leaves, the agent matches the transcript, extracts commitments, checks access, sends the agreed files and updates Attio.](assets/fundraising_call.svg)
+
+The agent reads the conversation, retrieves approved evidence from Isolinear Memory and the Google Drive data room, then emails the released deck and a new use-of-funds PDF in the original thread. It records both receipts in Attio. If Maya also requested a restricted cap table, that request stays open until she qualifies for access.
+
+[Read the transcript and example email](policies/Investor_Call.md#turn-spoken-commitments-into-tasks) · [Configure the schedule or webhook](policies/Investor_Call.md#choose-a-schedule-or-an-event) · [Test the whole cycle offline](policies/Investor_Call.md#test-the-complete-loop)
 
 ---
 

@@ -9,11 +9,42 @@ from urllib.parse import unquote
 from install_memory import ROOT, install
 
 
+def check_sections(document, body):
+    """Match the README divider convention without parsing examples as headings."""
+    rows = body.splitlines()
+    fence = None
+    front_matter = body.startswith("---\n")
+    title = False
+    for i, line in enumerate(rows):
+        if front_matter:
+            if i and line == "---":
+                front_matter = False
+            continue
+        if fence:
+            if line.strip().startswith(fence):
+                fence = None
+            continue
+        start = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if start:
+            fence = start[1]
+            continue
+        if line.startswith(("# ", "## ")) and line != "# Agentic Comms":
+            raise ValueError(f"{document}:{i+1}: avoid heading underlines")
+        if line.startswith("### "):
+            if title and (i < 3 or rows[i-3:i] != ["", "---", ""]):
+                raise ValueError(f"{document}:{i+1}: add a divider above this section")
+            title = True
+        if line == "---" and (rows[i+1:i+2] != [""] or
+                              i + 2 >= len(rows) or not rows[i+2].startswith("### ")):
+            raise ValueError(f"{document}:{i+1}: keep dividers at section boundaries")
+
+
 def check_links(root):
     documents = list(root.rglob("*.md"))
     count = 0
     for document in documents:
         body = document.read_text(encoding="utf-8")
+        check_sections(document.relative_to(root), body)
         if document.name == "README.md" and re.search(r"<(?:details|summary)\b", body, re.I):
             raise ValueError(f"Keep README sections visible in {document.relative_to(root)}")
         for link in re.findall(r"\]\(([^)]+)\)", body):

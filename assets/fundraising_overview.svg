@@ -1,63 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="842" viewBox="0 0 780 842" role="img" aria-labelledby="name detail">
-  <title id="name">An angel round from search to founder call</title>
-  <desc id="detail">The scout verifies investors and a fundraising bot owns the conversation. A confirmed booking brings the founder in.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1038" viewBox="0 0 780 1038" role="img" aria-labelledby="name detail">
+  <title id="name">An investor relationship from search to funding</title>
+  <desc id="detail">The founder sets the rules upfront and joins the investor call.</desc>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill:#f4f4f5; font-size:22px }
-    .heading { font-size:26px; font-weight:650 }
-    .label { font-weight:650; text-anchor:middle }
-    .action { font-size:23px; font-weight:600 }
-    .hint { font-size:20px; fill:#c4cbd2 }
+    text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#f4f4f5;font-size:22px}
+    .heading {font-size:27px;font-weight:650}
+    .actor {text-anchor:middle;font-weight:650}
+    .verb {font-size:23px;font-weight:600}
+    .note {font-size:20px;fill:#c4cbd2}
   </style>
-  <rect x="1" y="1" width="778" height="840" rx="19" fill="#191919" stroke="#363636" stroke-width="2"/>
-  <text class="heading" x="26" y="45">An angel round from search to founder call</text>
-  <path d="M26 68H754" stroke="#414141"/>
-  <g id="step-1" transform="translate(0 87)">
-    <rect x="26" width="210" height="80" rx="14" fill="#192c43" stroke="#629ddd" stroke-width="2"/>
-    <text class="label" x="131" y="48" style="fill:#91c5ff">Apify + sources</text>
-    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#629ddd" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
-    <text class="action" x="316" y="32">Find potential investors</text>
-    <text class="hint" x="316" y="63">Check the thesis against recent investments.</text>
-    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  <rect x="1" y="1" width="778" height="1036" rx="19" fill="#191919" stroke="#363636" stroke-width="2"/>
+  <text class="heading" x="24" y="44">An investor relationship from search to funding</text>
+  <text class="note" x="24" y="79">The founder sets the rules upfront and joins the investor call.</text>
+  <path d="M24 99H756" stroke="#444"/>
+  <g id="step-1" transform="translate(0 117)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#85b9fa" fill-opacity=".09" stroke="#85b9fa" stroke-width="2"/>
+    <text class="actor" style="fill:#85b9fa" x="132" y="45">Research</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#85b9fa" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Find angels and VC partners</text>
+    <text class="note" x="313" y="59">Compare the mandate with recent deals.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
   </g>
-  <g id="step-2" transform="translate(0 202)">
-    <rect x="26" width="210" height="80" rx="14" fill="#192c43" stroke="#629ddd" stroke-width="2"/>
-    <text class="label" x="131" y="48" style="fill:#91c5ff">Attio CRM</text>
-    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#629ddd" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
-    <text class="action" x="316" y="32">Qualify and record the fit</text>
-    <text class="hint" x="316" y="63">Check stage, ticket size and prior contact.</text>
-    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  <g id="step-2" transform="translate(0 223)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ba98f4" fill-opacity=".09" stroke="#ba98f4" stroke-width="2"/>
+    <text class="actor" style="fill:#ba98f4" x="132" y="45">Attio</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ba98f4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Qualify and record the evidence</text>
+    <text class="note" x="313" y="59">Track fit separately from interest.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
   </g>
-  <g id="step-3" transform="translate(0 317)">
-    <rect x="26" width="210" height="80" rx="14" fill="#2b233b" stroke="#ac87e5" stroke-width="2"/>
-    <text class="label" x="131" y="48" style="fill:#d0b2ff">Grok Bot</text>
-    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#ac87e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
-    <text class="action" x="316" y="32">Start or resume one conversation</text>
-    <text class="hint" x="316" y="63">Claim the thread and handle follow-ups.</text>
-    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  <g id="step-3" transform="translate(0 329)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ffcb83" fill-opacity=".09" stroke="#ffcb83" stroke-width="2"/>
+    <text class="actor" style="fill:#ffcb83" x="132" y="45">Grok Bot</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ffcb83" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Claim the conversation</text>
+    <text class="note" x="313" y="59">Handle outreach, questions and diligence.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
   </g>
-  <g id="step-4" transform="translate(0 432)">
-    <rect x="26" width="210" height="80" rx="14" fill="#2b233b" stroke="#ac87e5" stroke-width="2"/>
-    <text class="label" x="131" y="48" style="fill:#d0b2ff">Data room</text>
-    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#ac87e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
-    <text class="action" x="316" y="32">Answer questions and share files</text>
-    <text class="hint" x="316" y="63">Retrieve facts and verify who may see them.</text>
-    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  <g id="step-4" transform="translate(0 435)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#93d2ee" fill-opacity=".09" stroke="#93d2ee" stroke-width="2"/>
+    <text class="actor" style="fill:#93d2ee" x="132" y="45">Booking page</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#93d2ee" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Verify the reservation</text>
+    <text class="note" x="313" y="59">Send a brief and stop booking reminders.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
   </g>
-  <g id="step-5" transform="translate(0 547)">
-    <rect x="26" width="210" height="80" rx="14" fill="#352918" stroke="#dea34d" stroke-width="2"/>
-    <text class="label" x="131" y="48" style="fill:#ffcd84">Booking page</text>
-    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#dea34d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
-    <text class="action" x="316" y="32">Offer the founder’s calendar</text>
-    <text class="hint" x="316" y="63">Send the link when the investor wants a call.</text>
-    <path d="M131 85V110 M124 103L131 110L138 103" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  <g id="step-5" transform="translate(0 541)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#c6b4ff" fill-opacity=".09" stroke="#c6b4ff" stroke-width="2"/>
+    <text class="actor" style="fill:#c6b4ff" x="132" y="45">Founder</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#c6b4ff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Hold the investor call</text>
+    <text class="note" x="313" y="59">Discuss the round and agree on next steps.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
   </g>
-  <g id="step-6" transform="translate(0 662)">
-    <rect x="26" width="210" height="80" rx="14" fill="#192c25" stroke="#46bc8d" stroke-width="2"/>
-    <text class="label" x="131" y="48" style="fill:#81e8bc">Founder</text>
-    <path d="M250 40H297 M285 30L297 40L285 50" stroke="#46bc8d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
-    <text class="action" x="316" y="32">Take the meeting with a brief</text>
-    <text class="hint" x="316" y="63">The bot logs the booking and stops reminders.</text>
+  <g id="step-6" transform="translate(0 647)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ffbf80" fill-opacity=".09" stroke="#ffbf80" stroke-width="2"/>
+    <text class="actor" style="fill:#ffbf80" x="132" y="45">Meeting notes</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ffbf80" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Extract promises and deadlines</text>
+    <text class="note" x="313" y="59">Check the speaker, wording and conditions.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
   </g>
-  <path d="M26 781H754" stroke="#414141"/>
-  <text class="hint" x="26" y="818">Only a confirmed booking counts as a meeting. Only matched funds count as cash.</text>
+  <g id="step-7" transform="translate(0 753)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#92bcff" fill-opacity=".09" stroke="#92bcff" stroke-width="2"/>
+    <text class="actor" style="fill:#92bcff" x="132" y="45">Data room</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#92bcff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Send the agreed materials</text>
+    <text class="note" x="313" y="59">Check access and save the sent receipt.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-8" transform="translate(0 859)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#e1b4ed" fill-opacity=".09" stroke="#e1b4ed" stroke-width="2"/>
+    <text class="actor" style="fill:#e1b4ed" x="132" y="45">Thread owner</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#e1b4ed" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Continue until a decision</text>
+    <text class="note" x="313" y="59">Track signatures and funds independently.</text>
+  </g>
+  <path d="M24 980H756" stroke="#444"/>
+  <text class="note" x="24" y="1015">One writer per thread. Humans handle exceptions and legal decisions.</text>
 </svg>

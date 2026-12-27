@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="720" viewBox="0 0 780 720" role="img" aria-labelledby="name detail">
+  <title id="name">How a name becomes a qualified investor</title>
+  <desc id="detail">Two profiles can describe one person with two investment roles.</desc>
+  <style>
+    text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#f4f4f5;font-size:22px}
+    .heading {font-size:27px;font-weight:650}
+    .actor {text-anchor:middle;font-weight:650}
+    .verb {font-size:23px;font-weight:600}
+    .note {font-size:20px;fill:#c4cbd2}
+  </style>
+  <rect x="1" y="1" width="778" height="718" rx="19" fill="#191919" stroke="#363636" stroke-width="2"/>
+  <text class="heading" x="24" y="44">How a name becomes a qualified investor</text>
+  <text class="note" x="24" y="79">Two profiles can describe one person with two investment roles.</text>
+  <path d="M24 99H756" stroke="#444"/>
+  <g id="step-1" transform="translate(0 117)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#85b9fa" fill-opacity=".09" stroke="#85b9fa" stroke-width="2"/>
+    <text class="actor" style="fill:#85b9fa" x="132" y="45">Fund mandate</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#85b9fa" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Pre-seed hardware in the US</text>
+    <text class="note" x="313" y="59">Check size: $25,000 to $75,000.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-2" transform="translate(0 223)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ba98f4" fill-opacity=".09" stroke="#ba98f4" stroke-width="2"/>
+    <text class="actor" style="fill:#ba98f4" x="132" y="45">Directory</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ba98f4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Find a possible match</text>
+    <text class="note" x="313" y="59">A directory entry starts the investigation.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-3" transform="translate(0 329)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ffcb83" fill-opacity=".09" stroke="#ffcb83" stroke-width="2"/>
+    <text class="actor" style="fill:#ffcb83" x="132" y="45">Primary source</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ffcb83" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Confirm current investment rules</text>
+    <text class="note" x="313" y="59">Check recent activity and exclusions.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-4" transform="translate(0 435)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#93d2ee" fill-opacity=".09" stroke="#93d2ee" stroke-width="2"/>
+    <text class="actor" style="fill:#93d2ee" x="132" y="45">Identity</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#93d2ee" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Separate angel and fund roles</text>
+    <text class="note" x="313" y="59">Which capital would fund this check?</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-5" transform="translate(0 541)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#c6b4ff" fill-opacity=".09" stroke="#c6b4ff" stroke-width="2"/>
+    <text class="actor" style="fill:#c6b4ff" x="132" y="45">Attio</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#c6b4ff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">Reuse or create the right Deal</text>
+    <text class="note" x="313" y="59">Record the sources, gaps and next action.</text>
+  </g>
+  <path d="M24 662H756" stroke="#444"/>
+  <text class="note" x="24" y="697">Honor opt-outs even when another directory lists the investor again.</text>
+</svg>

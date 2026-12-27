@@ -1,12 +1,38 @@
 [Overview](../README.md) · [Investor walkthrough](Fundraising.md) · [Setup prompt](../SETUP-PROMPT.md)
 
-# Set up an autonomous fundraising inbox
+### Set up an autonomous fundraising inbox
 
 Start with [one verified sender](../setup/README.md#6-verify-one-real-reply). Use the account that will actually hold the investor conversation. Keep external effects off while running the fictional exercise. This is a configuration recipe for your agents. Live connectors, subscriptions and routing belong in your own workspace.
 
 ![Connect Attio, Apify, inbox, Drive and the founder’s calendar. Each has a separate verification step.](../assets/fundraising_setup.svg)
 
-## 1. Define the round and the bot’s authority
+---
+
+### Copy the fundraising setup prompt
+
+Use this in your private agent workspace. In the first run the bot prepares the proposed connections and rehearses with synthetic data. Switch to live mode within the exact authority the operator provides.
+
+```text
+Read policies/Fundraising_Setup.md, policies/Fundraising.md,
+policies/Investor_Research.md and policies/Investor_Call.md.
+Set up my fundraising workflow. Begin with the fictional Harbor case.
+Ask for the approved round brief, budget, permitted sources, contact rules,
+sender account, founder booking page and handoff limits where missing.
+Check existing integrations and reuse my active writer.
+Connect Attio MCP and Apify MCP within scope. Map inbound triggers and tools.
+Connect approved Isolinear Memory sources and the permitted Drive folder.
+Use my meeting reader and scheduled post-call routine. If I request a webhook,
+route it through the same job store and keep a recovery schedule.
+Test a booking, a canceled meeting, a late transcript, a duplicate event,
+a restricted cap table, an expanded audience and a human takeover.
+Report missing permissions, source coverage and expected cost.
+On authorized live activation, run routine decisions automatically within scope.
+Never place live records, document links, investor notes or credentials in Git.
+```
+
+---
+
+### 1. Define the round and the bot’s authority
 
 Set the round, accepted check sizes, investor types, allowed regions, outreach budget and stop conditions. Decide which audience may receive each document and which questions require the founder. Confirm that the offering and communication route are permitted for the target recipients before enabling outbound contact.
 
@@ -19,7 +45,9 @@ Set the round, accepted check sizes, investor types, allowed regions, outreach b
 
 One bot can perform several jobs. Only the current thread owner may send. Keep campaign decisions separate from permission to write a CRM record.
 
-## 2. Connect Attio through MCP
+---
+
+### 2. Connect Attio through MCP
 
 ![The private card tracks mandate fit independently of investor interest through each turn.](../assets/fundraising_score.svg)
 
@@ -30,7 +58,11 @@ One bot can perform several jobs. Only the current thread owner may send. Keep c
 
 **Check:** Two people at the same fund map to one relevant firm opportunity. An individual investing personal capital can have a separate angel opportunity with its own evidence.
 
-## 3. Connect the research sources
+---
+
+### 3. Connect the research sources
+
+[Pick the authorized actors and sources](Investor_Research.md) for your angel or fund search.
 
 For each source, keep a private mapping from the permitted lookup to the Deal fields. A minimal return record contains the investor name, capacity, current thesis, preferred stages, typical check, region, canonical profile, supporting quotation, source date and date consulted. Mark gaps explicitly.
 
@@ -48,7 +80,9 @@ Use an authorized API, export, directory or permitted scraper for each source. A
 
 **Check:** Replay [Maya, Alex and Jo](Fundraising.md#2-research-qualify-and-route). Only Maya may advance to the approved introduction route. An existing pass, missing thesis or opt-out must have a visible reason in the private record.
 
-## 4. Set up three routines
+---
+
+### 4. Set up three routines
 
 ```mermaid
 flowchart TD
@@ -75,7 +109,7 @@ Create the routines in the hosted workspace where the bots can reach their conne
 
 A timer is useful for sourcing and explicit deadlines. A reply webhook lets the writer continue the conversation immediately. Use a small recovery job to compare saved cursors and reconcile missed events.
 
-### Private routine prompt
+#### Private routine prompt
 
 ```text
 Use the approved round brief and the verified Attio Deal.
@@ -94,7 +128,9 @@ Stop on a pass or opt-out. Escalate only an unresolved or reserved decision.
 
 **Check:** Replay a duplicate inbound event and a CRM failure after a successful send. Expect one reply and one repaired CRM update. Run the same case while a person owns the conversation and expect no automated reply.
 
-## 5. Connect the Google Drive data room
+---
+
+### 5. Connect the Google Drive data room
 
 ![Check the investor’s access, retrieve a released file or generate a summary and verify the channel receipt.](../assets/fundraising_files.svg)
 
@@ -110,7 +146,9 @@ The writer can reply in chat, send the original file or ask an approved document
 
 **Check:** Add an unknown recipient to your fictional thread. The restricted attachment and its link both stay out. A public answer may still go through.
 
-## 6. Connect the founder’s calendar
+---
+
+### 6. Connect the founder’s calendar
 
 ![The fundraising bot offers one Calendar or Calendly link and waits for a verified booking before alerting the founder.](../assets/fundraising_handoff.svg)
 
@@ -149,7 +187,19 @@ Check the booking page from outside the founder’s account. Show only the inten
 
 **Check:** In the [fictional exercise](Fundraising.md#try-it-with-fictional-records), simulate a click, a booking, a duplicate notification, a reschedule and a cancellation. A click leaves the meeting unconfirmed. One active booking produces one current meeting and a single initial founder brief.
 
-## 7. Enable the approved routine
+---
+
+### After the meeting
+
+Configure the [meeting reader and after-call routine](Investor_Call.md#configure-the-after-call-routine) in the same private workspace. Start with the scheduled path. Add the event option later if supported. The agent needs its own authorized reading, file generation, sharing and dispatch tools.
+
+![A delayed meeting transcript enters one job through either a timer or an optional notification.](../assets/fundraising_trigger.svg)
+
+**Check:** Simulate [a transcript with a correction, a sensitive request and a repeated event](Investor_Call.md#test-the-complete-loop). Verify one correct reply and no unintended recipients.
+
+---
+
+### 7. Enable the approved routine
 
 Verify the account, spending cap, authorized audiences, contact restrictions, reply tools, document permissions and scheduling destination. Start with one delegated sender. Automatic operation can proceed within those limits. Stay in sandbox mode if you only want the fictional simulation.
 

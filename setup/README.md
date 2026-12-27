@@ -1,6 +1,6 @@
 [Overview](../README.md) · [Prompt](../SETUP-PROMPT.md) · [Costs](../costs/README.md)
 
-# From a blank workspace to a first reply
+### From a blank workspace to a first reply
 
 Use the [copy prompt](../README.md#copy-setup-prompt) to have an agent do the work, or follow these steps yourself. Both routes use the same checks. If your account is already connected, start at the first check you cannot prove. Keep any existing holds in place.
 
@@ -22,7 +22,9 @@ flowchart TD
     class E test
 ```
 
-## 1. Pick one inbox and a budget
+---
+
+### 1. Pick one inbox and a budget
 
 Choose one account you control. If you have an existing deployment, record its sender, owner, trigger, suppression list, pending replies and pause state before adding any automation. Reuse an existing writer for the same inbox.
 
@@ -37,7 +39,9 @@ For a live inbox, pick [WhatsApp](../channels/whatsapp/README.md), [LinkedIn](..
 
 [Continue to step 2](#2-prepare-a-private-workspace)
 
-## 2. Prepare a private workspace
+---
+
+### 2. Prepare a private workspace
 
 If the setup agent has already prepared a private copy, reuse it. Otherwise [create a private repository from this template](https://github.com/Kian-hdr/agentic-comms/generate) and clone its URL from the Code menu. Alternatively, use the public source directly with the following commands.
 
@@ -58,7 +62,9 @@ The installer copies the reference material and prints the index path. Use that 
 
 [Continue to step 3](#3-define-what-the-bot-may-decide)
 
-## 3. Define what the bot may decide
+---
+
+### 3. Define what the bot may decide
 
 Run the [fictional policy exercise](../sandbox/README.md) before connecting an account. It uses a local rules file and does not send messages.
 
@@ -70,7 +76,7 @@ Look for an answer about Friday pickup and an escalation for a 10% discount. The
 
 **Sandbox checkpoint.** You can explain the two outcomes. Stop here for offline use. You can revise the [example rules](../policies/README.md), try different cases or [test a voice](../sandbox/README.md#ask-an-agent-for-a-voice-test) without touching live accounts.
 
-### Write the operating policy for the live bot
+#### Write the operating policy for the live bot
 
 Use the [role files](../roles/README.md), [policy interview](../policies/README.md) and [memory map](../memory/README.md). Set the operator’s actual discount limit, permitted facts, escalation contact and human takeover behavior. Choose a default tone. The optional WhatsApp profile comes after the reply check.
 
@@ -84,7 +90,9 @@ A policy skill is a folder containing a SKILL.md entry point. Copy the [skill](.
 
 [Continue with live setup](#4-set-up-one-runtime)
 
-## 4. Set up one runtime
+---
+
+### 4. Set up one runtime
 
 Choose **one** option below. The runtime keeps the bot available between messages. The connector gives it access to the selected inbox. Prepare the runtime and keep the new route inactive while you configure it.
 
@@ -96,7 +104,7 @@ Choose **one** option below. The runtime keeps the bot available between message
 
 A local runtime needs an online process to receive work. To keep it running while your laptop sleeps, host the receiver, runtime, memory and connectors somewhere the agent can reach. A cloud webhook alone cannot wake a powered-off local tool.
 
-### Grok Bot
+#### Grok Bot
 
 1. Create or reuse one inbox bot in your Grok workspace. Give it the [role instructions](../roles/README.md) and authorized access to the installed Markdown. Add specialists only where the rules or access differ.
 2. Identify the required tools and read the [MCP servers](https://docs.grok.com/grok-bot/mcp) guide. MCP is the interface the bot uses to call a provider’s tools. Save the list of required operations, then bind the account in step 5.
@@ -108,13 +116,13 @@ A local runtime needs an online process to receive work. To keep it running whil
 
 > On a webhook, validate the event reference against my assigned account. Read AGENTS.md and my role, retrieve the current thread through the bound connector and claim it in the private conversation store. Apply current policy and authorized memory. Reply once in the same conversation when allowed. Record the result. If a send is uncertain, check the thread before doing anything else. Escalate only unresolved decisions. Do not send a summary unless I enabled it.
 
-### Codex
+#### Codex
 
 Open the private workspace, load the [startup instructions](../SETUP-PROMPT.md) and check the available tools with `codex mcp list`. Record any missing inbox tools for step 5. If you have an existing deployment, reuse its queue and writer.
 
 For unattended operation, have a private consumer lease a job, place its opaque identifier in the input and run a fixed instruction such as `codex exec "Handle the next assigned inbox event using AGENTS.md"` in the configured project. Bind the job through a runner-specific tool. Keep untrusted text out of command arguments. Use [noninteractive mode](https://developers.openai.com/codex/noninteractive/) and restrict writes to the approved tools. The process exit code cannot prove a message was sent. If Grok Bot owns the thread, Codex can prepare policy updates or advise it without sending.
 
-### Claude and other agents
+#### Claude and other agents
 
 For Claude Code, open the folder and point its private project instructions at AGENTS.md. Use [Claude Code’s MCP configuration](https://code.claude.com/docs/en/mcp) to add the required tools. With a chat-only agent, attach the linked Markdown files, ask for a checklist and perform provider actions in their dashboards. Verify support for background runs and tool access in the actual runtime.
 
@@ -122,7 +130,9 @@ For Claude Code, open the folder and point its private project instructions at A
 
 [Continue to step 5](#5-connect-the-selected-account)
 
-## 5. Connect the selected account
+---
+
+### 5. Connect the selected account
 
 Use only the channel guide for your pilot. In each guide, complete account access and the receiver configuration first. Wait to activate the new route until the writer and permissions below are verified. Preserve any active human takeover.
 
@@ -134,7 +144,7 @@ Use only the channel guide for your pilot. In each guide, complete account acces
 
 For a dashboard step, use the walkthrough below or navigate the provider’s site yourself. Keep credentials in the supported private fields.
 
-### Bind the provider tools
+#### Bind the provider tools
 
 For a hosted bot, add the authorized channel connector in the bot’s own workspace and confirm it is available to the saved routine. For Claude Code, use the configured MCP client in the same project that will run the role. For Codex, follow the binding example below.
 
@@ -148,7 +158,7 @@ codex mcp list
 
 For bearer authentication use the client’s supported token environment reference instead of the OAuth login. Use distinct names for separate accounts. See [Codex MCP configuration](https://developers.openai.com/codex/mcp/).
 
-### Use Skydive for dashboard setup
+#### Use Skydive for dashboard setup
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) is useful when setup moves from code into a provider’s dashboard. If it’s available in your ChatGPT desktop app for macOS, use it alongside you to find the connected account, open the webhook or MCP settings, fill in public endpoint URLs and check the saved settings. Availability depends on your plan and region. Keep repo edits and repeatable commands in the setup agent.
 
@@ -174,7 +184,7 @@ without reading or showing its value.
 
 If a dashboard blocks a step, use the provider’s documented recovery or approval process. If Skydive is unavailable, follow the same steps by hand.
 
-### Check the account before enabling dispatch
+#### Check the account before enabling dispatch
 
 Ask your setup agent to map the operations it actually sees. A connector can support reading while lacking permission to reply.
 
@@ -186,7 +196,9 @@ Bind one owner, one trigger and one receipt store to the authorized account. Reo
 
 [Continue to step 6](#6-verify-one-real-reply)
 
-## 6. Verify one real reply
+---
+
+### 6. Verify one real reply
 
 When the live account is ready within its existing authorization, activate its single writer. Routine replies can proceed automatically. Use an authorized conversation you control or observe the first eligible inbound event. A fictional policy run cannot prove delivery.
 
@@ -202,7 +214,9 @@ Compare the [three receipts](../troubleshooting/README.md#three-receipts-answer-
 
 [Continue to step 7](#7-personalize-how-the-agent-talks-to-each-person-personamd)
 
-## 7. Personalize how the agent talks to each person (persona.md)
+---
+
+### 7. Personalize how the agent talks to each person (persona.md)
 
 A private `persona.md` file describes how the agent should write to a particular person or audience. It can say “lead with the answer and skip the greeting on an ongoing chat” for a regular buyer, and “include a greeting and the full date” for a first-time customer. It cannot change the approved facts, who can see them or what the bot may promise.
 
@@ -212,6 +226,8 @@ A private `persona.md` file describes how the agent should write to a particular
 
 **Checkpoint.** Record the active bot, account, trigger, receipt reference, budget and pause procedure. Keep a private resume point for every channel. Offer a digest only when requested.
 
-## Pause and resume
+---
+
+### Pause and resume
 
 Stop dispatch in the private owner store first. Pause the routine or provider subscription, preserve pending events and reconcile uncertain sends. To resume, compare the provider thread and last handled ID, recheck current rules and re-enable one owner.

@@ -1,6 +1,6 @@
 [Overview](../../README.md) · [Setup](../../setup/README.md) · [Troubleshooting](../../troubleshooting/README.md)
 
-# Email with Gmail
+### Email with Gmail
 
 For a connected Gmail account, use its incoming-mail trigger when it binds the right mailbox. For a custom webhook use Gmail’s mailbox watch and Google Cloud Pub/Sub. Both wake a bot that reads the thread, applies policy and replies through an authorized Gmail tool.
 
@@ -18,11 +18,15 @@ sequenceDiagram
     G-->>B: Sent message ID
 ```
 
-## Native routine
+---
+
+### Native routine
 
 Connect Gmail to the bot through the account’s own consent screen. Confirm the exact inbox and available read and reply actions. Select the [Gmail trigger](https://docs.grok.com/grok-bot/routine-triggers) for incoming mail and narrow it to the authorized scope. Use the [routine instructions](../../setup/README.md). Read back the mailbox identity before processing. A bot’s own mail address and your connected mailbox are separate destinations. Choose one wake path for each inbox.
 
-## Gmail API to a webhook
+---
+
+### Gmail API to a webhook
 
 1. In a Google Cloud project enable Gmail API and Cloud Pub/Sub. Configure OAuth for the intended mailbox. Grant only the scopes necessary for [reading](https://developers.google.com/workspace/gmail/api/auth/scopes) and sending. A common combination is gmail.readonly and gmail.send. Keep the renewable grant in the private service.
 2. Create a Pub/Sub topic. Grant the Gmail publisher `gmail-api-push@system.gserviceaccount.com` publish access to this topic. Create an authenticated push subscription to your HTTPS adapter. Validate the [push identity and audience](https://cloud.google.com/pubsub/docs/authenticate-push-subscriptions) using Google's supported library before accepting a delivery.
@@ -41,6 +45,8 @@ Connect Gmail to the bot through the account’s own consent screen. Confirm the
 6. Forward each eligible message reference to the [relay](../../relay/README.md) through its private service binding, or invoke the routine directly from your adapter. The recipient bot retrieves the message and full thread via Gmail MCP or an authorized Gmail API wrapper. Check aliases, Reply-To, prior sent mail, drafts and any later human reply before acting.
 7. Use the connector’s reply operation. With the API, construct a [threaded reply](https://developers.google.com/workspace/gmail/api/guides/threads) with matching subject, threadId, References and In-Reply-To, then [send](https://developers.google.com/workspace/gmail/api/guides/sending) the encoded MIME message. Record the returned ID and verify the sent message in the intended thread. A sent item proves submission. Delivery and a human reading the message are separate outcomes.
 
-## Diagnose a quiet inbox
+---
+
+### Diagnose a quiet inbox
 
 Inspect watch expiration, Pub/Sub subscription backlog and the last saved history ID. If the hook fires but the bot has no content, compare the authorized mailbox and cursor with the thread lookup. For a burst, combine changes by thread, read the latest history and cover every unanswered question in one reply. See [Google’s push guide](https://developers.google.com/workspace/gmail/api/guides/push) for renewal, delayed notifications and limits.

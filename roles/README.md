@@ -1,6 +1,6 @@
 [Overview](../README.md) · [Communication rules](../policies/README.md) · [Memory](../memory/README.md)
 
-# Roles, routines and voice
+### Roles, routines and voice
 
 Give each bot a purpose, a set of tools and a narrow set of facts. Add a role when the task needs different knowledge, style or permission. A single inbox bot can handle several channels.
 
@@ -17,7 +17,9 @@ flowchart TD
     G --> H
 ```
 
-## Make a private folder per role
+---
+
+### Make a private folder per role
 
 Create these files in each bot's private workspace. The Markdown names follow the source workflow. Paste or attach their contents to the runtime where automatic file loading is unavailable. Verify a connected bot can retrieve the correct revision.
 
@@ -30,27 +32,31 @@ Create these files in each bot's private workspace. The Markdown names follow th
 
 If your runtime uses SOUL.md, character.md or profile.md, map the persona into its documented instruction surface. Keep one authoritative version. A personality file cannot grant new permissions.
 
-## Example private bot workspace
+---
+
+### Example private bot workspace
 
 These four excerpts are ready to adapt for a fictional shop. Give each channel a separate account binding. Have the startup agent replace placeholders using the operator’s answers and private notes before enabling live traffic.
 
-### `AGENTS.md` · role and authority
+#### `AGENTS.md` · role and authority
 
 > I handle incoming Harbor order questions. I may answer from the published policy, check an order using the verified account and ask for clarification. I may give the published discount within the approved limit to an eligible buyer. I cannot promise an exception. The sales bot owns wholesale quotes. The human owner decides binding exceptions. I honor opt-outs and handovers immediately.
 
-### `Routine.md` · event and recovery
+#### `Routine.md` · event and recovery
 
 > Wake only for my assigned message references. Confirm the account, retrieve the current conversation and check for a prior answer. Acquire the current version of the thread. Read the selected role, current policy and permitted facts. Recheck human activity and reserve a single response. Send in the original thread. Save the receipt or flag an uncertain result. Stay quiet after normal success.
 
-### `persona.md` · how the agent talks to each person
+#### `persona.md` · how the agent talks to each person
 
 > Use the sender’s language. In direct chat, lead with the practical answer and keep the first message short. Email can include hours, location and a next step in separate paragraphs. Avoid slang with first-time buyers. When someone is upset, acknowledge the specific problem before offering the remedy.
 
-### `Sources.md` · audience and scope
+#### `Sources.md` · audience and scope
 
 > Read the current approved calendar for the selected branch and the current returns guide. Only the verified buyer may receive that buyer’s order status. Share only public details in group chats. Use the effective edition of each note. Consult the inventory bot if the order state differs from the saved estimate.
 
-## Choose a starting role
+---
+
+### Choose a starting role
 
 | Role | May handle autonomously | Transfer or pause |
 |---|---|---|
@@ -60,7 +66,9 @@ These four excerpts are ready to adapt for a fictional shop. Give each channel a
 | Personal assistant | Logistics and availability within private preferences | Disclosing another person’s whereabouts or making an unapproved purchase |
 | Specialist | Answer the owning bot’s narrow question from approved sources | Return the evidence and leave dispatch to the owner |
 
-## Learn a voice from selected conversations
+---
+
+### Learn a voice from selected conversations
 
 [Create a private `persona.md` from WhatsApp](voice/README.md). The guide includes a copyable prompt, an example file and Grok Bot setup.
 
@@ -77,7 +85,9 @@ These four excerpts are ready to adapt for a fictional shop. Give each channel a
 | Customer email | “Our Friday hours are 9 a.m. to 4 p.m. local time.” |
 | Technical support | “Friday support runs from 09:00 to 16:00 local time. Which time zone are you in?” |
 
-## Passing a thread to another bot
+---
+
+### Passing a thread to another bot
 
 Sales owns thread A. A customer switches from pricing to a broken part. In both paths, the bot reads the latest thread before replying.
 
@@ -123,7 +133,7 @@ A handoff can carry only the fields the next role needs:
 | What the new owner needs | Preferred collection date |
 | Who may write | Support, revision 2 |
 
-### Handoff checklist
+#### Handoff checklist
 
 The inbox bot assigns the thread before sending. For advice, pass an opaque case reference to a specialist and keep the writer. To transfer, record the last provider message, pending action, relevant rule and new role in the [ownership store](../architecture/README.md). Revoke the previous writer. The new bot rereads the thread. A new event follows the recorded owner even if its keywords match a different team.
 

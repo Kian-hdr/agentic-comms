@@ -1,4 +1,4 @@
-# Connect your agent to the right tools
+### Connect your agent to the right tools
 
 For live replies, follow the channel guides for [WasenderAPI](../channels/whatsapp/README.md), [ConnectSafely](../channels/linkedin/README.md) or [email](../channels/email/README.md). Each guide covers the incoming event, account permissions and reply path.
 
@@ -6,7 +6,9 @@ The optional tools below let you try memory, read a linked device or prepare dra
 
 [Start setup](../SETUP-PROMPT.md) · [How messages travel](../architecture/README.md) · [Memory guide](../memory/README.md)
 
-## Pick a connection
+---
+
+### Pick a connection
 
 | I want to… | Start here | First check |
 | --- | --- | --- |
@@ -18,7 +20,9 @@ The optional tools below let you try memory, read a linked device or prepare dra
 
 These projects have separate installers and permissions. Choose only the capabilities your bot needs. A successful connection proves the agent can reach a tool. Test each provider operation separately.
 
-## What connects to what?
+---
+
+### What connects to what?
 
 ```mermaid
 flowchart LR
@@ -36,19 +40,25 @@ flowchart LR
 
 A webhook tells the receiver that something happened. A connector lets a bot read the details or request an action. Model Context Protocol (MCP) gives agents a common way to discover and call those tools. Installing an MCP server alone leaves event delivery and permission to send as separate setup steps.
 
-## Connect the agent
+---
+
+### Connect the agent
 
 1. **Choose where the agent runs.** A local agent can launch a process over standard input and output (stdio) or reach a local HTTP service. A hosted agent needs a supported connection it can reach from its own runtime.
 2. **Choose a client.** [Codex](https://developers.openai.com/codex/mcp/) and [Claude Code](https://code.claude.com/docs/en/mcp) document both local options. For Grok Bot, check the bot’s available connectors and action permissions. The [xAI remote MCP API](https://docs.x.ai/developers/tools/remote-mcp) documents a separate developer route. Verify the actual bot’s tool list before depending on it.
 3. **Limit access.** Keep credentials in private client settings or a secret manager. Bind one test account and the smallest approved memory folder. A hosted bot cannot reach your laptop through its own `127.0.0.1`. Keep local services private. If remote access is unavailable, give the bot a reviewed, dated set of permitted facts and test how it handles expired facts.
 4. **Check the result.** Reconnect, inspect available tools and resources, and verify the expected account. Confirm the bot can read its test fixture and has no permission to send. Repeat from the runtime that will handle events.
 
-## Set up the channel you use
+---
+
+### Set up the channel you use
 
 - **WhatsApp.** Use [WasenderAPI](../channels/whatsapp/README.md) for the webhook and reply tools. After confirming it reads messages and replies in the same chat, [build a writing profile](../roles/voice/README.md) from your own outgoing examples the connection can read.
 - **LinkedIn.** Use [ConnectSafely](../channels/linkedin/README.md) for message notifications and same-thread replies.
 - **Email.** Use the [Gmail connector or push guide](../channels/email/README.md) and check the intended mailbox and sender.
 
-## Check the whole path
+---
+
+### Check the whole path
 
 In the sandbox, replay the same fictional event twice. Expect one owner, one proposed action, a source reference and zero deliveries. Then disconnect the memory source and ask a question that requires it. Confirm the bot reports the missing evidence and holds the answer. [Diagnose a failed check](../troubleshooting/README.md)

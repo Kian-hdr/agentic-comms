@@ -1,12 +1,14 @@
 [Overview](../README.md) · [Roles](../roles/README.md) · [Practice](../sandbox/README.md)
 
-# Build a communication policy from memory
+### Build a communication policy from memory
 
 A policy answers three questions. What does the sender need? What evidence supports an answer? What may this bot do? Apply the first matching rule in the global controls, then the most specific applicable role rule. A voice profile changes the words, never the decision.
 
-[Fundraising example: qualify angels, handle diligence and verify the outcome](Fundraising.md)
+[Investor journey](Fundraising.md) · [Automated setup](Fundraising_Setup.md) · [Investor sources](Investor_Research.md) · [Call to follow-up](Investor_Call.md)
 
-## Guided interview
+---
+
+### Guided interview
 
 Start with the owner's existing authorized memory, including a basic agent memory if that is all they use. Look for repeated choices, published terms and recent corrections. Propose one default at a time with a short reason. Ask for missing decisions during setup. Once configured, apply them autonomously.
 
@@ -22,7 +24,9 @@ Start with the owner's existing authorized memory, including a basic agent memor
 
 For sparse memory, ask for three frequent requests, one situation they would always decline and one decision only they can make. Use those to generate five fictional cases. When sources conflict, favor current explicit instructions and authoritative records. Look for another approved source, clarify with the sender or withhold the disputed claim.
 
-## Decision tree
+---
+
+### Decision tree
 
 ```mermaid
 flowchart TD
@@ -38,7 +42,9 @@ flowchart TD
  H -->|Human decision required| K[Escalate once]
 ```
 
-## What the owner sees
+---
+
+### What the owner sees
 
 Sales has a 5% discount limit. A buyer asks for 10% on an eligible order. The bot checks whether there is an approved offer, consults a pricing specialist if useful and sends one private decision request only if the exception still needs a person. While that decision is pending, thread B can keep moving.
 
@@ -71,7 +77,7 @@ The operator can **decide one point** or **take control**. A decision allows the
 | Scope | This order and this request only |
 | What changed while waiting | The buyer changed quantity, so eligibility needs a fresh check |
 
-### After the human responds
+#### After the human responds
 
 
 
@@ -94,11 +100,13 @@ flowchart TD
 
 If the owner says “Yes for this buyer,” record an exception on A. If the owner says “From now on all eligible orders over 50 units get 10%,” update the private rule with its start date and eligibility conditions. Keep the two records separate.
 
-### An order exception is different from a failed send
+#### An order exception is different from a failed send
 
 If the sales tool times out, the bot first checks sent history. Asking for a higher discount or repeating the original message cannot resolve a missing receipt. [Follow delivery recovery](../architecture/README.md#recover-a-missing-event).
 
-## Starter table
+---
+
+### Starter table
 
 Customize this table privately. The examples describe fictional businesses. Apply opt-outs, takeover, duplicates and scope limits across all roles.
 
@@ -129,7 +137,9 @@ Customize this table privately. The examples describe fictional businesses. Appl
 | Automated reply or bounce | Machine-generated message | Record, suppress loops and route any legitimate redirect | Account repair needs human action |
 | Unknown topic | No direct rule | Retrieve allowed facts, ask a targeted question or consult another bot | Every permitted route is exhausted |
 
-## Example: a job inquiry
+---
+
+### Example: a job inquiry
 
 ```mermaid
 flowchart TD
@@ -143,7 +153,9 @@ flowchart TD
 - **Soft**: “Thanks for reaching out. We don’t have an opening right now. You’re welcome to check our careers page later this year.”
 - **Firm**: “Thanks for reaching out. We don’t hire for this kind of work, so we’ll pass. I wish you well with your search.”
 
-## Turn the table into a skill
+---
+
+### Turn the table into a skill
 
 Give the role the [policy skill](../skills/communication-policy/SKILL.md). For each private rule record a name, trigger, required evidence, permitted action, stop condition, bot owner, example and counterexample. Put the most specific cases first. Store the fact source, revision and audience beside the rule. Use [the editable example](../sandbox/policy.json) to exercise a small subset.
 

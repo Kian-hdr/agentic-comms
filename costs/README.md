@@ -1,12 +1,14 @@
 [← System overview](../README.md)
 
-# What it costs to run
+### What it costs to run
 
 **Budget $46 per month on average, or $552 for the first year**, for one Grok Bot account, one WhatsApp number, one LinkedIn account and an existing Gmail inbox. Allow **$156 in the first month** because the example pays for a year of LinkedIn access up front.
 
 These are public USD prices checked December 26, 2026. The examples assume a light workload, existing internet and phone service, no trials, no tax and no paid AI overages. Check local checkout prices before subscribing. The template has no license fee.
 
-## Pick a starting point
+---
+
+### Pick a starting point
 
 | Configuration | First month | Monthly equivalent | 12 months |
 | --- | ---: | ---: | ---: |
@@ -19,7 +21,9 @@ These are public USD prices checked December 26, 2026. The examples assume a lig
 
 For all three channels, month one costs $30 + $6 + $120. Months 2 through 12 cost $36 each. If you already pay for the qualifying Grok plan, the two extra connectors together add **$192 per year**. If all services are already covered and have capacity, adding the template costs $0 extra.
 
-## What to buy and why
+---
+
+### What to buy and why
 
 | Component | Selection and limits | Price used |
 | --- | --- | ---: |
@@ -32,14 +36,18 @@ For all three channels, month one costs $30 + $6 + $120. Months 2 through 12 cos
 
 Before paying for a full year, check account eligibility, channel permissions and the availability of the exact webhook and reply tools in your region. A connector subscription covers that provider’s tools. It cannot grant permissions that the underlying network withholds.
 
-## Optional upgrades
+---
+
+### Optional upgrades
 
 - **Setup agent.** Use one agent you already have. [Codex Free](https://developers.openai.com/codex/pricing/) has limited usage. ChatGPT Plus is $20/month ($240 for 12 months). [Claude Pro](https://claude.com/pricing) includes Claude Code at $20 monthly or $200 prepaid annually. An agent used only for installation can stop after setup. A separate always-on runtime needs its own hosting and model budget.
 - **Company mailbox.** If you need a custom address, [Google Workspace Starter](https://workspace.google.com/pricing.html) lists $7/user/month on an annual commitment, or $84 per year before promotions. That takes the three-channel estimate to $636/year plus any domain fee.
 - **Memory.** [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) can use local Markdown at no license cost. [Obsidian](https://obsidian.md/pricing) is free to use. Sync starts at $4/month billed yearly. Add remote storage, indexing, embeddings and model calls only if your chosen memory setup needs them.
 - **Hosting.** Workers Paid starts at $5/month per account. Standard includes 10 million requests and 30 million CPU milliseconds per month, then $0.30 per extra million requests and $0.02 per extra million CPU milliseconds. Track [D1](https://developers.cloudflare.com/d1/platform/pricing/), [Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/) and [Queues](https://developers.cloudflare.com/queues/platform/pricing/) separately if used. A queue write, read and delete usually consume three operations.
 
-## Why a webhook can save credits
+---
+
+### Why a webhook can save credits
 
 Consider the same five-minute inbox check implemented three ways. The first loads the model on every tick. The second uses a small program to check for changes. The third waits for the provider to announce a change.
 
@@ -47,7 +55,7 @@ Consider the same five-minute inbox check implemented three ways. The first load
 
 Both the webhook and a code-only check avoid starting the model when the inbox is empty. A webhook can act before the next timer tick. A low-frequency code check can recover missed notifications. Give the check a saved cursor so it reads only the changes.
 
-### One month with messages
+#### One month with messages
 
 A five-minute schedule runs **8,640 checks** per inbox in 30 days. A webhook can wait for activity and let a small program discard duplicate events and your own outbound echoes before waking a model. It also avoids an average 2½-minute wait for the next check when arrivals are uniformly distributed.
 
@@ -60,7 +68,9 @@ This example cuts starts by **93.1%**. It counts only the work of starting a che
 
 [Grok Bot routine limits](https://docs.grok.com/grok-bot/routine-triggers) currently allow 200 runs/hour per routine and 300 across routines per hour. Check those limits as well as weekly usage. Keep events pending when a trigger hits a cap and reconcile before replay. Enable usage alerts and budget for bursts.
 
-## Recalculate with your own traffic
+---
+
+### Recalculate with your own traffic
 
 Paste this into Python 3 or run it in a local notebook. Amounts are in USD. Replace the sample counts with the totals from your own usage dashboard.
 

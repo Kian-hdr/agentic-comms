@@ -1,6 +1,6 @@
 [Overview](../README.md) · [Policies](../policies/README.md) · [Troubleshooting](../troubleshooting/README.md)
 
-# Try fictional conversations
+### Try fictional conversations
 
 Run this if you want to try a policy before using it. It works offline with Python 3.9 or newer and the standard library. Run from the repository root.
 
@@ -18,7 +18,9 @@ The [messages](messages.json) include an intent and facts so you can isolate the
 | Repeat a message ID on the same account | Only the first copy gets an answer |
 | Change the account and reuse the same ID | The message belongs to a separate account |
 
-## Ask an agent for a voice test
+---
+
+### Ask an agent for a voice test
 
 > Work in sandbox mode with no tools that contact people or update live records. Read the fictional messages, role guide and starter policies. For each case, predict an action and draft the wording as a founder and as a sales rep. Show the evidence and explain any difference. Wait for feedback inside this exercise.
 

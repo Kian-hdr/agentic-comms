@@ -1,6 +1,6 @@
 [Overview](../README.md) · [Channels](../channels/README.md) · [Relay](../relay/README.md)
 
-# Troubleshooting a conversation
+### Troubleshooting a conversation
 
 Start with the last stage you can prove. Use a single provider message ID in a private trace. Keep raw events and customer names out of support tickets. A second live send can make diagnosis harder.
 
@@ -16,7 +16,9 @@ flowchart TD
     G -->|Yes| I[Compare thread and receipt]
 ```
 
-## Trace a quiet inbox
+---
+
+### Trace a quiet inbox
 
 | Symptom | Check first | Recovery and proof |
 |---|---|---|
@@ -38,13 +40,17 @@ flowchart TD
 | Expensive quiet periods | Scheduled model checks, echo events, multiple bots or broad routines | Compare wake counts with unique eligible inbound messages. Keep watch renewal and cursor checks in code. |
 | Digest contains repeated items | Cursor advanced on generation or failed to persist | Reconcile the digest receipt and store the last included outcome after confirmed acceptance. |
 
-## Channel checks
+---
+
+### Channel checks
 
 - [WhatsApp](../channels/whatsapp/README.md): check paired session, inbound event selection, same-chat addressing, session key and provider message status. An MCP read and a webhook subscription are separate checks.
 - [LinkedIn](../channels/linkedin/README.md): check the API seat, actual connected identity, webhook scope, latest thread and reply permission. Distinguish a test notification from an incoming DM.
 - [Gmail](../channels/email/README.md): check watch expiration, Pub/Sub permissions and the saved mailbox cursor. A notification may cover multiple messages. A separate bot mailbox will have different history.
 
-## Three receipts answer three questions
+---
+
+### Three receipts answer three questions
 
 A buyer says they never heard back. Trace the same message ID from intake to the channel before the bot decides to retry.
 
@@ -71,7 +77,9 @@ flowchart TD
 
 In the example receiver, a 200 can mean an ignored event or duplicate. A successful wake shows the routine accepted the reference. The outbound provider ID is the evidence that the sender submitted a reply. Delivery and read status depend on the channel.
 
-## Recover without double sending
+---
+
+### Recover without double sending
 
 Pause only the affected writer. Compare the last accepted inbound ID, the run, the dispatch reservation, the sent folder and the latest human activity. Recover the original event when there is evidence the action never ran. If the provider has already accepted a reply, record that result. Escalate once when an ambiguous delivery cannot be reconciled.
 

@@ -1,11 +1,11 @@
-# Agent entry point
+### Agent entry point
 
 Read [the startup prompt](SETUP-PROMPT.md) on installation. For an existing deployment start with its private index, assigned account, active role and current approved policies. Use [the memory map](memory/README.md) to select only relevant notes.
 
 | Task | Read next |
 |---|---|
 | Install, resume or diagnose | [Setup](setup/README.md), [costs](costs/README.md), [troubleshooting](troubleshooting/README.md) |
-| Configure a fundraising inbox | [Connect research, CRM, Drive and scheduling](policies/Fundraising_Setup.md) and [rehearse a fictional round](policies/Fundraising.md#try-it-with-fictional-records). Keep tests isolated. |
+| Fundraising | [Setup](policies/Fundraising_Setup.md), [source selection](policies/Investor_Research.md), [investor journey](policies/Fundraising.md) and [call follow-up](policies/Investor_Call.md). Bind one owner and audience for each authorized action. Use fictional cases offline. |
 | Set up a personal voice | After WhatsApp read and reply are verified, [build persona.md](roles/voice/README.md) from approved examples accessible through that connection. Keep the profile private. |
 | Answer from memory | [Check recipient clearance](memory/README.md#google-drive-and-recipient-clearance) before retrieval. Reply directly by default. When a file is requested, [create it in the requested format](memory/README.md#creating-a-document-for-a-customer) and verify access before sending. |
 | Bind an account | [Channels](channels/README.md), the selected channel guide, [relay](relay/README.md) |

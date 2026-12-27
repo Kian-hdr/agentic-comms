@@ -1,6 +1,6 @@
 [Overview](../../README.md) · [Companion projects](../../integrations/README.md) · [Troubleshooting](../../troubleshooting/README.md)
 
-# WhatsApp with WasenderAPI
+### WhatsApp with WasenderAPI
 
 The WhatsApp connector has two jobs. The webhook tells the bot **when** a new message arrives. The WasenderAPI MCP server gives the bot tools to **act** on a specific WhatsApp session. Keep the event receiver online even when the computer used for setup is asleep.
 
@@ -22,7 +22,9 @@ sequenceDiagram
     WA-->>Phone: WhatsApp reply
 ```
 
-## Connect one session
+---
+
+### Connect one session
 
 1. Choose a [WasenderAPI plan](https://wasenderapi.com/pricing/) that covers your sessions, webhooks and MCP access. Basic is the starting point for one session. Check that your account permits the intended messaging use.
 2. Create a session in the dashboard. Use WhatsApp's **Linked devices** screen to scan the pairing QR code. Confirm the session shows connected and matches the intended sending account. Keep pairing material private.
@@ -31,7 +33,9 @@ sequenceDiagram
 5. Create a webhook routine for the receiving bot or use your Codex event handler. Deploy an HTTPS receiver on [Cloudflare Workers](https://developers.cloudflare.com/workers/get-started/guide/). Store the routine destination and the session's webhook secret in [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Use a distinct receiver binding for each session so the body cannot select a different account.
 6. In the session settings, add the receiver URL, select **`messages.received`**, enable webhooks and save. Reopen the settings to check both the subscription and the enabled switch. See [webhook setup](https://wasenderapi.com/api-docs/webhooks/webhook-setup) and the [incoming event example](https://www.wasenderapi.com/api-docs/webhooks/webhook-message-received).
 
-## Map the event to one conversation
+---
+
+### Map the event to one conversation
 
 Configure the Worker to check the incoming `X-Webhook-Signature` against the configured WasenderAPI webhook secret using the provider's documented method. Accept only authenticated inbound events. Drop self-authored messages, groups, channels and broadcasts for this direct-message example.
 
@@ -46,17 +50,23 @@ A chat ID ending in `@lid` is a linked identifier. When the sending tool needs a
 
 Persist the event and a pending dispatch together before acknowledging it. For example, use a [Durable Object](https://developers.cloudflare.com/durable-objects/) per account and chat to serialize claims. A retry with the same event ID must find the first record. Acknowledge duplicates without starting another reply.
 
-## Reply and verify
+---
+
+### Reply and verify
 
 Let a bot assigned to the exact thread take precedence over the general inbox bot. Retrieve the event, recent private thread history and relevant memory. Before sending, check for a newer message, a human reply, an opt-out or a change in ownership.
 
 Call `send_text_message` once for the bound session and verified peer. Save the returned message ID. Use `get_message_info` to distinguish provider acceptance from delivery. If the request times out, reconcile the session logs and message state before considering another attempt.
 
-## Personalize replies after verification (persona.md)
+---
+
+### Personalize replies after verification (persona.md)
 
 Once the agent has read a test message and sent an authorized reply in the same conversation, [build a private `persona.md`](../../roles/voice/README.md). With your permission, the agent can look for your own outgoing messages in the history available through this connection. If it can’t find enough examples you personally wrote, give it a small selection from WhatsApp.
 
-## Diagnose a quiet chat
+---
+
+### Diagnose a quiet chat
 
 | Symptom | Next check |
 | --- | --- |

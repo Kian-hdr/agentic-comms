@@ -31,7 +31,7 @@ def install(parent):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
     (destination / "INDEX.md").write_text(
-        "# Communication system\n\n[Memory map](memory/README.md) · "
+        "### Communication system\n\n[Memory map](memory/README.md) · "
         "[Agent instructions](AGENTS.md) · [Setup](SETUP-PROMPT.md) · "
         "[Policy skill](skills/communication-policy/SKILL.md) · [Overview](README.md)\n\n"
         "This copy contains instructions and fictional examples. "

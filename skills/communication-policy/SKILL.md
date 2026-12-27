@@ -3,7 +3,7 @@ name: communication-policy
 description: Decide how to handle an inbound thread using the assigned role, owner preferences, current facts and channel permissions.
 ---
 
-# Handle an assigned conversation
+### Handle an assigned conversation
 
 Read [the decision table](../../policies/README.md), the assigned private role, its current rules and the matching [channel guide](../../channels/README.md). Honor the runtime's scope and mode.
 

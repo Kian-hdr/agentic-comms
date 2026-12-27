@@ -1,4 +1,4 @@
-# Memory for communication agents
+### Memory for communication agents
 
 A customer asks, “Can I return an unopened kit after 20 days?” With an approved 30-day policy, the support bot can answer directly. If the customer asks for an exception on day 45, the bot needs a different rule. A previous exception for another customer grants no authority.
 
@@ -6,7 +6,9 @@ Use this fictional case only for testing. For live conversations, use the operat
 
 [Setup prompt](../SETUP-PROMPT.md) · [Architecture](../architecture/README.md) · [Connectors](../integrations/README.md) · [Troubleshooting](../troubleshooting/README.md)
 
-## How a fact becomes a reply
+---
+
+### How a fact becomes a reply
 
 A buyer asks if an unopened kit can be returned after 20 days. Follow the [sample note](examples/README.md) through the public returns rule and a private purchase check.
 
@@ -28,7 +30,9 @@ flowchart TD
 
 The buyer gets a direct answer to a general question without sharing an order number. A bot needs stronger evidence to discuss an individual purchase.
 
-## Where should the agent look?
+---
+
+### Where should the agent look?
 
 | Question | Source | What to check |
 | --- | --- | --- |
@@ -53,7 +57,9 @@ flowchart TD
     I --> J[Record the verified outcome]
 ```
 
-## Install this guide in a private folder
+---
+
+### Install this guide in a private folder
 
 From the repository root, choose a folder your agent may read. Run the following command with your own destination.
 
@@ -67,7 +73,9 @@ For an existing Isolinear folder, pick a destination **inside the searchable are
 
 Keep private facts, contact records and voice examples outside the public checkout and in folders with the right access. Give each bot only the sources it may read. Use separate folders for different audiences when the reader can search a whole folder. Keep access to private history separate from access to approved answers.
 
-## Connect Isolinear Memory
+---
+
+### Connect Isolinear Memory
 
 [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) searches Markdown and returns passages with their file path, lines and source hash. The hash lets the agent check that the text still matches its search result. The author and effective date tell it whether the rule still applies.
 
@@ -85,7 +93,7 @@ isolinear-memory recall "/path/to/new-private-project" "unopened kit" --text
 
 Use the same private state options throughout if your installation specifies them. If the search returns no hits, check the selected folder, search coverage and capture status. Open the original file to distinguish a missing note from an indexing gap. [How recall works](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/PRODUCT-V1.md)
 
-### Give a bot read access
+#### Give a bot read access
 
 Follow the [Isolinear MCP guide](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) to register a local, read-only server for the intended folder. In a compatible client:
 
@@ -95,7 +103,9 @@ Follow the [Isolinear MCP guide](https://github.com/Kian-hdr/isolinear-memory/bl
 
 For a hosted bot, check access from the hosted runtime. A local process runs on its own computer. Test a permitted source and an out-of-scope fictional source before trusting the connection. [Agent connection options](../integrations/README.md)
 
-## Google Drive and recipient clearance
+---
+
+### Google Drive and recipient clearance
 
 [See the Star View galaxy and setup button](../README.md#how-an-agent-answers-from-isolinear-memory) · [Open the Isolinear Memory project](https://github.com/Kian-hdr/isolinear-memory)
 
@@ -110,7 +120,7 @@ The bot can answer routine questions from approved notes even when the thread ha
 | `Internal/Finance/` | Supplier pricing and margin | Finance only |
 | `Outgoing/Harbor/` | Newly generated customer documents | The bot and the verified people permitted to view each document |
 
-### Configure the connections
+#### Configure the connections
 
 1. **Prepare the sources.** Use Markdown notes in approved folders, for example a private Google Drive location. Give each note an audience, owner, validity dates and allowed uses. If a folder contains mixed material, prepare a narrower approved view before search. Keep the master notes private. A missing audience leaves that note unavailable for outward replies.
 2. **Connect retrieval.** Make the selected folder readable to the runtime. On a computer with a synced Drive folder, follow the [Isolinear setup steps](#connect-isolinear-memory) and register the read-only [MCP adapter](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md). For a hosted bot, use an authenticated remote MCP service with access to the authorized folder, or an approved Drive connector. A local Drive path works only while its host is available. A hosted bot needs its own authorized connection.
@@ -119,7 +129,9 @@ The bot can answer routine questions from approved notes even when the thread ha
 5. **Find evidence and compose.** Call `isolinear_search` in the allowed scope, then `isolinear_fetch` for current passages. Check dates, terms and conflicts. The agent can quote, paraphrase or combine facts only if each statement and the resulting conclusion are permitted. For example, an approved sale price and an internal margin could reveal a supplier’s cost. Keep internal inputs out of the customer’s answer. Refresh the lookup if the source changes.
 6. **Reply in the thread.** Immediately before sending, reread the audience, channel ownership and current policy. If the recipient added a guest, recompute what can be disclosed. Reply with any public facts that stand on their own and move private questions to a verified one-to-one thread. Ask the owner only if a decision or exception remains outside delegated authority.
 
-## Creating a document for a customer
+---
+
+### Creating a document for a customer
 
 **Answer a question with a message. Create a file when the sender asks for one.** For the example above, a direct reply can say, “Saturday pickup is by appointment. The quote is $24 per kit, or $1,200 for 50.” If the buyer then asks for a document, reuse the verified facts after checking that the quote is still valid.
 
@@ -131,7 +143,7 @@ The bot can answer routine questions from approved notes even when the thread ha
 | Spreadsheet (.xlsx) | Calculate quantities and prices from approved inputs. | Recalculate totals. Check hidden cells, formulas, source references and extra sheets. |
 | Shared cloud document | Use the requested authorized service and choose a restricted destination. | Check inherited permissions and who can open or edit it. |
 
-### Send an attachment or share a link
+#### Send an attachment or share a link
 
 1. **Check the request.** Resolve who should receive the result, the format they requested, the current thread owner and which actions the owner has delegated. A request for a file cannot expand the audience for restricted facts.
 2. **Create a fresh file.** Work in an isolated private folder or an authorized cloud workspace. Build from the facts allowed for this audience. Keep the master notes, other customers, internal margins, private URLs and source history out of the file. Check the title, visible content and hidden metadata. Give the file a stable private request ID for recovery.
@@ -139,11 +151,11 @@ The bot can answer routine questions from approved notes even when the thread ha
 4. **Recheck before dispatch.** Verify the latest audience and thread, file version and intended delivery. If a guest joined the group, withhold the restricted attachment and link. A verified direct conversation can receive a separate answer within its own policy.
 5. **Record the result.** Save the receipt and file reference privately. A duplicate webhook reuses the saved outcome. If delivery is uncertain, check history before retrying. If a format or sharing tool is missing, offer the permitted summary in chat and explain the limitation.
 
-### Optional Google Drive route
+#### Optional Google Drive route
 
 Use the [Docs creation guide](https://developers.google.com/workspace/docs/api/how-tos/documents) to create a blank document in an approved folder, then fill it with the selected facts. Check [inherited access](https://developers.google.com/workspace/drive/api/guides/limited-expansive-access) before writing any sensitive material. Use [Drive sharing](https://developers.google.com/workspace/drive/api/guides/manage-sharing) to grant only the needed role, then verify the effective audience before sending the link.
 
-### Try the same request with four audiences
+#### Try the same request with four audiences
 
 Use fictional records in an [isolated sandbox](../sandbox/README.md). Check the proposed wording and the effective audience of any proposed file.
 
@@ -156,7 +168,9 @@ Use fictional records in an [isolated sandbox](../sandbox/README.md). Check the 
 
 The template describes how to connect these services. Your runtime supplies identity checks, audience-aware retrieval and the tools to create and share documents. The [Isolinear reader](https://github.com/Kian-hdr/isolinear-memory/blob/main/docs/MCP.md) has read-only access to the assigned memory.
 
-## Test what the bot learned
+---
+
+### Test what the bot learned
 
 Start with the [fictional source notes](examples/README.md). Ask which rule supports each proposed answer and which passages another role must never disclose.
 
@@ -172,7 +186,9 @@ Use fictional notes in a separate test folder. Run these cases with delivery dis
 
 After a real decision, have an authorized editor update the relevant private note with its owner, source, audience, effective date and review date. Reopen the saved note and repeat the lookup. Keep the provider's delivery record separate.
 
-## Teach the bot a voice
+---
+
+### Teach the bot a voice
 
 [Create `persona.md`](../roles/voice/README.md) from selected messages. Use different voice notes for family and customers. Keep voice examples separate from order facts and permissions.
 
@@ -197,13 +213,17 @@ Choose a few replies you wrote and have permission to use. Remove names, facts a
 
 Save the approved style privately. For example, you can choose short, separate WhatsApp messages and one complete email paragraph. Apply the same fictional return question to both. The style may change while the permitted decision and facts stay the same. See [roles and voice](../roles/README.md) and [the WhatsApp voice guide](../roles/voice/README.md).
 
-## See the connections
+---
+
+### See the connections
 
 Open the existing folder in [Obsidian](https://help.obsidian.md/vault). On a compatible desktop, follow the [Star View installation guide](https://github.com/Kian-hdr/star-view#install-and-open), enable the plugin and run **Star View: Open graph**. Focus on this note and follow a line to the policy or channel guide. Look for missing links and old notes that still point to a retired policy.
 
 Star View displays links for people. The agent follows the underlying Markdown sources. You can use both tools offline with local notes.
 
-## Other ways to retrieve facts
+---
+
+### Other ways to retrieve facts
 
 | Option | How to use it | Check before relying on it |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 [Overview](../../README.md) · [Companion projects](../../integrations/README.md) · [Troubleshooting](../../troubleshooting/README.md)
 
-# LinkedIn direct messages with ConnectSafely
+### LinkedIn direct messages with ConnectSafely
 
 Use the incoming webhook to start a run and LinkedIn MCP tools to read and reply in the original conversation. One Cloudflare Worker can route different conversations to different bots. Each conversation has one writer at a time.
 
@@ -21,7 +21,9 @@ flowchart TD
     Reply --> Receipt[Read back the sent message]
 ```
 
-## Connect an inbox
+---
+
+### Connect an inbox
 
 1. Confirm permission for your integration and use case under [LinkedIn's terms](https://www.linkedin.com/legal/user-agreement) and [API access requirements](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access). A third-party subscription alone cannot grant LinkedIn permissions. Use an account authorized for inbound automation.
 2. Choose a [ConnectSafely API seat](https://connectsafely.ai/pricing/api) for the intended LinkedIn account. Use the provider's account connection flow. Verify the account label against the inbox you intend to handle. Access to profile data alone is insufficient for private replies.
@@ -30,7 +32,9 @@ flowchart TD
 5. Create a dedicated webhook routine on the receiving Grok Bot or register the equivalent event handler for Codex. Deploy an HTTPS [Cloudflare Worker](https://developers.cloudflare.com/workers/get-started/guide/) and bind the target privately. Keep the provider signing secret and the bot destination in separate [secret bindings](https://developers.cloudflare.com/workers/configuration/secrets/).
 6. In the [webhook dashboard](https://connectsafely.ai/docs/webhooks), choose **Create Webhook**, enter the Worker's HTTPS URL, select **`message.received`** and select the exact account. Save the signing secret in the Worker. ConnectSafely displays it once. Keep each subscription tied to its account.
 
-## Translate an event into a reply
+---
+
+### Translate an event into a reply
 
 Verify the [provider signature](https://connectsafely.ai/docs/webhooks/security) over the original request bytes according to the provider's current contract. Check the timestamp for freshness. Acknowledge accepted events within 15 seconds. Save the event and the pending wake together before returning success. Let a durable consumer wake the bot independently of the HTTP request.
 
@@ -46,7 +50,9 @@ Verify the [provider signature](https://connectsafely.ai/docs/webhooks/security)
 
 Before sending, recheck ownership and the latest incoming message. Pause on a human takeover or opt-out. Record the outbound identifier and confirm the reply in the same account and conversation. A webhook receipt confirms intake. A message in the sent thread confirms the reply was recorded. Report delivery only when a provider receipt supports it.
 
-## Trace a missing reply
+---
+
+### Trace a missing reply
 
 | Observation | Next check |
 | --- | --- |

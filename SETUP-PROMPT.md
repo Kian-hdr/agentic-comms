@@ -1,4 +1,4 @@
-# One prompt to set up the system
+### One prompt to set up the system
 
 Copy this block into Grok Bot, Codex, Claude or another agent. Replace the repository URL if using your own fork. Keep private configuration in a separate workspace.
 

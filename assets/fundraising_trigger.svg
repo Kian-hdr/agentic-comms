@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="614" viewBox="0 0 780 614" role="img" aria-labelledby="name detail">
+  <title id="name">Two ways to start the same follow-up</title>
+  <desc id="detail">The meeting ends at 14:25. The final notes appear at 14:32.</desc>
+  <style>
+    text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#f4f4f5;font-size:22px}
+    .heading {font-size:27px;font-weight:650}
+    .actor {text-anchor:middle;font-weight:650}
+    .verb {font-size:23px;font-weight:600}
+    .note {font-size:20px;fill:#c4cbd2}
+  </style>
+  <rect x="1" y="1" width="778" height="612" rx="19" fill="#191919" stroke="#363636" stroke-width="2"/>
+  <text class="heading" x="24" y="44">Two ways to start the same follow-up</text>
+  <text class="note" x="24" y="79">The meeting ends at 14:25. The final notes appear at 14:32.</text>
+  <path d="M24 99H756" stroke="#444"/>
+  <g id="step-1" transform="translate(0 117)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#85b9fa" fill-opacity=".09" stroke="#85b9fa" stroke-width="2"/>
+    <text class="actor" style="fill:#85b9fa" x="132" y="45">Scheduled run</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#85b9fa" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">14:30   ·   Check the meeting</text>
+    <text class="note" x="313" y="59">No final notes yet. Leave the job pending.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-2" transform="translate(0 223)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ba98f4" fill-opacity=".09" stroke="#ba98f4" stroke-width="2"/>
+    <text class="actor" style="fill:#ba98f4" x="132" y="45">Event route</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ba98f4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">14:32   ·   Notes become available</text>
+    <text class="note" x="313" y="59">A supported webhook can start work now.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-3" transform="translate(0 329)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#ffcb83" fill-opacity=".09" stroke="#ffcb83" stroke-width="2"/>
+    <text class="actor" style="fill:#ffcb83" x="132" y="45">Next scan</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#ffcb83" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">14:35   ·   Check for missed work</text>
+    <text class="note" x="313" y="59">Claim the job if nobody has handled it.</text>
+    <path d="M132 80V101M125 94L132 101L139 94" fill="none" stroke="#8296b1" stroke-width="2.4"/>
+  </g>
+  <g id="step-4" transform="translate(0 435)">
+    <rect x="24" y="0" width="216" height="75" rx="14" fill="#93d2ee" fill-opacity=".09" stroke="#93d2ee" stroke-width="2"/>
+    <text class="actor" style="fill:#93d2ee" x="132" y="45">Shared receipt</text>
+    <path d="M252 38H299M287 28L299 38L287 48" stroke="#93d2ee" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="verb" x="313" y="29">One meeting, one set of actions</text>
+    <text class="note" x="313" y="59">A second wake sees the existing record.</text>
+  </g>
+  <path d="M24 556H756" stroke="#444"/>
+  <text class="note" x="24" y="591">Check whether work is already complete before waking the model.</text>
+</svg>

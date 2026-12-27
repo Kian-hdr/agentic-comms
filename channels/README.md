@@ -1,6 +1,6 @@
 [Overview](../README.md) · [Setup](../setup/README.md) · [Routing](../architecture/README.md)
 
-# Channel directory
+### Channel directory
 
 | Channel | Wake signal | Read and reply | Conversation key within the account |
 |---|---|---|---|
@@ -10,7 +10,9 @@
 
 The webhook is the doorbell. A transceiver can receive and transmit. A transmitter sends a reply. An MCP server can expose both, or just one direction. Check what the authorized account actually exposes.
 
-## Three ways to wake the same team
+---
+
+### Three ways to wake the same team
 
 Each path has a different way to find the conversation. The receiver reduces the result to an account, thread and message reference. For WhatsApp and LinkedIn the example uses a separate Worker deployment per connected account.
 
@@ -35,7 +37,9 @@ flowchart TB
 
 A bot can also wake through a native mailbox trigger. Keep only one active wake path for the same inbox. The [Gmail guide](email/README.md) shows how the native path differs from a mailbox watch.
 
-## The same person writes twice
+---
+
+### The same person writes twice
 
 Imagine a buyer emails from a business address, then sends a WhatsApp message from a personal number. The bots can coordinate through an authorized customer record while preserving two separate threads and their audiences.
 
@@ -57,7 +61,9 @@ flowchart TD
 
 A shared name alone cannot establish identity. If the order has already been booked through email, the WhatsApp bot checks the existing booking before it offers another slot. A shared business action needs its own order-level reservation in the host.
 
-## Discover another inbox
+---
+
+### Discover another inbox
 
 1. List authorized connectors and available accounts. Ask the owner which accounts belong in this system. Check the provider’s documented inbound event, eligible plans, scopes and permitted use.
 2. Pick an event that represents a new inbound message. Record how to distinguish an echo, edit, deletion, delivery notice, group mention and replay. If there is no push trigger, record the limitation. A manual read tool cannot start a bot.
@@ -66,7 +72,9 @@ A shared name alone cannot establish identity. If the order has already been boo
 5. Connect the provider to a dedicated authenticated receiver. Deliver only the minimum event reference to the [bot](../setup/README.md). Keep its account binding in a trusted local or hosted configuration. Store state using the [ownership rules](../architecture/README.md).
 6. Document one fictional input and its expected action. Check duplicate delivery, missing context, a human reply and an uncertain send. Record the first real outcome privately. If a provider supplies only acceptance, report that accurately.
 
-## Fill in one row per account
+---
+
+### Fill in one row per account
 
 | Account alias | Inbound type | Thread field | Assigned bot | Read tool | Reply tool | Receipt source |
 |---|---|---|---|---|---|---|
