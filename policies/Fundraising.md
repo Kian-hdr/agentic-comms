@@ -8,7 +8,32 @@ We use agents to find angels and funds, assess their investment history and cont
 
 **Reading the private fundraising board.** We use **Angel 1** as an example label for an individual investor. The tables describe our process. We omit names, portfolio links, contact history, scores, terms and amounts. Fields marked `[redacted]` show where private values belong. No row identifies a particular investor or reports a deal outcome.
 
-[Set up the connectors and routines](Fundraising_Setup.md) · [Investor Fit and Conviction](#how-to-calculate-fit-and-conviction) · [Founder meeting](#the-founder-meeting) · [Practice offline](#try-it-with-offline-records)
+[**Which MCPs should I install for fundraising?**](#which-mcps-should-i-install-for-fundraising) · [Set up the connectors and routines](Fundraising_Setup.md) · [Investor Fit and Conviction](#how-to-calculate-fit-and-conviction) · [Founder meeting](#the-founder-meeting) · [Practice offline](#try-it-with-offline-records)
+
+---
+
+### Which MCPs should I install for fundraising?
+
+**Start with StartupDB and Signed for discovery.** Connect Attio before saving prospects. Add Apify when you need evidence from company announcements or investor websites.
+
+| Priority | Starter MCP | First job |
+|---|---|---|
+| 1 | [StartupDB](https://startupdb.com/api) | Find candidates by stage and sector. Free, read-only, no login. |
+| 2 | [Signed](https://mcp.signed.com/investors/) | Look for angels investing personally. No login required. |
+| 3 | [Attio](https://attio.com/help/reference/attio-ai/attio-mcp) | Check existing relationships and exclusions before creating a Deal. Requires OAuth. |
+| 4 | [Apify](https://docs.apify.com/mcp) | Give the scout selected scraping tools called Actors. Set a spending limit before running them. |
+
+**Optional.** Add [OpenVC’s beta MCP](https://www.openvc.app/ai-startup-fundraising) for fund mandates. Reuse your calendar and meeting notes for follow-up.
+
+**Paid alternatives.** Choose [Crunchbase](https://data.crunchbase.com/docs/mcp-overview) or [Dealroom](https://dealroom.co/mcp/) when you need round history. Check when Angel 1 first invested and whether VC 1 participated in a later round.
+
+[Install in Codex, Claude Code or Grok Bot](Fundraising_Setup.md#connect-the-fundraising-mcps) · [Compare research providers](Investor_Research.md#choose-an-investor-data-connector) · [Connect notes and documents](Fundraising_Setup.md#meeting-and-document-connectors)
+
+Installing a connector gives the agent access to tools. Keep sending disabled until you configure the outreach rules.
+
+---
+
+### From research to the founder call
 
 <div align="center">
 
@@ -99,7 +124,7 @@ flowchart TD
 We use **[Attio](https://attio.com/) through MCP** for relationship records, **[Apify](https://docs.apify.com/integrations/grok-bot) through MCP** for authorized discovery and **[Isolinear Memory](../memory/README.md)** for approved source material. MCP lets the bot call those tools from the same routine. The bot needs separate permissions to read, update records, send messages and share files.
 
 1. Connect the intended Attio workspace and list its objects, attributes and available list entries. Check the fundraising pipeline and existing stages before mapping fields. Use private aliases for credentials.
-2. Run an approved search actor through Apify MCP. For sources such as [Crunchbase](https://www.crunchbase.com/) and [AngelList](https://www.angellist.com/), use the access your account permits, such as a licensed export, authorized API or allowed public page. Record the original source and date. A directory hit is a lead to verify.
+2. Run an approved search actor through Apify MCP. For [Crunchbase](https://data.crunchbase.com/docs/mcp-overview), use the access your account permits, such as a licensed export, authorized API or allowed public page. Record the original source and date. A directory hit is a lead to verify.
 3. Match the firm by domain and the person by verified profile or business address. Check linked deals, prior rounds and suppression records. A shared surname or company name alone cannot identify the right investor.
 4. Update the existing record when it matches. For a new qualified opportunity, create one Deal for this round, link its people and company and set its pipeline, stage and accountable owner. Two partners at one fund normally share the firm’s opportunity. Create a standalone angel opportunity when the person invests independently.
 5. Read back the saved record and associations through MCP before putting the opportunity in the contact queue. Keep an unqualified name in research until its missing facts are resolved. If your connector lacks a write operation, mark the update pending.

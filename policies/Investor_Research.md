@@ -12,16 +12,45 @@ At Exlumina we work backward from comparable companies. We start with the stage 
 
 ---
 
+### Choose an investor data connector
+
+[Install the starter MCPs](Fundraising_Setup.md#connect-the-fundraising-mcps) first. Add one source when you can name the field you still need.
+
+#### Optional discovery and verification
+
+| Need | Connection and first check |
+|---|---|
+| Fund thesis and application route | Follow [OpenVC’s beta MCP setup](https://www.openvc.app/ai-startup-fundraising). Prefer its direct connector for supported queries. Check the current mandate on the fund website. |
+| VC coverage | Compare [Capital Atlas](https://capitalatlas.ai/vc-mcp) and [VCsift](https://www.vcsift.com/api/). Check transport and available search fields before choosing. |
+| Family offices | Use [Yedabase](https://yedabase.com/mcp) to research mandate and geography. |
+| Warm introductions | Connect [CTD](https://ctd.ai/integrations-mcp) at `https://app.ctd.ai/mcp`. Confirm the relationship privately. |
+| Additional evidence | Use [Parallel](https://parallel.ai/mcp) for source research or [Apollo](https://docs.apollo.io/docs/apollo-mcp) for permitted contact verification. Keep messaging disabled. |
+| Existing fund operations | [AngelList](https://claude.com/marketplace/connectors/angellist) supports administration of existing funds and vehicles. Use the discovery sources above for broad prospect searches. |
+
+#### Paid alternatives and account limits
+
+| Provider | How to connect and what to verify |
+|---|---|
+| [Crunchbase](https://data.crunchbase.com/docs/mcp-overview) | Follow the provider’s client setup with licensed access. Retrieve a comparable company’s round history and match the investing entity to the entry round. |
+| [Dealroom](https://dealroom.co/mcp/) | Register `https://mcp.dealroom.app/mcp`. For Codex configure the provider’s API key through its documented private authentication settings. Check the earliest verified round for VC 1. |
+| [8Raise](https://8raise.com/api-docs) | Add `https://mcp.8raise.com/mcp`. Inspect `find_company_investors` and the run price before authorizing a paid lookup. |
+| [Angels Partners](https://angelspartners.com/ai-assistant) | Connect `https://angelspartners.com/mcp-app` with Prime or Managed access. Keep outreach confirmation enabled. |
+| [Tracxn](https://help.tracxn.com/en/articles/15131870-available-data-tools-with-tracxn-mcp) | Inspect the data tools available under your subscription and confirm round coverage. |
+
+Use the same [qualification checks](#turn-a-batch-into-a-shortlist) across providers. A repeated announcement counts once.
+
+---
+
 ### Which scraper or source should I use?
 
-MCP is how the agent calls a service. Apify runs individual scrapers called Actors. Crunchbase and AngelList are sources. A licensed data connector can supply the same fields as a scraper. Use only a route permitted by the source, the subscription and the research mandate. Check coverage, pricing and export rights before each paid run.
+MCP is how the agent calls a service. Apify runs individual scrapers called Actors. Crunchbase provides investment data. AngelList primarily serves fund administration. A licensed data connector can supply the same fields as a scraper. Use only a route permitted by the source, the subscription and the research mandate. Check coverage, pricing and export rights before each paid run.
 
 | Source or research tool | Best question to ask | Evidence to bring back |
 |---|---|---|
 | [Attio MCP](https://attio.com/help/reference/attio-ai/attio-mcp) | Who has already spoken to this investor? | Relationship owner, open opportunity, last contact and holds |
 | [Crunchbase](https://data.crunchbase.com/) · [Apify search example](https://apify.com/curious_coder/crunchbase-scraper) | Who participated in early rounds of comparable companies? | Announced round, date, fund and co-investors |
 | [AngelList](https://www.angellist.com/) | Who leads a relevant syndicate or vehicle? | Named lead and investment vehicle where available to your account |
-| [OpenVC](https://www.openvc.app/) · [Investor search Actor](https://apify.com/normdata/openvc-investors-scraper) | Which funds accept submissions at the right stage? | Published criteria and intake route |
+| [OpenVC beta MCP](https://www.openvc.app/ai-startup-fundraising) | Which funds accept submissions at the right stage? | Published criteria and intake route |
 | [Signal by NFX](https://signal.nfx.com/) · [Investor discovery Actor](https://apify.com/redoy49/signal-nfx-investor-scraper) | Which partners focus on this stage and industry? | Partner, focus and a lead to a possible introduction |
 | [Dealroom](https://dealroom.co/) · [Portfolio Actor](https://apify.com/silentflow/dealroom-scraper-ppe) | Which funds repeatedly back similar companies? | Portfolio links and activity by region |
 | [Shizune](https://shizune.co/) · [Investor directory Actor](https://apify.com/normdata/shizune-scraper) | Which investors have relevant patterns in a specific market? | Candidate names and comparable investments |

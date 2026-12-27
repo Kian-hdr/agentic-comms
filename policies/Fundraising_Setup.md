@@ -12,6 +12,65 @@ Start with [one verified sender](../setup/README.md#6-verify-one-real-reply). Us
 
 ---
 
+### Connect the fundraising MCPs
+
+Choose your client. Run each command once in the workspace where you want the connector. Start with the first two lines for a research-only session.
+
+#### Codex
+
+```sh
+codex mcp add startupdb --url https://mcp.startupdb.com/mcp
+codex mcp add signed --url https://mcp.signed.com/investors/
+codex mcp add attio --url https://mcp.attio.com/mcp
+codex mcp login attio
+codex mcp add apify --url https://mcp.apify.com
+codex mcp list
+```
+
+#### Claude Code
+
+```sh
+claude mcp add --transport http startupdb https://mcp.startupdb.com/mcp
+claude mcp add --transport http signed https://mcp.signed.com/investors/
+claude mcp add --transport http attio https://mcp.attio.com/mcp
+claude mcp add --transport http apify https://mcp.apify.com
+claude mcp list
+```
+
+Open `/mcp` in Claude Code to finish authentication. In Codex use `codex mcp login apify` if the server advertises OAuth. Verify the selected account and workspace before granting access.
+
+#### Grok Bot
+
+In the fundraising bot’s connector settings, add a custom remote MCP for each service. Paste only the HTTPS URL from the commands above. Choose no authentication for StartupDB and Signed. Use the provider sign-in for Attio and Apify where supported. If the client lacks the required OAuth flow or header support, leave that connector disconnected and use a supported client. Keep credentials in the client’s private credential settings.
+
+#### Check each connection without sending
+
+| Connector | Read-only test | Expected result |
+|---|---|---|
+| StartupDB | List available search tools and inspect their input fields. | A discovery tool is available without a login. |
+| Signed | Inspect the angel search tool schema. | You can identify supported filters without retrieving personal records. |
+| Attio | In an isolated test workspace, look up preloaded Angel 1 and VC 1 twice. | The same test records appear both times. No writes. |
+| Apify | Inspect one permitted Actor’s input schema and cost before execution. | No billable Actor run starts. |
+
+Disable send, campaign, sharing and CRM write tools during these checks. If an account lacks read-only scopes, limit the tools exposed to the agent. [Choose a source for comparable deals](Investor_Research.md#choose-an-investor-data-connector).
+
+---
+
+### Meeting and document connectors
+
+Keep your existing calendar and note taker if they already expose the required records. Connect one tool per job.
+
+| Job | Connection | Check |
+|---|---|---|
+| Booking | [Calendly](https://calendly.com/blog/mcp-server) at `https://mcp.calendly.com/` or the [founder’s calendar](#6-connect-the-founders-calendar) | Read the booking status and reschedules. |
+| Transcript | [Wispr Flow Notetaker](https://docs.wisprflow.ai/articles/9551372685-connect-an-mcp-client-to-wispr-flow) | Copy the exact URL from Settings → MCP privately. Check access to completed notes. |
+| Alternative notes | [Granola](https://www.granola.ai/blog/granola-mcp) at `https://mcp.granola.ai/mcp` or [Fathom](https://developers.fathom.ai/mcp-docs) | Match one completed meeting to its record. |
+| Optional deck sharing | [DocSend](https://help.dropbox.com/integrations/connect-docsend-mcp-server) at `https://docsend.com/mcp` or [Papermark](https://docs.papermark.com/docs/mcp) at `https://mcp.papermark.com/mcp` | Inspect an offline test document’s audience before enabling delivery. |
+
+[Configure transcript processing](Investor_Call.md) · [Check file permissions](#5-connect-the-google-drive-data-room)
+
+---
+
 ### Copy the fundraising setup prompt
 
 Use this in your private agent workspace. In the first run the bot prepares the proposed connections and rehearses with synthetic data. Switch to live mode within the exact authority the operator provides.
@@ -79,7 +138,7 @@ Add the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp) to 
 | Source | What to look for | How to validate it |
 |---|---|---|
 | Crunchbase | Companies, financing dates, investors and rounds | Check the named investor’s role and whether the investment was personal or institutional. Use a licensed route where required. |
-| AngelList | Angel, syndicate or vehicle information available to your account | Verify the lead, current stage and decision maker through the approved profile or primary source. |
+| AngelList fund administration | Angel, syndicate or vehicle information available to your account | Verify the lead, current stage and decision maker through the approved profile or primary source. |
 | Investor or fund website | Mandate, geography, check size and preferred way to apply | Keep a dated passage and any exclusions. Distinguish a seed mandate from a pre-seed mandate. |
 | Portfolio announcements and referrals | Evidence of a relevant check or a trusted introduction | Confirm the investor’s role and date. Verify the introducer’s relationship and permission to introduce. |
 | Existing CRM and inbox | Prior interest, passes, promises and opt-outs | Resolve the latest state before creating an opportunity or initiating contact. |
