@@ -2,6 +2,8 @@
 
 ### How we run fundraising at Exlumina
 
+**Contributed by Exlumina, Inc.** · [@Exlumina on GitHub](https://github.com/Exlumina)
+
 We use agents to find angels and funds, assess their investment history and continue the conversation through diligence. The founder takes the call. Afterward, the agent reads the transcript and completes the agreed work.
 
 **Reading the private fundraising board.** We use **Angel 1** as an example label for an individual investor. The tables describe our process. We omit names, portfolio links, contact history, scores, terms and amounts. Fields marked `[redacted]` show where private values belong. No row identifies a particular investor or reports a deal outcome.
