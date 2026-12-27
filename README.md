@@ -29,7 +29,7 @@ Keep chats and secrets private.
 
 If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
 
-[How it works](#how-it-works) · [Fundraising](#how-a-founder-runs-an-angel-round) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
+[How it works](#how-it-works) · [Fundraising](#how-exlumina-runs-fundraising) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
 
 ---
 
@@ -125,6 +125,8 @@ For **20 eligible messages a day over 30 days**, a five-minute model check start
 ![Model starts over 30 days on a shared scale. Scheduled checks 8,640. Webhook 600.](assets/model_starts.svg)
 
 A lightweight timer can check for missed events without calling the model. Keep that recovery path for dropped notifications. A scheduled digest can summarize completed work on request. Neither needs to run an inbox agent on an empty thread. [Adjust the inputs](costs/README.md) · [See how recovery works](architecture/README.md#recover-a-missing-event)
+
+[![How to set up webhooks](assets/webhook_guide.svg)](integrations/README.md#how-to-set-up-webhooks)
 
 ---
 
@@ -232,37 +234,13 @@ The difference is **who can send the next message**. A specialist giving advice 
 
 ---
 
-### How a founder runs an angel round
+### How Exlumina runs fundraising
 
-**The founder takes the investor call. The agents handle the digital work before and after it.** Once the founder has set the round criteria and delegated authority, the system can find investors, start eligible conversations, manage diligence, book meetings and deliver what was promised.
+We use Crunchbase and Apify MCP to find investors who backed similar companies at our stage. Grok Bot manages the conversation in Attio, sends the booking link and follows up on promises after the founder takes the call.
 
-![The automated fundraising cycle from finding angels and VCs to a verified booking, founder call, document delivery and ongoing conversation.](assets/fundraising_overview.svg)
+![Research checks fit. Qualified investors enter a conversation. A meeting leads to follow-up in the same thread.](assets/fundraising_overview.svg)
 
-[Follow the full round](policies/Fundraising.md) · [Copy the setup prompt](policies/Fundraising_Setup.md#copy-the-fundraising-setup-prompt) · [Connect the tools](policies/Fundraising_Setup.md) · [Choose research tools](policies/Investor_Research.md) · [Automate the follow-up](policies/Investor_Call.md)
-
-#### How does the agent know whom to contact?
-
-Harbor, a fictional startup building factory inspection cameras, is raising **$600,000 at pre-seed**. Its scout checks Attio CRM through MCP, then uses Apify MCP, permitted Crunchbase and AngelList lookups, investor websites and portfolio announcements to fill gaps. It verifies who makes the decision, the investment thesis, stage, geography and check size.
-
-Maya invests $25,000 to $75,000 in industrial hardware. Her [Investor Fit is 90/100](policies/Fundraising.md#how-to-calculate-fit-and-conviction). Her conviction is unknown until she shows interest. A second source mentioning the same deal updates the existing Attio card.
-
-#### Who keeps the conversation going?
-
-The fundraising Grok Bot takes the approved contact route, claims the thread and handles the replies. Maya asks for pilot data by email, follows up on WhatsApp and requests a call on LinkedIn. The bot uses the verified relationship history to keep its place. It checks the audience on each channel before disclosing anything.
-
-![The conversation continues across email, WhatsApp and LinkedIn. A booking replaces the invitation reminders.](assets/fundraising_threads.svg)
-
-When Maya wants to meet, the bot sends the founder’s [Google Calendar booking page or Calendly link](policies/Fundraising_Setup.md#6-connect-the-founders-calendar). A verified booking stops the reminders and triggers a private brief for the founder.
-
-#### What happens when the call ends?
-
-The founder says **“I’ll send you our updated pitch deck and a breakdown of how we’ll use the funds.”** A scheduled routine picks up the completed meeting record from Wispr Flow Notetaker, Gemini notes in Google Meet or Granola. A supported webhook can start the same work sooner.
-
-![After the founder leaves, the agent matches the transcript, extracts commitments, checks access, sends the agreed files and updates Attio.](assets/fundraising_call.svg)
-
-The agent reads the conversation, retrieves approved evidence from Isolinear Memory and the Google Drive data room, then emails the released deck and a new use-of-funds PDF in the original thread. It records both receipts in Attio. If Maya also requested a restricted cap table, that request stays open until she qualifies for access.
-
-[Read the transcript and example email](policies/Investor_Call.md#turn-spoken-commitments-into-tasks) · [Configure the schedule or webhook](policies/Investor_Call.md#choose-a-schedule-or-an-event) · [Test the whole cycle offline](policies/Investor_Call.md#test-the-complete-loop)
+[![How fundraising works](assets/fundraising_guide.svg)](policies/Fundraising.md)
 
 ---
 

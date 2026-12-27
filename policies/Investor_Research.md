@@ -2,7 +2,7 @@
 
 ### Find the right investor
 
-Start with the round. Harbor needs a pre-seed investor who understands industrial cameras, invests in the US and can write a $50,000 check. The scout has two jobs. It first checks whether the research is reliable. Then it decides whether the investor is a fit.
+At Exlumina we work backward from comparable companies. We start with the stage and thesis in our private round brief, then look for the people who actually funded similar teams. **Angel 1** represents an example investor. The underlying investor list and board values stay private.
 
 ![Research starts with a mandate, checks current evidence and separates personal investments from fund investments before updating Attio.](../assets/fundraising_discovery.svg)
 
@@ -36,7 +36,7 @@ Third-party Actors are candidate tools. Validate the maintained version, date, c
 
 ### Build a search in three passes
 
-1. **Start with similar companies.** Find three companies solving adjacent factory problems. Search their early announcements. Extract who participated in the first relevant round, separating early checks from later participation.
+1. **Start with comparable companies.** Search for satellite manufacturers and suppliers of orbital infrastructure. Compare what each company was building when it raised. Separate manufacturing businesses from software companies serving the same customers.
 2. **Trace the decision maker.** Open the primary thesis and the partner biography. Ask who signed off on a relevant check and in what capacity. A corporate advisor can be helpful without controlling an investment budget.
 3. **Look for a route.** Check Attio and authorized introductions for an existing relationship. Record a named introduction, invitation to apply, permitted message channel or no permitted path. A listed address does not itself authorize a campaign.
 
@@ -44,21 +44,46 @@ Third-party Actors are candidate tools. Validate the maintained version, date, c
 
 ### Turn a batch into a shortlist
 
+**Trace Angel 1 back to the original investment.** An investor directory gives us a lead. The agent checks what that person funded and when.
+
 ```mermaid
 flowchart TD
-    A[40 fictional source entries] --> B[Merge 12 repeated identities]
-    B --> C[28 distinct candidates]
-    C --> D[4 suppressed contacts]
-    C --> E[24 candidates to assess]
-    E --> F[9 stage or mandate mismatches]
-    E --> G[8 missing evidence]
-    E --> H[7 qualified opportunities]
-    H --> I[3 approved introductions]
-    H --> J[2 eligible direct routes]
-    H --> K[2 waiting for a route]
+    A[Exlumina round brief] --> B[Crunchbase funding rounds]
+    B --> C[Match investor to round and company]
+    C --> D[Apify MCP reads permitted public sources]
+    D --> E{Who invested?}
+    E -->|Individual| F[Angel 1]
+    E -->|Fund| G[Check fund mandate and partner]
+    E -->|Unclear| H[Keep in research]
+    F --> I[Compare entry stage and thesis]
+    G --> I
+    I --> J{Current mandate fits?}
+    J -->|Yes| K[Check founder fit and contact route]
+    J -->|Unclear| H
+    J -->|No| L[Save exclusion in Attio]
 ```
 
-**Result:** 40 records yield five possible contact tasks. Both candidates without a route stay in research. A qualified lead can wait in Attio indefinitely if contact is not permitted.
+| Step | What we look up | What goes on the board |
+|---|---|---|
+| **1. Search Crunchbase** | Use licensed access to find comparable organizations. Read funding rounds in date order. Join each round to its participating investors and keep the earliest **verified** participation for each pair. | Company, round reference, date, stage and source. Mark earlier participation unknown when coverage is incomplete. |
+| **2. Check the original announcement** | Through Apify MCP, run an approved scraper on permitted company newsrooms, investor websites and portfolio pages. Extract the named investing entity and the relevant passage. | Original URL, date, role and evidence. A partner quoted on behalf of a fund gets fund credit only. |
+| **3. Compare the businesses** | What did each company sell, who bought it and what had the founders demonstrated at entry? A satellite manufacturer building its first production line and a mature imagery reseller can both carry the same space tag. | Record the shared technical or commercial challenge and the most important difference. |
+| **4. Check stage** | Compare the first verified check with our current round. If Angel 1 only joined a later growth round, the portfolio match alone leaves early-stage fit unproven. | Entry stage, follow-on history, geography and check range. Keep undisclosed amounts unknown. |
+| **5. Check founder fit** | Look for a stated preference for technical founders or evidence of backing teams taking hardware from prototype to production. Compare that evidence with the approved founder brief. | Save the specific connection and source. Leave unsupported preferences blank. |
+| **6. Check the current thesis** | Read the latest mandate, exclusions and recent activity. Resolve conflicting sources before outreach. | Write the [fit rationale](Fundraising.md#how-to-calculate-fit-and-conviction), evidence gaps and permitted introduction route. |
+
+**Angel 1 on the private board**
+
+| Field | Public view |
+|---|---|
+| Comparable company and investment announcement | [redacted] |
+| Investing entity and stage at entry | [redacted] |
+| Founder fit and thesis evidence | [redacted] |
+| Fit score and latest investor signal | [redacted] |
+
+The scout checks Attio again before handing over the record. A duplicate source strengthens the record only if it supplies independent evidence. A missing contact route keeps the Deal in research.
+
+[Crunchbase organization cards](https://data.crunchbase.com/reference/getorganizationcard-2) · [Apify MCP](https://docs.apify.com/platform/integrations/mcp)
 
 ---
 
@@ -67,7 +92,7 @@ flowchart TD
 | Observation | Result |
 |---|---|
 | A directory says seed. The current fund page explicitly excludes pre-seed. | Hold for this round. Record the exclusion and the review date. |
-| A profile cites a $2 million fund check. The person’s angel range is missing. | Keep the institutional opportunity separate. Leave the individual check size unknown. |
+| A fund discloses its check range. The partner’s personal range is unknown. | Keep the institutional opportunity separate. Leave the individual check size unknown. |
 | An old CRM record matches a person now working at a different fund. | Preserve the person and history. Check the new firm and its decision process separately. |
 | Two sources repeat the same announcement. | Keep one underlying piece of evidence. A syndicated copy adds no independent confirmation. |
 | A portfolio company introduces the investor in an existing conversation. | Resume the relationship through its current writer. Cancel competing outreach. |

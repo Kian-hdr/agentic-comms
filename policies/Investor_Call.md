@@ -4,7 +4,7 @@
 
 In the regular workflow the founder has one scheduled job: **speak with the investor**. The agents prepare the meeting, capture the discussion, deliver agreed work and keep the conversation moving. A human returns only when a decision exceeds the bot’s mandate, a required human signature is due or a case cannot be resolved with the available evidence.
 
-This is a walkthrough of a configured system. The template supplies the instructions, examples and checks. You connect the meeting, inbox, file and CRM tools in your private runtime. The names, times and records below are fictional.
+At **Exlumina** we use a scheduled routine to retrieve completed Wispr Flow notes through MCP. The webhook is an optional extension. Angel 1 is the example investor label. We omit the transcript, exact times, private correspondence and document references.
 
 ![A completed call becomes a checked set of commitments, approved documents, one email and a verified CRM update.](../assets/fundraising_call.svg)
 
@@ -12,16 +12,15 @@ This is a walkthrough of a configured system. The template supplies the instruct
 
 ### Before the call
 
-Maya asks to meet on LinkedIn. The fundraising Grok Bot reads the existing Deal, confirms the contact and sends the founder’s Google Calendar appointment page once. Calendly works with the same decision rule. When the bot sees a matching active booking, it saves the event reference, stops invitation reminders and privately gives the founder the latest brief.
+Angel 1 asks to meet on LinkedIn. The fundraising Grok Bot reads the existing Deal, confirms the contact and sends the founder’s Google Calendar appointment page once. Calendly works with the same decision rule. When the bot sees a matching active booking, it saves the event reference, stops invitation reminders and privately gives the founder the latest brief.
 
 | Time | What happens automatically |
 |---|---|
-| Before the meeting | Recheck attendees, open questions, contact history and the versions Maya has already seen. |
-| 14:00 | The founder joins and speaks with Maya. The meeting tool captures authorized notes using the agreed recording and notification settings. |
-| 14:25 | The call ends. Its record becomes eligible for follow-up. |
-| 14:30 | A scheduled run checks for final notes. If they are still processing, the bot saves a retry time. |
-| 14:32 | The transcript becomes available. An optional provider event can wake the same job early. |
-| 14:35 | The next scheduled check picks up the record unless the event already did. |
+| Before the meeting | Recheck attendees, open questions, contact history and the versions Angel 1 has already seen. |
+| During the call | The founder speaks with Angel 1. Capture authorized notes with the agreed settings. |
+| Call ends | Match the meeting to the private board record. |
+| Scheduled check | If notes are still processing, keep the task pending. |
+| Transcript ready | Read the complete record once and begin follow-up. |
 
 ---
 
@@ -72,14 +71,14 @@ flowchart TD
     I --> L[Save outcome and receipt]
 ```
 
-| Fictional transcript excerpt | Interpretation | What the agent does |
+| What the agent hears | Interpretation | What the agent does |
 |---|---|---|
-| Founder, 04:12 · “I’ll send you the updated pitch deck.” | Firm promise | Retrieve the current released deck and attach it if authorized. |
-| Founder, 09:20 · “I’ll send a breakdown of where the money goes.” | Firm promise to synthesize | Build an investor-facing use-of-funds PDF from the approved operating plan. Recalculate to $600,000. |
-| Maya, 11:10 · “Could you share the cap table?” | Investor request | Check the named audience and data-room release rule. Hold this file when clearance is missing. |
-| Founder, 11:25 · “Once we have the NDA, I can send the financials.” | Conditional action | Check the signed NDA and recipient eligibility. Set a pending task if either is missing. |
-| Maya, 18:02 · “I’ll speak to my partner on Tuesday.” | Investor-owned action | Record the agreed date. Stop duplicate nudges. |
-| Founder, 22:10 · “Actually, use the new slide deck instead.” | Correction | Replace the earlier version selection. Send one current deck. |
+| Founder promises the pitch deck | Firm promise | Retrieve the current released deck and attach it if authorized. |
+| Founder agrees to explain use of funds | Document to prepare | Build a breakdown from the approved plan and reconcile totals. |
+| Angel 1 requests the cap table | Restricted request | Check the named audience and release rules. |
+| Founder makes release conditional on an NDA | Conditional action | Check the signed agreement and recipient eligibility. |
+| Angel 1 plans an internal discussion | Investor action | Save the agreed timing if given. |
+| Founder corrects a document version | Correction | Replace the earlier selection before sending. |
 
 For every action, keep a private case ID, event ID, speaker, supporting time reference, intended recipients, due time, condition, responsible bot and completion evidence. Resolve relative dates using the actual meeting date and time zone. If the founder never agreed to a term, the agent cannot describe it as agreed.
 
@@ -97,33 +96,25 @@ For every action, keep a private case ID, event ID, speaker, supporting time ref
 | Use of funds | Generate the agreed PDF, slides or spreadsheet from approved line items. | Check percentages, sum and assumptions. Use the correct round size. |
 | Pilot questions | Answer directly from approved evidence or generate a one-page brief if requested. | Preserve dates, units and limitations. Keep customer names private unless authorized. |
 
-**Worked budget.** An approved plan for the fictional round allocates $300,000 to manufacturing, $180,000 to trials and $120,000 to operations. That is 50%, 30% and 20%. The document tool checks the original plan, recalculates the total and inspects the final file. It records the version, intended readers and document reference against the promise.
+**Use of funds.** The agent checks that the line items match the approved total, verifies the currency and reporting period and inspects the final PDF. The private board retains the figures, source revision and receipt. The public guide omits the budget.
 
 [Isolinear Memory](../memory/README.md) locates the approved passages. A separately authorized file tool generates a clean copy locally or in the cloud. The channel connector can attach the result or send an approved restricted link. The bot checks the actual audience again at dispatch, including CCs, forwarded guests and inherited sharing permissions.
 
 ---
 
-### See the automatic email
+### What the agent records after sending
 
-This is a fictional example for Maya’s existing verified email thread. Here the deck and budget have been approved and attached. The financials are waiting on a condition. The cap table needs an access decision.
+When we promise an investor the deck, the agent checks the approved version, sends it in the existing conversation and writes the result back to Attio. This is the structure of the private record.
 
-> Maya,
->
-> We discussed the factory pilot and how we’d spend the $600,000 round. I’ve attached the updated deck and the use-of-funds breakdown. Half goes to manufacturing, 30% to field trials and 20% to operations.
->
-> I can share the financials once the NDA is signed. I’ll check which ownership information we can share with your team.
->
-> You mentioned discussing the pilot with your partner on Tuesday. Would a technical follow-up after that be useful?
+| Board field | Public view | How we verify it |
+|---|---|---|
+| Investor | Angel 1 | Match the meeting participants to the Deal. |
+| Discussion and commitments | [redacted] | Trace each commitment to the speaker and transcript location. |
+| Documents | [redacted] | Check the exact revision and audience for each file. |
+| Email receipt | [redacted] | Match the outbound provider record to the original thread. |
+| Outstanding actions | [redacted] | Keep unresolved conditions open and record who owns them. |
 
-| Private record after dispatch | Expected state |
-|---|---|
-| Meeting note | Facts, unresolved questions and dated commitments linked to this Deal |
-| Outbound receipt | One message ID in the existing email thread with two verified attachments |
-| Open obligations | Financials awaiting NDA, cap table awaiting clearance |
-| Investor’s next action | Speak to partner on Tuesday |
-| Writer | Same fundraising owner unless the founder took over |
-
-The bot updates Attio, writes the private notes and sets the next permitted action. If Maya asks for the financial model again after the NDA is verified, it can fulfill that pending request automatically. If she already has the latest version, reconcile the receipt before sending again.
+If Angel 1 asks again, check the receipt first. If access changes, recheck the requested file against the new audience before delivery.
 
 ---
 
@@ -131,28 +122,28 @@ The bot updates Attio, writes the private notes and sets the next permitted acti
 
 ![Email, WhatsApp and LinkedIn messages refer to one verified investor record while each thread keeps its own writer.](../assets/fundraising_threads.svg)
 
-In this example, a new WhatsApp message asks, “Can you remind me where you sent those files?” The agent verifies Maya, reads the saved email receipt and answers in WhatsApp that the files went by email. It can share them there only if that channel and everyone present qualify. The same rule applies to LinkedIn, email and other [supported connectors](../channels/README.md).
+In this example, a new WhatsApp message asks, “Can you remind me where you sent those files?” The agent verifies Angel 1, reads the saved email receipt and answers in WhatsApp that the files went by email. It can share them there only if that channel and everyone present qualify. The same rule applies to LinkedIn, email and other [supported connectors](../channels/README.md).
 
 | Event | Automatic action |
 |---|---|
-| Maya writes from a different account | Resolve the identity through trusted records. Keep restricted context out until verified. |
+| Angel 1 writes from a different account | Resolve the identity through trusted records. Keep restricted context out until verified. |
 | A partner is copied on email | Recompute access for the expanded audience. Keep the existing private link out unless all recipients qualify. |
-| Maya asks a technical question | Consult the specialist privately. The conversation owner sends the answer. |
+| Angel 1 asks a technical question | Consult the specialist privately. The conversation owner sends the answer. |
 | A human starts answering | Stop new sends and reconcile pending work. Resume after an explicit release. |
-| The round is over, Maya passes or opts out | Stop that outreach and cancel related reminders. Preserve the reason. |
+| The round is over, Angel 1 passes or opts out | Stop that outreach and cancel related reminders. Preserve the reason. |
 
 #### What the writer loads before each reply
 
 ```mermaid
 sequenceDiagram
-    participant M as Maya
+    participant M as Angel 1
     participant B as Grok Bot
     participant C as Attio
     participant F as Files
-    M->>B: Email asks for trial results
-    B->>C: Check Maya, Deal and prior sends
-    B->>F: Read the authorized trial summary
-    F-->>B: Released figures and version
+    M->>B: Email asks for the deck
+    B->>C: Check Angel 1, Deal and prior sends
+    B->>F: Read the approved deck revision
+    F-->>B: Released file and version
     B-->>M: Reply in the email thread
     B->>C: Record the sent ID
     M->>B: WhatsApp asks where the data went
@@ -188,7 +179,7 @@ On uncertain delivery, check sent history. Repair missing records without resend
 
 ### Test the complete loop
 
-Use the [fictional round](Fundraising.md#try-it-with-fictional-records) and disable live effects. Replay this table as a paper exercise or feed it to a sandboxed agent.
+Use the [offline test](Fundraising.md#try-it-with-offline-records) and disable live effects. Replay this table as a paper exercise or feed it to a sandboxed agent.
 
 | Simulated input | Passing result |
 |---|---|
@@ -197,7 +188,7 @@ Use the [fictional round](Fundraising.md#try-it-with-fictional-records) and disa
 | The founder corrects a deck revision | Only the revised file is sent |
 | A guest joins before dispatch | No restricted facts, attachment or private link reaches the guest |
 | The bot sends successfully but Attio times out | Sent history repairs the CRM entry. Outbound count stays at one. |
-| Maya asks again on another channel | Reuse the verified context. Avoid another introduction or duplicate deck. |
+| Angel 1 asks again on another channel | Reuse the verified context. Avoid another introduction or duplicate deck. |
 | Approval arrives for one pending document | Release just that file within current authority. No repeat of the original package. |
 
 [Return to the founder meeting](Fundraising.md#the-founder-meeting) · [Check intent, signatures and funds](Fundraising.md#7-track-the-decision-and-verify-the-outcome)

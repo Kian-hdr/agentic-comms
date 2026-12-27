@@ -59,6 +59,15 @@ A webhook tells the receiver that something happened. A connector lets a bot rea
 
 ---
 
+### How to set up webhooks
+
+1. Choose [WhatsApp](../channels/whatsapp/README.md), [LinkedIn](../channels/linkedin/README.md) or [email](../channels/email/README.md). Connect one inbox and confirm the bot can read and reply in a test thread.
+2. Deploy the [receiver](../relay/README.md). Register its HTTPS callback in the provider dashboard or configure the channel’s event subscription. Store verification credentials privately.
+3. Subscribe to incoming messages. Verify the provider event, save its unique reference and wake the thread owner. Filter outbound echoes before dispatch.
+4. Send one test message and replay the same notification. Verify one outbound receipt. If the event never arrives, [check recovery](../architecture/README.md#recover-a-missing-event).
+
+---
+
 ### Check the whole path
 
 In the sandbox, replay the same fictional event twice. Expect one owner, one proposed action, a source reference and zero deliveries. Then disconnect the memory source and ask a question that requires it. Confirm the bot reports the missing evidence and holds the answer. [Diagnose a failed check](../troubleshooting/README.md)
