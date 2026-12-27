@@ -1,4 +1,4 @@
-[Fundraising](Fundraising.md) · [Connect the scout](Fundraising_Setup.md#3-connect-the-research-sources) · [Investor scoring](Fundraising.md#how-to-calculate-fit-and-conviction)
+[Fundraising MCP directory](Fundraising_MCPs.md) · [Fundraising](Fundraising.md) · [Connect the scout](Fundraising_Setup.md#3-connect-the-research-sources) · [Investor scoring](Fundraising.md#how-to-calculate-fit-and-conviction)
 
 ### Find the right investor
 

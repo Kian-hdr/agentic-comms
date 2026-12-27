@@ -23,13 +23,13 @@ We use agents to find angels and funds, assess their investment history and cont
 | 3 | [Attio](https://attio.com/help/reference/attio-ai/attio-mcp) | Check existing relationships and exclusions before creating a Deal. Requires OAuth. |
 | 4 | [Apify](https://docs.apify.com/mcp) | Give the scout selected scraping tools called Actors. Set a spending limit before running them. |
 
-**Optional.** Add [OpenVC’s beta MCP](https://www.openvc.app/ai-startup-fundraising) for fund mandates. Reuse your calendar and meeting notes for follow-up.
+**Start free.** StartupDB and Signed work without a login. Attio offers a free plan. Apify usage depends on the selected Actor and your remaining credits.
 
-**Paid alternatives.** Choose [Crunchbase](https://data.crunchbase.com/docs/mcp-overview) or [Dealroom](https://dealroom.co/mcp/) when you need round history. Check when Angel 1 first invested and whether VC 1 participated in a later round.
+**Pay for a specific gap.** If the stage at entry is missing, check the original announcement first. Compare paid round databases only if you still need evidence.
+
+[**Full fundraising MCP directory**](Fundraising_MCPs.md) · [Free options](Fundraising_MCPs.md#free-and-free-tier-mcps) · [Paid options](Fundraising_MCPs.md#paid-mcps) · [Account requirements](Fundraising_MCPs.md#check-your-existing-account)
 
 [Install in Codex, Claude Code or Grok Bot](Fundraising_Setup.md#connect-the-fundraising-mcps) · [Compare research providers](Investor_Research.md#choose-an-investor-data-connector) · [Connect notes and documents](Fundraising_Setup.md#meeting-and-document-connectors)
-
-Installing a connector gives the agent access to tools. Keep sending disabled until you configure the outreach rules.
 
 ---
 

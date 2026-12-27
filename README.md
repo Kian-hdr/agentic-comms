@@ -288,6 +288,8 @@ We use Crunchbase and Apify MCP to find investors who backed similar companies a
 
 [![How fundraising works](assets/fundraising_guide.svg)](policies/Fundraising.md)
 
+[Fundraising MCP directory](policies/Fundraising_MCPs.md)
+
 </div>
 
 ---

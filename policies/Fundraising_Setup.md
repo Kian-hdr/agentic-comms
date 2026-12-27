@@ -1,4 +1,4 @@
-[Overview](../README.md) · [Investor walkthrough](Fundraising.md) · [Setup prompt](../SETUP-PROMPT.md)
+[Fundraising MCP directory](Fundraising_MCPs.md) · [Overview](../README.md) · [Investor walkthrough](Fundraising.md) · [Setup prompt](../SETUP-PROMPT.md)
 
 ### Set up an autonomous fundraising inbox
 
