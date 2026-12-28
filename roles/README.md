@@ -4,13 +4,29 @@
 
 Give each bot a purpose, a set of tools and a narrow set of facts. Add a role when the task needs different knowledge, style or permission. A single inbox bot can handle several channels.
 
-<div align="center">
+An existing conversation retains its writer. New quotes go to Sales, applications to Recruiting, and other requests to Inbox.
 
-![An existing conversation retains its writer. New quotes go to Sales, applications to Recruiting, and other requests to Inbox.](../assets/diagrams/choose_new_thread_owner.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Incoming thread] --> B{Existing owner?}
+    B -->|Yes| C[Continue with that owner]
+    B -->|No| D{What is the request?}
+    D -->|Quote| E[Sales]
+    D -->|Application| F[Recruiting]
+    D -->|Other| G[Inbox]
+    E --> H[Record one owner]
+    F --> H
+    G --> H
+```
 
 [Editable source](../diagrams/choose_new_thread_owner.mmd)
-
-</div>
 
 ---
 
@@ -88,23 +104,59 @@ Sales owns thread A. A customer switches from pricing to a broken part. In both 
 
 **Ask for advice.** Sales needs one fact to finish the purchase conversation. Support returns the fact privately. The next customer message still belongs to Sales.
 
-<div align="center">
+Support advises Sales on warranty coverage. Sales remains the only writer and answers the buyer in the same thread.
 
-![Support advises Sales on warranty coverage. Sales remains the only writer and answers the buyer in the same thread.](../assets/diagrams/specialist_advice.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  themeVariables: {noteBkgColor: "#312c40", noteTextColor: "#edf1f5", noteBorderColor: "#b6a2dd"}
+  sequence: {wrap: true, width: 190, height: 52, actorMargin: 46, messageMargin: 48, noteMargin: 18, wrapPadding: 12, mirrorActors: false}
+---
+sequenceDiagram
+    participant C as Buyer
+    participant S as Sales
+    participant T as Support
+    C->>S: Is the motor covered?
+    S->>T: Check this order
+    T-->>S: Covered for one year
+    S-->>C: Yes, for one year
+    C->>S: How much for a spare?
+    Note over S,T: Sales still owns A
+```
 
 [Editable source](../diagrams/specialist_advice.mmd)
 
-</div>
-
 **Transfer the conversation.** The customer needs ongoing repair help. Sales offers a short case reference and next action. Support explicitly accepts the matter. The ownership store moves the sole writer to Support, which reads the original thread and verifies the new ownership revision. Subsequent repair messages go directly to Support.
 
-<div align="center">
+The thread store transfers ownership to Support and rejects a late Sales attempt using the old revision.
 
-![The thread store transfers ownership to Support and rejects a late Sales attempt using the old revision.](../assets/diagrams/exclusive_writer_transfer.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  themeVariables: {noteBkgColor: "#312c40", noteTextColor: "#edf1f5", noteBorderColor: "#b6a2dd"}
+  sequence: {wrap: true, width: 190, height: 52, actorMargin: 46, messageMargin: 48, noteMargin: 18, wrapPadding: 12, mirrorActors: false}
+---
+sequenceDiagram
+    participant S as Sales
+    participant L as Thread store
+    participant T as Support
+    S->>L: Transfer A to Support
+    L-->>S: Writer revoked
+    L->>T: Resume A at revision 2
+    T->>L: Reserve repair reply
+    L-->>T: Granted
+    S->>L: Late attempt at revision 1
+    L-->>S: Refused
+    Note over L,T: Next event goes to Support
+```
 
 [Editable source](../diagrams/exclusive_writer_transfer.mmd)
-
-</div>
 
 A handoff can carry only the fields the next role needs:
 

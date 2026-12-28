@@ -1,5 +1,4 @@
 """Check docs, installation and sample policies using only local files."""
-import hashlib
 import json
 import os
 import re
@@ -49,48 +48,35 @@ def markdown_files(root):
                 yield Path(directory, name)
 
 
-def check_diagrams(root, documents):
-    sources = {path.stem for path in (root / "diagrams").glob("*.mmd")}
-    assets = {path.stem for path in (root / "assets/diagrams").glob("*.svg")}
-    if not sources or sources != assets:
-        raise ValueError(f"Unpaired diagram files: {sorted(sources ^ assets)}")
-
-    for name in sorted(sources):
-        source = (root / "diagrams" / (name + ".mmd")).read_bytes()
-        asset = (root / "assets/diagrams" / (name + ".svg")).read_bytes()
-        header, _, body = asset.partition(b"\n")
-        stamp = re.fullmatch(r"<!-- Generated from diagrams/([a-z0-9_]+)\.mmd; source=([a-f0-9]{64}) "
-                             r"renderer=[a-f0-9]{64} content=([a-f0-9]{64}) -->", header.decode("ascii"))
-        if not stamp or stamp.groups() != (name, hashlib.sha256(source).hexdigest(),
-                                           hashlib.sha256(body).hexdigest()):
-            raise ValueError(f"{name}.svg is stale or edited. Regenerate it from its Mermaid source.")
-
-    linked = set()
+def native_diagrams(root, documents, sync=False):
+    sources = set((root / "diagrams").glob("*.mmd"))
+    found = set()
+    pattern = re.compile(r"^```mermaid\n(.*?)^```\n\n\[Editable source\]\(([^)]+\.mmd)\)", re.M | re.S)
     for document in documents:
         body = document.read_text(encoding="utf-8")
-        if re.search(r"^\s*(?:>\s*)*(?:[-*+]\s+)?(?:`{3,}|~{3,})\s*mermaid\b", body, re.I | re.M):
-            raise ValueError(f"Publish a checked SVG for the inline Mermaid block in {document}")
-        for image in re.finditer(r"!\[([^\]]*)\]\(([^)]+)\)", body):
-            alt, url = image.groups()
-            path = (document.parent / unquote(url)).resolve()
-            if path.parent != root / "assets/diagrams":
-                continue
-            if not alt.strip():
-                raise ValueError(f"Missing diagram description for {url} in {document}")
-            # A reader should reach the matching source at the figure itself.
-            caption = body[image.end():].split("</div>", 1)[0].split("![", 1)[0]
-            nearby = re.findall(r"\]\(([^)]+\.mmd)\)", caption)
-            source = root / "diagrams" / (path.stem + ".mmd")
-            if source not in {(document.parent / unquote(link)).resolve() for link in nearby}:
-                raise ValueError(f"Missing adjacent source link for {url} in {document}")
-            linked.add(path.stem)
-    if sources - linked:
-        raise ValueError(f"Unreferenced diagram sources: {sorted(sources - linked)}")
+        if body.count("```mermaid") != len(pattern.findall(body)):
+            raise ValueError(f"Every native diagram needs a matching source link in {document}")
+
+        def refresh(match):
+            file = (document.parent / match[2]).resolve()
+            if file not in sources:
+                raise ValueError(f"Unknown diagram source {match[2]} in {document}")
+            found.add(file)
+            expected = file.read_text(encoding="utf-8")
+            if match[1] != expected and not sync:
+                raise ValueError(f"{document} differs from {file.name}. Run check.py --sync-diagrams.")
+            return f"```mermaid\n{expected}```\n\n[Editable source]({match[2]})"
+
+        updated = pattern.sub(refresh, body)
+        if sync and updated != body:
+            document.write_text(updated, encoding="utf-8")
+    if found != sources or not found:
+        raise ValueError(f"Unpublished Mermaid sources: {sorted(sources - found)}")
 
 
 def check_links(root):
     documents = list(markdown_files(root))
-    check_diagrams(root, documents)
+    native_diagrams(root, documents)
     count = 0
     for document in documents:
         body = document.read_text(encoding="utf-8")
@@ -112,6 +98,11 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         index = install(Path(folder))
         check_links(index)
+        catalog = (index / "FILE_INDEX.md").read_text(encoding="utf-8")
+        listed = {unquote(link) for link in re.findall(r"^- \[[^\n]+?\]\(([^)]+)\)", catalog, re.M)}
+        actual = {file.relative_to(index).as_posix() for file in index.rglob("*") if file.is_file()}
+        if listed != actual:
+            raise ValueError(f"Installed file index differs from bundle: {listed ^ actual}")
         for name in ("Response_Decision_Table.json", "Company_Communications_Template.md"):
             reference = Path("policies", name)
             if (index / reference).read_bytes() != (ROOT / reference).read_bytes():
@@ -194,4 +185,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync-diagrams", action="store_true", help="Update the inline Mermaid blocks from diagrams/*.mmd")
+    if parser.parse_args().sync_diagrams:
+        native_diagrams(ROOT, markdown_files(ROOT), sync=True)
+    else:
+        main()

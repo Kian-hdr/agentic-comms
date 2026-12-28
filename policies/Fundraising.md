@@ -95,13 +95,29 @@ Save a source link, retrieval date, evidence, uncertainty, assigned owner and ne
 
 #### How a source becomes a qualified opportunity
 
-<div align="center">
+Check existing contact and suppression, then verify the thesis, entry stage, check size and region before saving a qualified opportunity.
 
-![Check existing contact and suppression, then verify the thesis, entry stage, check size and region before saving a qualified opportunity.](../assets/diagrams/investor_qualification.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Read round brief and previous contact] --> B[Check existing Attio records]
+    B --> C{Contact suppressed?}
+    C -->|Yes| D[Stop the outreach path]
+    C -->|No| E[Research gaps with approved sources]
+    E --> F{Current thesis and stage verified?}
+    F -->|Unknown| G[Keep a research task]
+    F -->|Mismatch| H[Record the mismatch and stop]
+    F -->|Yes| I["Check size, region and conflicts"]
+    I --> J[Save the assessment and read it back]
+```
 
 [Editable source](../diagrams/investor_qualification.mmd)
-
-</div>
 
 ---
 
@@ -172,13 +188,30 @@ Return the verified Deal reference to the fundraising bot. Do not send as Scout.
 
 Once the introduction arrives in a verified email thread, the receiver records the inbound ID. The router checks the account and thread, finds the existing relationship and assigns the fundraising Grok Bot. A shared record grants one bot the right to send. The research and diligence bots can provide evidence privately.
 
-<div align="center">
+A known conversation returns to its owner. An authorized first contact creates a thread for a single writer that follows later replies.
 
-![A known conversation returns to its owner. An authorized first contact creates a thread for a single writer that follows later replies.](../assets/diagrams/fundraising_thread_owner.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Approved prospect] --> B{Existing conversation?}
+    B -->|Yes| C[Resume the recorded owner]
+    B -->|No| D[Use the authorized contact route]
+    D --> E[Record the new thread ID]
+    E --> F[Fundraising bot claims thread]
+    C --> G[One writer]
+    F --> G
+    G --> H[Check latest messages and recipients]
+    H --> I[Reply and save receipt]
+    I --> J[Next webhook resumes the owner]
+```
 
 [Editable source](../diagrams/fundraising_thread_owner.mmd)
-
-</div>
 
 When a directly authorized route exists, the assigned sender can initiate outreach within its limits. If the provider creates a thread on the first send, reserve the prospect and action first, then associate the returned conversation ID. Check sent history after an uncertain result. Cancel queued follow-ups as soon as the investor responds, opts out or a human takes over.
 
@@ -275,13 +308,33 @@ After each event the assigned bot rereads the Deal, stores new evidence, updates
 
 If a CRM write fails after the channel accepted a reply, recover the CRM update using the saved receipt. Never send the investor a second copy just to fix the CRM.
 
-<div align="center">
+A pass, an agreed reminder and active interest produce different next steps. Proposed amounts, signed instruments and reconciled receipts are tracked separately.
 
-![A pass, an agreed reminder and active interest produce different next steps. Proposed amounts, signed instruments and reconciled receipts are tracked separately.](../assets/diagrams/investment_outcome_evidence.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Investor reviewing materials] --> B{Response}
+    B -->|Question| C[Answer from approved facts]
+    C --> A
+    B -->|Pass| D[Record the decision and stop]
+    B -->|Later| E[Set the agreed reminder]
+    B -->|Interested| F[Record proposed amount]
+    F --> G[Route final terms to authorized signers]
+    G --> H{All required signatures present?}
+    H -->|No| I[Track outstanding signatures]
+    H -->|Yes| J[Record signed instrument]
+    J --> K{Funds reconciled?}
+    K -->|No| L[Payment pending]
+    K -->|Yes| M[Record amount received]
+```
 
 [Editable source](../diagrams/investment_outcome_evidence.mmd)
-
-</div>
 
 Record proposed amounts and conditions privately. Track verbal interest, signed documents and reconciled payments separately.
 

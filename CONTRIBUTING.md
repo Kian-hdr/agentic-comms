@@ -12,25 +12,21 @@ Use the [main README](README.md) as the style reference. Put one blank line on e
 
 #### Publish a Mermaid diagram
 
-Keep the editable source in `diagrams/<name>.mmd`. Embed its rendered `assets/diagrams/<name>.svg` in the guide with descriptive alt text and a relative link to the source. GitHub displays the SVG directly. The renderer uses the repository’s dark canvas in both reader themes. Keep node fills dark and use light text, visible connectors and distinct accents for decision outcomes. Native SVG text keeps the ends of words visible without relying on the Markdown viewer to measure HTML labels.
+Keep each diagram in `diagrams/<name>.mmd`. The guide shows its caption, a native Mermaid block and an editable source link. Edit the source and run `python3 scripts/check.py --sync-diagrams` to update the block. GitHub provides the zoom and pan controls.
 
-Install the pinned renderer once, then regenerate the SVGs after editing a source. Run these commands from the repository root.
+Use the dark configuration from the matching diagram family. Flowcharts use native text labels and node padding. Keep long explanations in the caption. To check for cropped labels, run the browser checks from the repository root.
 
 ```sh
 npm ci --prefix scripts
 node scripts/node_modules/playwright/cli.js install chromium --only-shell
-node scripts/render_diagrams.mjs
-node scripts/render_diagrams.mjs --check
 node scripts/check_diagram_geometry.mjs
 ```
-
-Include the edited Mermaid source and its generated SVG in the same change. The diagram workflow checks pushes and pull requests.
-
-Use short labels for decisions and put qualifications in the surrounding text. For a wide tree, split the question into two smaller diagrams or use a table. Check the narrowest branch, the longest label, and the text on each arrow at phone width. Open the full-size image to check every label against the source.
 
 ---
 
 ### Local checks
+
+After adding or removing tracked paths, or changing a guide title or image description, stage the intended files and run `python3 scripts/file_index.py`. Commit the updated `FILE_INDEX.md` alongside the change. CI checks the catalog against the tracked files.
 
 Run from the root with Python 3.9+ and Node.js 22+.
 

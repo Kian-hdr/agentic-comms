@@ -1,5 +1,7 @@
 ### Agent entry point
 
+Use the [file index](FILE_INDEX.md) to find any public source, policy, fixture or diagram in this copy.
+
 Read [the startup prompt](SETUP-PROMPT.md) on installation. For an existing deployment start with its private index, assigned account, active role and current approved policies. Use [the memory map](memory/README.md) to select only relevant notes.
 
 | Task | Read next |

@@ -6,13 +6,32 @@ Use the [copy prompt](../README.md#copy-setup-prompt) to have an agent do the wo
 
 The running example is one shop bot answering questions about pickup. The [message walkthrough](../README.md#what-happens-between-the-webhook-and-the-reply) explains what each tool does.
 
-<div align="center">
+Define scope, prepare private records and test offline. Authorized live setup then binds the runtime, verifies the first response and permits expansion.
 
-![Define scope, prepare private records and test offline. Authorized live setup then binds the runtime, verifies the first response and permits expansion.](../assets/diagrams/inbox_setup_sequence.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A["1 · Pick an inbox and budget"] --> B["2 · Prepare private files"]
+    B --> C["3 · Test the policy offline"]
+    C --> D{Authorized for live use?}
+    D -->|Sandbox| E[Stop with simulated replies]
+    D -->|Live| F["4 · Prepare the runtime"]
+    F --> G["5 · Bind one account and writer"]
+    G --> H["6 · Verify the first reply"]
+    H --> I["7 · Add a voice or another inbox"]
+    classDef live fill:#223241,stroke:#80b8de,color:#edf1f5
+    classDef test fill:#312c40,stroke:#b6a2dd,color:#edf1f5
+    class F,G,H,I live
+    class E test
+```
 
 [Editable source](../diagrams/inbox_setup_sequence.mmd)
-
-</div>
 
 ---
 

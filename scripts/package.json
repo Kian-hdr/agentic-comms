@@ -3,11 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "render": "node render_diagrams.mjs",
-    "check": "node render_diagrams.mjs --check"
+    "check": "node check_diagram_geometry.mjs"
   },
   "devDependencies": {
-    "@fontsource/arimo": "5.2.6",
     "mermaid": "11.15.0",
     "playwright": "1.66.1"
   }

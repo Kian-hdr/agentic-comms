@@ -149,13 +149,31 @@ Use an authorized API, export, directory or permitted scraper for each source. A
 
 ### 4. Set up three routines
 
-<div align="center">
+Research, inbound replies and reminders reach the fundraising writer. Stops, material requests and confirmed bookings lead to different actions.
 
-![Research, inbound replies and reminders reach the fundraising writer. Stops, material requests and confirmed bookings lead to different actions.](../assets/diagrams/fundraising_routines.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Scheduled research] --> S[Scout checks the mandate]
+    S --> T[Attio qualified task]
+    T --> W[Fundraising writer]
+    M[Investor reply webhook] --> W
+    U[Due reminder] --> W
+    W --> X{Conversation state}
+    X -->|Opt-out or takeover| Y[Stop dispatch]
+    X -->|Eligible next action| Z[Answer or share material]
+    X -->|Call requested| L[Offer booking page]
+    L --> P[Wait for calendar evidence]
+    P --> H[Notify founder once]
+```
 
 [Editable source](../diagrams/fundraising_routines.mmd)
-
-</div>
 
 Create the routines in the hosted workspace where the bots can reach their connectors while your computer is asleep. [Grok Bot triggers](https://docs.grok.com/grok-bot/routine-triggers) support different ways to start work. Use an authorized queue or runtime adapter for any missing event source.
 

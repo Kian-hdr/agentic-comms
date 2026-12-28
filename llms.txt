@@ -1,0 +1,16 @@
+# Agentic Comms
+
+> A public template for routing conversations, qualifying requests and coordinating follow-up. Examples are fictional. Reading the repository grants no account or sending authority.
+
+## Start here
+
+- [Agent instructions](AGENTS.md): scope, ownership and task-specific starting points.
+- [Task index](INDEX.md): choose a workflow.
+- [Full file index](FILE_INDEX.md): every file in this copy, grouped by purpose, including code, tests, configuration and text descriptions of illustrations.
+- [Operating policy](policies/Company_Communications_Template.md): prefilled decisions and private setup fields.
+- [Raw decision table](policies/Response_Decision_Table.json): structured triggers, evidence, owners, actions and sample replies.
+- [Offline memory setup](memory/README.md): install a portable reference bundle for an agent with local file access.
+
+## Access
+
+Resolve relative links against the file you opened. For a web client, start at the [raw file index](https://raw.githubusercontent.com/Kian-hdr/agentic-comms/main/FILE_INDEX.md) and follow its relative links on that host. For reproducible reads, replace main in the URL with a commit SHA and resolve all references from that revision. Local readers can use the Markdown and JSON files directly without an account or running the application.

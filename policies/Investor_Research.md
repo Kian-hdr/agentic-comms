@@ -75,13 +75,33 @@ Third-party Actors are candidate tools. Validate the maintained version, date, c
 
 **Trace Angel 1 back to the original investment.** An investor directory gives us a lead. The agent checks what that person funded and when.
 
-<div align="center">
+Round records and permitted public evidence establish who invested. Personal and fund mandates are assessed separately, with ambiguous cases held for research.
 
-![Round records and permitted public evidence establish who invested. Personal and fund mandates are assessed separately, with ambiguous cases held for research.](../assets/diagrams/investing_entity_research.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Exlumina round brief] --> B[Crunchbase funding rounds]
+    B --> C[Match investor to round and company]
+    C --> D[Apify MCP reads permitted public sources]
+    D --> E{Who invested?}
+    E -->|Individual| F[Angel 1]
+    E -->|Fund| G[Check fund mandate and partner]
+    E -->|Unclear| H[Keep in research]
+    F --> I[Compare entry stage and thesis]
+    G --> I
+    I --> J{Current mandate fits?}
+    J -->|Yes| K[Check founder fit and contact route]
+    J -->|Unclear| H
+    J -->|No| L[Save exclusion in Attio]
+```
 
 [Editable source](../diagrams/investing_entity_research.mmd)
-
-</div>
 
 | Step | What we look up | What goes on the board |
 |---|---|---|
