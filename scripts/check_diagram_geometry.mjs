@@ -79,6 +79,124 @@ function measureLabels() {
   return failures;
 }
 
+async function checkDarkPalette() {
+  const svg = document.documentElement;
+  const box = svg.viewBox.baseVal;
+  const errors = [];
+  const canvas = document.createElementNS('http://www.w3.org/1999/xhtml', 'canvas');
+  canvas.width = Math.ceil(box.width);
+  canvas.height = Math.ceil(box.height);
+  const ctx = canvas.getContext('2d', {willReadFrequently: true});
+  const background = svg.cloneNode(true);
+  background.style.removeProperty('width');
+  background.style.removeProperty('height');
+  background.setAttribute('width', canvas.width);
+  background.setAttribute('height', canvas.height);
+  for (const text of background.querySelectorAll('text')) text.style.setProperty('display', 'none', 'important');
+
+  // Render the actual image with its labels removed. This preserves opaque,
+  // translucent and overlapping label backgrounds, regardless of CSS class.
+  const xml = new XMLSerializer().serializeToString(background);
+  const image = new Image();
+  image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  await image.decode();
+  ctx.drawImage(image, 0, 0);
+  const {data} = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const pixel = (x, y) => {
+    x = Math.max(0, Math.min(canvas.width - 1, Math.floor(x)));
+    y = Math.max(0, Math.min(canvas.height - 1, Math.floor(y)));
+    return data.slice((y * canvas.width + x) * 4, (y * canvas.width + x) * 4 + 4);
+  };
+
+  function luminance(rgb) {
+    const linear = Array.from(rgb.slice(0, 3), channel => {
+      const value = channel / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+  }
+  function contrast(a, b) {
+    const first = luminance(a), second = luminance(b);
+    return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+  }
+  const colors = new Map();
+  function paint(element, property) {
+    const style = getComputedStyle(element);
+    const value = style[property];
+    if (value === 'none') return [0, 0, 0, 0];
+    if (!CSS.supports('color', value)) throw new Error('Unsupported diagram paint ' + value);
+    if (!colors.has(value)) {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = value;
+      ctx.fillRect(0, 0, 1, 1);
+      colors.set(value, ctx.getImageData(0, 0, 1, 1).data);
+    }
+    const [r, g, b, alpha] = colors.get(value);
+    let opacity = alpha / 255 * Number(style[property + 'Opacity']);
+    for (let parent = element; parent; parent = parent.parentElement) {
+      opacity *= Number(getComputedStyle(parent).opacity);
+    }
+    return [r, g, b, opacity];
+  }
+  function onBackground([r, g, b, alpha], surface) {
+    return [r, g, b].map((value, i) => value * alpha + surface[i] * (1 - alpha));
+  }
+
+  const corners = [
+    pixel(1, 1), pixel(canvas.width - 2, 1),
+    pixel(1, canvas.height - 2), pixel(canvas.width - 2, canvas.height - 2),
+  ];
+  // An opaque canvas keeps the diagram dark even when the host page is white.
+  if (corners.some(rgb => rgb[3] < 255 || luminance(rgb) > 0.1)) errors.push('canvas: expected an opaque dark surface');
+
+  const inverse = svg.getScreenCTM().inverse();
+  for (const text of svg.querySelectorAll('text')) {
+    if (text.closest('defs')) continue;
+    const spans = [...text.querySelectorAll('tspan')].filter(span => !span.querySelector('tspan'));
+    for (const span of spans.length ? spans : [text]) {
+      if (!span.textContent.trim()) continue;
+      const bounds = span.getBoundingClientRect();
+      const ink = paint(span, 'fill');
+      const samples = [];
+      for (const x of [0.2, 0.5, 0.8]) {
+        for (const y of [0.3, 0.7]) {
+          const point = new DOMPoint(bounds.left + bounds.width * x, bounds.top + bounds.height * y).matrixTransform(inverse);
+          samples.push(pixel(point.x - box.x, point.y - box.y));
+        }
+      }
+      // A thin lifeline can cross an otherwise uniform label background.
+      // Compare with its representative painted surface, ignoring that outlier.
+      samples.sort((a, b) => luminance(a) - luminance(b));
+      const surface = samples[Math.floor(samples.length / 2)];
+      const ratio = contrast(onBackground(ink, surface), surface);
+      if (surface[3] < 255 || luminance(surface) > 0.15) errors.push('surface: ' + text.textContent.trim());
+      if (ratio < 4.5) errors.push('text contrast ' + ratio.toFixed(2) + ': ' + text.textContent.trim());
+    }
+  }
+
+  const markers = new Set();
+  for (const line of svg.querySelectorAll('.flowchart-link, .transition, .messageLine0, .messageLine1, .actor-line, .loopLine')) {
+    const style = getComputedStyle(line);
+    if (!parseFloat(style.strokeWidth) || contrast(onBackground(paint(line, 'stroke'), corners[0]), corners[0]) < 3) {
+      errors.push('line contrast: ' + line.getAttribute('class'));
+    }
+    for (const reference of [style.markerStart, style.markerEnd]) {
+      const id = reference.match(/#([^)"']+)/)?.[1];
+      if (id) markers.add(id);
+    }
+  }
+  for (const id of markers) {
+    const marker = document.getElementById(id);
+    if (!marker) { errors.push('missing arrowhead: ' + id); continue; }
+    for (const shape of marker.querySelectorAll('path, polygon, circle')) {
+      const visible = ['fill', 'stroke'].some(property =>
+        contrast(onBackground(paint(shape, property), corners[0]), corners[0]) >= 3);
+      if (!visible) errors.push('arrowhead contrast: ' + id);
+    }
+  }
+  return [...new Set(errors)];
+}
+
 function clean(value) {
   return value.replace(/<br\s*\/?\s*>/gi, ' ').replace(/^"|"$/g, '').replace(/\s+/g, ' ').trim();
 }
@@ -151,6 +269,28 @@ async function negativeControls(page) {
       throw new Error('Deliberate clipping went undetected: ' + expected);
     }
   }
+  const paletteCases = [
+    ['canvas:', 'white', '#ffffff', '#b6dafe'],
+    ['text contrast', '#17191e', '#181a1f', '#b6dafe'],
+    ['line contrast', '#17191e', '#ffffff', '#181a1f'],
+  ];
+  for (const [failure, canvas, ink, stroke] of paletteCases) {
+    const fixture = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90">' +
+      '<rect width="300" height="90" fill="' + canvas + '"/><text x="12" y="30" fill="' + ink + '">Test label</text>' +
+      '<path class="flowchart-link" d="M12,60h100" stroke="' + stroke + '"/></svg>';
+    await page.goto('data:image/svg+xml,' + encodeURIComponent(fixture));
+    if (!(await page.evaluate(checkDarkPalette)).some(issue => issue.startsWith(failure))) {
+      throw new Error('Deliberate color regression went undetected: ' + failure);
+    }
+  }
+  // This text passes on the black canvas but fails on the node itself.
+  const nodePalette = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90">' +
+    '<rect width="300" height="90" fill="black"/><rect x="10" y="10" width="140" height="50" fill="#474747"/>' +
+    '<text x="20" y="35" fill="#777777">Test node surface</text></svg>';
+  await page.goto('data:image/svg+xml,' + encodeURIComponent(nodePalette));
+  if (!(await page.evaluate(checkDarkPalette)).some(issue => issue.startsWith('text contrast'))) {
+    throw new Error('Node text was measured against the canvas instead of its actual surface');
+  }
   const short = '<svg xmlns="http://www.w3.org/2000/svg"><g class="node"><text>Short</text></g>' +
     '<g class="edgeLabel"><text>Edge</text></g><text class="messageText">Message</text></svg>';
   await page.goto('data:image/svg+xml,' + encodeURIComponent(short));
@@ -174,6 +314,7 @@ try {
   await negativeControls(page);
   for (const width of [390, 1050]) {
     await page.setViewportSize({width, height: 900});
+    await page.emulateMedia({colorScheme: width === 390 ? 'light' : 'dark'});
     for (const file of files) {
       const svg = new URL(file, assets);
       const source = await readFile(new URL('../../diagrams/' + file.replace(/\.svg$/, '.mmd'), svg), 'utf8');
@@ -185,6 +326,7 @@ try {
         await document.fonts.ready;
       });
       const issues = await page.evaluate(measureLabels);
+      issues.push(...await page.evaluate(checkDarkPalette));
       const texts = await visibleText(page);
       if (!/…|\.\.\./.test(source) && texts.some(text => /…|\.\.\./.test(text))) {
         issues.push('truncated label contains an unexpected ellipsis');
@@ -195,7 +337,7 @@ try {
     }
   }
   if (errors.length) throw new Error(errors.join('\n'));
-  console.log('Verified labels in ' + files.length + ' diagrams at two widths and deliberate geometry and wording failures.');
+  console.log('Verified labels in ' + files.length + ' diagrams at two widths in light and dark host themes, including deliberate geometry, wording and color failures.');
 } finally {
   await browser.close();
 }

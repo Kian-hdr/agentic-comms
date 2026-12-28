@@ -12,7 +12,7 @@ Use the [main README](README.md) as the style reference. Put one blank line on e
 
 #### Publish a Mermaid diagram
 
-Keep the editable source in `diagrams/<name>.mmd`. Embed its rendered `assets/diagrams/<name>.svg` in the guide with descriptive alt text and a relative link to the source. GitHub displays the SVG directly. Native SVG text keeps the ends of words visible without relying on the Markdown viewer to measure HTML labels.
+Keep the editable source in `diagrams/<name>.mmd`. Embed its rendered `assets/diagrams/<name>.svg` in the guide with descriptive alt text and a relative link to the source. GitHub displays the SVG directly. The renderer uses the repository’s dark canvas in both reader themes. Keep node fills dark and use light text, visible connectors and distinct accents for decision outcomes. Native SVG text keeps the ends of words visible without relying on the Markdown viewer to measure HTML labels.
 
 Install the pinned renderer once, then regenerate the SVGs after editing a source. Run these commands from the repository root.
 

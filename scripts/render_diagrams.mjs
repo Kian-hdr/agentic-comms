@@ -69,12 +69,14 @@ try {
       continue;
     }
 
+    const repeat = await page.evaluate(renderSvg, { source, name });
+    if (repeat !== svg) throw new Error(`Nondeterministic local render: ${file}`);
     const saved = await readFile(target, 'utf8');
     if (saved === asset) continue;
     const body = saved.slice(saved.indexOf('\n') + 1);
     const expectedHeader = header.replace(digest(svg) + ' -->', digest(body) + ' -->');
     if (!saved.startsWith(expectedHeader) ||
-        !(await page.evaluate(equivalentLayout, [body, svg]))) {
+        !(await page.evaluate(equivalentDiagram, [body, svg]))) {
       throw new Error(`Stale or changed asset: ${target}. Run node scripts/render_diagrams.mjs.`);
     }
   }
@@ -89,6 +91,12 @@ async function renderSvg({ source, name }) {
   const id = 'diagram-' + name;
   const mount = document.querySelector('#mount');
   mount.replaceChildren();
+  // The illustration owns its canvas even when GitHub is in light mode.
+  const canvas = '#191a1d';
+  const ink = '#edf1f5';
+  const edge = '#c1cbd4';
+  const node = '#26323c';
+  const outline = '#93b5cc';
   window.mermaid.initialize({
     startOnLoad: false,
     securityLevel: 'strict',
@@ -101,14 +109,22 @@ async function renderSvg({ source, name }) {
     themeVariables: {
       fontFamily: 'DiagramLayout, Arial, sans-serif',
       fontSize: '18px',
-      background: '#ffffff',
-      primaryColor: '#edf4fc', primaryBorderColor: '#4673a1', primaryTextColor: '#172d44',
-      secondaryColor: '#f2ecfa', tertiaryColor: '#edf6f1',
-      lineColor: '#405568', textColor: '#172d44', edgeLabelBackground: '#ffffff',
-      actorBkg: '#edf4fc', actorBorder: '#4673a1', actorTextColor: '#172d44',
-      actorLineColor: '#8295a6', signalColor: '#405568', signalTextColor: '#172d44',
-      noteBkgColor: '#fff3d4', noteBorderColor: '#9b6d24', noteTextColor: '#3e311b',
+      darkMode: true, background: canvas, textColor: ink, lineColor: edge,
+      primaryColor: node, primaryBorderColor: outline, primaryTextColor: ink,
+      secondaryColor: '#312c40', secondaryBorderColor: '#b6a2dd', secondaryTextColor: ink,
+      tertiaryColor: '#203731', tertiaryBorderColor: '#7fcbb5', tertiaryTextColor: ink,
+      mainBkg: node, nodeBorder: outline, nodeTextColor: ink,
+      clusterBkg: '#22252b', clusterBorder: '#788895',
+      edgeLabelBackground: canvas, actorBkg: node, actorBorder: outline, actorTextColor: ink,
+      actorLineColor: '#8797a2', signalColor: edge, signalTextColor: ink,
+      labelBoxBkgColor: '#312c40', labelBoxBorderColor: '#b6a2dd', labelTextColor: ink,
+      loopTextColor: ink, activationBkgColor: '#31444b', activationBorderColor: outline,
+      noteBkgColor: '#312c40', noteBorderColor: '#b6a2dd', noteTextColor: ink,
+      stateBkg: node, stateBorder: outline, stateLabelColor: ink, transitionColor: edge,
+      transitionLabelColor: ink, compositeBackground: '#22252b', compositeTitleBackground: node,
     },
+    // An opaque charcoal label masks the connector underneath its text.
+    themeCSS: `.edgeLabel rect, .edgeLabel .label rect { fill: ${canvas} !important; opacity: 1 !important; }`,
     flowchart: { htmlLabels: false, useMaxWidth: false, padding: 18, diagramPadding: 16 },
     sequence: {
       useMaxWidth: false, wrap: true, width: 190, height: 52, actorMargin: 46,
@@ -133,6 +149,10 @@ async function renderSvg({ source, name }) {
   const replaceRefs = value => value.replace(/#([\w:.-]+)/g,
     (match, ref) => ids.has(ref) ? '#' + ids.get(ref) : match);
   for (const element of svg.querySelectorAll('*')) {
+    // Preserve the Mermaid graph's logical edge key independently of SVG
+    // path coordinates, which depend on native text layout on each OS.
+    const edgeKey = element.matches('path.flowchart-link, path.transition')
+      ? element.getAttribute('data-id') || element.id : null;
     if (element.id) element.id = ids.get(element.id);
     for (const attribute of [...element.attributes]) {
       if (attribute.name !== 'id' && attribute.value.includes('#')) {
@@ -144,6 +164,7 @@ async function renderSvg({ source, name }) {
     for (const attribute of [...element.attributes]) {
       if (attribute.name.startsWith('data-')) element.removeAttribute(attribute.name);
     }
+    if (edgeKey) element.setAttribute('data-edge-key', edgeKey);
   }
 
   // Mermaid emits rules for other diagram types, animated edges and unused
@@ -175,7 +196,7 @@ async function renderSvg({ source, name }) {
   svg.removeAttribute('style');
 
   const background = document.createElementNS(ns, 'rect');
-  for (const [key, value] of Object.entries({ x, y, width, height, fill: '#ffffff' })) {
+  for (const [key, value] of Object.entries({ x, y, width, height, fill: canvas })) {
     background.setAttribute(key, value);
   }
   svg.prepend(background);
@@ -192,28 +213,43 @@ async function renderSvg({ source, name }) {
     .replace(/Arial,\s*Arial,\s*sans-serif/g, 'Arial, Liberation Sans, sans-serif') + '\n';
 }
 
-// Chromium can differ by fractions of a pixel across operating systems.
-// Require identical markup, text and styling, with bounded coordinate drift.
-// Source, renderer, dependency lock and saved SVG hashes are checked separately.
-function equivalentLayout([saved, fresh]) {
-  const parse = xml => [...new DOMParser().parseFromString(xml, 'image/svg+xml').querySelectorAll('*')];
-  const a = parse(saved), b = parse(fresh);
-  if (a.length !== b.length) return false;
-  const geometry = new Set(['x', 'y', 'x1', 'x2', 'y1', 'y2', 'width', 'height', 'd',
-    'dx', 'dy', 'r', 'rx', 'ry', 'cx', 'cy', 'points', 'transform', 'viewBox', 'textLength']);
-  const number = /[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/gi;
-  for (const [i, left] of a.entries()) {
-    const right = b[i];
-    if (left.localName !== right.localName || left.attributes.length !== right.attributes.length ||
-        (!left.children.length && left.textContent !== right.textContent)) return false;
-    for (const attr of left.attributes) {
-      const other = right.getAttribute(attr.name);
-      if (attr.value === other) continue;
-      if (other === null || !geometry.has(attr.name) ||
-          attr.value.replace(number, '#') !== other.replace(number, '#')) return false;
-      const coords = attr.value.match(number) || [], expected = other.match(number) || [];
-      if (coords.some((v, j) => Math.abs(Number(v) - Number(expected[j])) > 2)) return false;
-    }
-  }
-  return true;
+// A second render above checks exact byte reproducibility on this browser.
+// Across operating systems a font rasterizer can change wrapping, coordinates
+// and path commands. Compare the actual graph rather than those instructions.
+// CI separately validates every published label and its geometric containment.
+function equivalentDiagram([saved, fresh]) {
+  const clean = text => text.replace(/[\s\u200b]+/gu, '');
+  const signature = xml => {
+    const doc = new DOMParser().parseFromString(xml, 'image/svg+xml');
+    if (doc.querySelector('parsererror')) throw new Error('Invalid generated SVG');
+    const svg = doc.documentElement;
+    const elements = selector => [...svg.querySelectorAll(selector)];
+    const labels = element => clean([...element.querySelectorAll('text')]
+      .map(label => label.textContent).join(''));
+    const actors = elements('line.actor-line').map(line => ({
+      name: line.getAttribute('name'),
+      x: Number(line.getAttribute('x1')),
+    })).sort((a, b) => a.x - b.x);
+    const actorAt = x => actors.reduce((best, actor) =>
+      Math.abs(actor.x - x) < Math.abs(best.x - x) ? actor : best).name;
+    const arrows = elements('.messageLine0, .messageLine1').map(arrow => {
+      const endpoints = arrow.tagName === 'line'
+        ? ['x1', 'x2'].map(key => Number(arrow.getAttribute(key)))
+        : [0, arrow.getTotalLength()].map(length => arrow.getPointAtLength(length).x);
+      return [arrow.getAttribute('class'), ...endpoints.map(actorAt),
+        arrow.getAttribute('marker-start'), arrow.getAttribute('marker-end')];
+    });
+    return JSON.stringify({
+      role: svg.getAttribute('aria-roledescription'),
+      title: svg.querySelector('title')?.textContent,
+      text: labels(svg),
+      nodes: elements('g.node').map(node => [node.getAttribute('class'), labels(node)]),
+      edges: elements('[data-edge-key]').map(edge => [edge.getAttribute('data-edge-key'),
+        edge.getAttribute('class'), edge.getAttribute('marker-start'), edge.getAttribute('marker-end')]),
+      edgeLabels: elements('g.edgeLabel').map(labels),
+      actors: actors.map(actor => actor.name),
+      arrows,
+    });
+  };
+  return signature(saved) === signature(fresh);
 }
