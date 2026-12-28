@@ -27,6 +27,10 @@ def install(parent):
                     "relay/worker.mjs", "relay/wrangler.jsonc", "relay/events.test.mjs",
                     "relay/runtime.test.cjs"):
         paths.append(ROOT / example)
+    bridge = ROOT / "integrations/grokbot"
+    for filename in ("bridge.py", "server.py", "requirements.txt"):
+        paths.append(bridge / filename)
+    paths.extend(bridge.glob("test*.py"))
     for path in paths:
         if path.is_symlink() or path.resolve() != path:
             raise ValueError("Guide must be an ordinary file inside the template.")

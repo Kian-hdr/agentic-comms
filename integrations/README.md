@@ -12,6 +12,7 @@ The optional tools below let you try memory, read a linked device or prepare dra
 
 | I want to… | Start here | First check |
 | --- | --- | --- |
+| Delegate an internal task from Codex to a named Grok Bot | [Install the Grok Bot MCP bridge](grokbot/README.md) | Open a fresh stdio client, list the configured bots and exercise the offline task/reply fixture. |
 | Answer from approved notes | [Isolinear Memory](https://github.com/Kian-hdr/isolinear-memory) | Find a fact and reopen its exact source in a fresh session. |
 | Review and link Markdown notes | [Obsidian](https://help.obsidian.md/vault) and [Star View](https://github.com/Kian-hdr/star-view) | Follow a link from a role to the policy it uses. |
 | Preview Markdown in Finder on Mac | [Glancemark](https://github.com/Kian-hdr/glancemark) | Select a note and press Space to review it locally. |
