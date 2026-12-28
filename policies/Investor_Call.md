@@ -4,7 +4,7 @@
 
 In the regular workflow the founder has one scheduled job: **speak with the investor**. The agents prepare the meeting, capture the discussion, deliver agreed work and keep the conversation moving. A human returns only when a decision exceeds the bot’s mandate, a required human signature is due or a case cannot be resolved with the available evidence.
 
-At **Exlumina**, a Google Calendar occurrence schedules a check for its finished Wispr Flow transcript shortly after the call ends. Moving or canceling the occurrence updates that check. The same [meeting follow-up policy](Meeting_Followup.md) also works with a connected Gemini or Granola reader. Angel 1 is the example investor label. We omit the transcript, exact times, private correspondence and document references.
+At **Exlumina**, a Google Calendar occurrence schedules a check for its finished Wispr Flow transcript shortly after the call ends. Moving or canceling the occurrence updates that check. The same [meeting follow-up policy](Meeting_Followup.md) also works with a connected Gemini or Granola reader. This worked call follows fictional Angel 1. The [fundraising guide](Fundraising.md#2-research-qualify-and-route) follows the other investors through their own decisions. We omit the transcript, exact times, private correspondence and document references.
 
 <div align="center">
 
@@ -110,10 +110,10 @@ When we promise an investor the deck, the agent checks the approved version, sen
 | Board field | Public view | How we verify it |
 |---|---|---|
 | Investor | Angel 1 | Match the meeting participants to the Deal. |
-| Discussion and commitments | 🔴 **REDACTED** `[REDACTED:MEETING_COMMITMENTS]` | Trace each commitment to the speaker and transcript location. |
-| Documents | 🔴 **REDACTED** `[REDACTED:DOCUMENT_REVISIONS]` | Check the exact revision and audience for each file. |
-| Email receipt | 🔴 **REDACTED** `[REDACTED:DELIVERY_RECEIPT]` | Match the outbound provider record to the original thread. |
-| Outstanding actions | 🔴 **REDACTED** `[REDACTED:OPEN_ACTIONS]` | Keep unresolved conditions open and record who owns them. |
+| Discussion and commitments | `{{meeting_commitments}}` | Trace each commitment to the speaker and transcript location. |
+| Documents | `{{document_revisions}}` | Check the exact revision and audience for each file. |
+| Email receipt | `{{delivery_receipt}}` | Match the outbound provider record to the original thread. |
+| Outstanding actions | `{{open_actions}}` | Keep unresolved conditions open and record who owns them. |
 
 If Angel 1 asks again, check the receipt first. If access changes, recheck the requested file against the new audience before delivery.
 

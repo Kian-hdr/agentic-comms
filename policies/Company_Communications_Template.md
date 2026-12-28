@@ -4,24 +4,21 @@
 
 Use this policy as the starting policy for a company inbox. Exlumina contributed the reusable operating defaults from its company communications policy. They cover incoming requests, explicitly authorized outreach, private handoffs and follow-through. The employee examples are optional starter rules. The setup operator determines which accounts, channels, audiences and actions each role may use.
 
-> [!CAUTION]
-> 🔴 **REDACTED** `[REDACTED:RELEASE_REGISTER]` marks the source company’s withheld register of approved documents and audiences. Keep the equivalent register in your own private workspace.
->
-> **SETUP VALUE** marks an input your company supplies, such as `[PLACEHOLDER:STAFF_POLICY_LINK]`. All sample messages in the [visual guide](Response_Routing.md) are fictional. Resolve every required value and check its disclosure permissions before including it in a message.
+Double braces mark placeholders. Set private policy fields such as `{{release_register}}` in your own workspace. When a reply uses a field such as `{{deck_link}}`, fill it with the current value approved for everyone on that thread.
 
 ---
 
 ### Bind this policy to your company
 
-In your private copy, fill in these five **SETUP VALUE** fields once per operating scope. They point the agent to maintained records. The placeholders in a sample reply serve a different purpose. Resolve those for the individual message and its audience.
+In your private copy, fill in these five fields once per operating scope. They point the agent to maintained records. The placeholders in a sample reply serve a different purpose. Resolve those for the individual message and its audience.
 
 | Operating field | Default that already applies | Private setup value |
 |---|---|---|
-| Sender and authority | Work in the assigned account and limit effects to its approved roles, recipients and actions. | `[PLACEHOLDER:SENDER_SCOPE_RECORD]` |
-| Ownership and handoff | Inbox accepts unassigned matters. One writer keeps the thread until the new owner accepts. | `[PLACEHOLDER:ROLE_AND_HANDOFF_REGISTER]` |
-| Evidence and release | Verify the current version and the entire audience before sharing material. | `[PLACEHOLDER:APPROVED_SOURCE_REGISTER]` |
-| Recruiting and retention | Use documented current and planned needs. Retain applicant information only within the configured permission and retention period. | `[PLACEHOLDER:HIRING_AND_RETENTION_POLICY]` |
-| Qualified meetings | Verify fit, purpose and eligibility. Use the calendar approved for that audience. | `[PLACEHOLDER:BOOKING_POLICY_AND_ROUTES]` |
+| Sender and authority | Work in the assigned account and limit effects to its approved roles, recipients and actions. | `{{sender_scope_record}}` |
+| Ownership and handoff | Inbox accepts unassigned matters. One writer keeps the thread until the new owner accepts. | `{{role_and_handoff_register}}` |
+| Evidence and release | Verify the current version and the entire audience before sharing material. | `{{approved_source_register}}` |
+| Recruiting and retention | Use documented current and planned needs. Retain applicant information only within the configured permission and retention period. | `{{hiring_and_retention_policy}}` |
+| Qualified meetings | Verify fit, purpose and eligibility. Use the calendar approved for that audience. | `{{booking_policy_and_routes}}` |
 
 ---
 
@@ -33,7 +30,7 @@ In your private copy, fill in these five **SETUP VALUE** fields once per operati
 4. Assess credibility, fit, interest, urgency and actual demand independently. Look up missing facts in approved sources first. Ask the sender one question when their answer would change the next action. Escalate only a reserved decision, an unresolved material conflict or a required personal action.
 5. The authorized writer answers routine requests directly. Immediately before acting, reread the audience, latest message, ownership, authorized action, exact payload and attachments. A later reply or changed recipient invalidates a prepared response until rechecked.
 
-🔴 **REDACTED** `[REDACTED:OWNER_DIRECTORY]` covers source account bindings, role assignments and escalation destinations. In your private copy, assign an owner, backup, read scope, write scope and stop conditions for each active role. [Roles and handoffs](../roles/README.md) · [Thread ownership](../architecture/README.md)
+`{{owner_directory}}` covers source account bindings, role assignments and escalation destinations. In your private copy, assign an owner, backup, read scope, write scope and stop conditions for each active role. [Roles and handoffs](../roles/README.md) · [Thread ownership](../architecture/README.md)
 
 ---
 
@@ -49,11 +46,11 @@ In your private copy, fill in these five **SETUP VALUE** fields once per operati
 | Supplier, adviser or sponsor | Check whether the company would actually buy the offer or support the project. Ask about a concrete purchasing requirement when a current need exists. Decline for now when future relevance is credible, or decline clearly when no foreseeable fit exists. For fundraising services, establish when all fees are due and apply the private fee mandate. For sponsorship, distinguish offering support from requesting it and check obligations on both sides. |
 | Event organizer or formal correspondent | Verify event relevance, timing and genuine availability before accepting or declining. Keep calendar and location details private. For a formal notice, confirm the represented party, authority, permitted channel and deadline, then route privately to the designated representative. |
 
-The published version withholds three inputs behind these decisions.
+Use these private sources when checking fit and authority.
 
-- 🔴 **REDACTED** `[REDACTED:HIRING_PLAN]` covers current and future staffing needs.
-- 🔴 **REDACTED** `[REDACTED:COMMERCIAL_LIMITS]` covers buying budgets, fee limits and contracting authority.
-- 🔴 **REDACTED** `[REDACTED:INVESTOR_MANDATE]` covers round-specific qualification criteria.
+- `{{hiring_plan}}` covers current and future staffing needs.
+- `{{commercial_limits}}` covers buying budgets, fee limits and contracting authority.
+- `{{investor_mandate}}` covers round-specific qualification criteria.
 
 Unknown evidence keeps the affected decision open. [Branch IDs, evidence and sample answers](Response_Decision_Table.json) · [How to explain the choice](Response_Routing.md)
 
@@ -72,7 +69,7 @@ Use current, approved material for the exact audience, including CCs, guests and
 | Public comment or publication | Use an authorized publisher and destination. Check audience, current facts, media rights and the exact asset. Keep private account and relationship details off public threads. Verify the published result and its attachments at the actual destination. |
 | Meeting follow-up | Keep one check per calendar occurrence at its current end plus the configured buffer. Move it on rescheduling and remove it on cancellation. Read the correct meeting record, verify attendees, existing thread, CRM and writer, then save private Markdown notes. Send a useful authorized email once. Track each outstanding company promise in its own Linear issue and reserve private work time when needed. Verify each effect separately. [Five-step policy, evidence rules and Friday example](Meeting_Followup.md) |
 
-**SETUP VALUE** examples include `[PLACEHOLDER:DECK_LINK]`, `[PLACEHOLDER:CUSTOMER_VERIFICATION_ROUTE]` and `[PLACEHOLDER:PRIVATE_STAFF_INTAKE]`. Store bindings privately. Check them again for each audience. [Channel guides](../channels/README.md) · [Meeting follow-up](Investor_Call.md) · [Shareable facts and documents](../memory/README.md)
+Per-message fields include `{{deck_link}}`, `{{customer_verification_route}}` and `{{private_staff_intake}}`. Store bindings privately. Check them again for each audience. [Channel guides](../channels/README.md) · [Meeting follow-up](Investor_Call.md) · [Shareable facts and documents](../memory/README.md)
 
 ---
 

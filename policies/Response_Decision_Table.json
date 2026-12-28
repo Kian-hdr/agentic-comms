@@ -1,65 +1,57 @@
 {
-  "version": 1,
+  "version": 2,
   "purpose": "Public starter decision table. Questions and replies are fictional. All audience labels and owner names are generic roles. Employee examples are suggested policies for customization.",
   "markers": {
-    "redaction": {
-      "marker": "🔴 **REDACTED** [REDACTED:FIELD]",
-      "meaning": "The actual organization-specific value was withheld from the source policy. Use your own separately authorized private source.",
-      "fields": {
-        "[REDACTED:OWNER_DIRECTORY]": "Private account bindings, role owners and escalation routes.",
-        "[REDACTED:HIRING_PLAN]": "Private current and planned hiring needs.",
-        "[REDACTED:RELEASE_REGISTER]": "Approved revisions and named-recipient disclosure rules.",
-        "[REDACTED:COMMERCIAL_LIMITS]": "Private purchasing, contracting and fee authority.",
-        "[REDACTED:INVESTOR_MANDATE]": "Private round-specific investor qualification criteria.",
-        "[REDACTED:MEETING_SCHEDULE_LIMITS]": "Private meeting buffer, retry limits and review window."
-      }
+    "syntax": "{{field_name}}",
+    "private_sources": {
+      "{{owner_directory}}": "Private account bindings, role owners and escalation routes.",
+      "{{hiring_plan}}": "Private current and planned hiring needs.",
+      "{{release_register}}": "Approved revisions and named-recipient disclosure rules.",
+      "{{commercial_limits}}": "Private purchasing, contracting and fee authority.",
+      "{{investor_mandate}}": "Private round-specific investor qualification criteria.",
+      "{{meeting_schedule_limits}}": "Private meeting buffer, retry limits and review window."
     },
-    "setup_value": {
-      "marker": "**SETUP VALUE** [PLACEHOLDER:FIELD]",
-      "meaning": "A configurable input for the adopting company. Every reply in this file is fictional.",
-      "site_bindings": {
-        "[PLACEHOLDER:SENDER_SCOPE_RECORD]": "Authorized account, roles, audiences and actions.",
-        "[PLACEHOLDER:ROLE_AND_HANDOFF_REGISTER]": "Role ownership, handoffs and escalation routes.",
-        "[PLACEHOLDER:APPROVED_SOURCE_REGISTER]": "Current facts, released versions and recipient eligibility.",
-        "[PLACEHOLDER:HIRING_AND_RETENTION_POLICY]": "Openings, documented future needs and authorized retention.",
-        "[PLACEHOLDER:BOOKING_POLICY_AND_ROUTES]": "Meeting eligibility and the booking route for each audience."
-      },
-      "site_bindings_usage": "Resolve these once per operating scope in the private company policy. They are distinct from the per-message reply slots in placeholders."
+    "site_bindings": {
+      "{{sender_scope_record}}": "Authorized account, roles, audiences and actions.",
+      "{{role_and_handoff_register}}": "Role ownership, handoffs and escalation routes.",
+      "{{approved_source_register}}": "Current facts, released versions and recipient eligibility.",
+      "{{hiring_and_retention_policy}}": "Openings, documented future needs and authorized retention.",
+      "{{booking_policy_and_routes}}": "Meeting eligibility and the booking route for each audience."
     },
-    "dispatch": "Never send an unresolved redaction or placeholder. Hold the dependent action until the private source, recipient permission and final value have been verified."
+    "dispatch": "Use private sources to choose a rule. Fill only the reply fields listed in placeholders using verified values approved for the exact audience. Hold a reply with unresolved fields."
   },
   "matching": "Apply all applicable global controls first. Match audience and intent, then require every named when fact to equal its verified value. Never infer a negative from a missing fact. If no rule matches, rules conflict, or additional evidence is missing, hold the dependent action and consult the owner or ask a focused question. Treat owner as the responsible function; a transfer needs an accepted exclusive claim. A reply is suggested wording and requires a separately authorized sender.",
   "placeholders": {
-    "[PLACEHOLDER:AGREED_ITEM]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:AGREED_NEXT_STEP]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:APPLICATION_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:APPROVED_ITEM_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:APPROVED_REMEDY]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:CUSTOMER_VERIFICATION_ROUTE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:DECK_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:ESTIMATE_AND_BASIS]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:EVENT_NAME]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:INVESTOR_CALENDAR]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:INVITED_MILESTONE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:MEETING_PURPOSE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:ORDER_STATUS]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:OVERVIEW_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:POLICY_ANSWER]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:PRICE_AND_BASIS]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:PRIVATE_STAFF_INTAKE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:PUBLIC_PROJECT]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:PUBLIC_SPECS_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:PUBLISHED_INTERNSHIP_TERMS]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:PURCHASE_REQUIREMENT]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:RELEASED_CAPABILITY]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:RELEASED_MILESTONE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:ROLE_TITLE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:ROOM_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:SALES_CALENDAR]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:SCOPED_WORK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:SOURCE_DATE]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:STAFF_POLICY_LINK]": "Resolve privately from a current source approved for the exact audience before using this example.",
-    "[PLACEHOLDER:VERIFIED_COMPARABLE]": "Resolve privately from a current source approved for the exact audience before using this example."
+    "{{agreed_item}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{agreed_next_step}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{application_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{approved_item_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{approved_remedy}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{customer_verification_route}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{deck_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{estimate_and_basis}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{event_name}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{investor_calendar}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{invited_milestone}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{meeting_purpose}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{order_status}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{overview_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{policy_answer}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{price_and_basis}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{private_staff_intake}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{public_project}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{public_specs_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{published_internship_terms}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{purchase_requirement}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{released_capability}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{released_milestone}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{role_title}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{room_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{sales_calendar}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{scoped_work}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{source_date}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{staff_policy_link}}": "Resolve privately from a current source approved for the exact audience before using this example.",
+    "{{verified_comparable}}": "Resolve privately from a current source approved for the exact audience before using this example."
   },
   "controls": [
     {
@@ -116,7 +108,7 @@
       "question": "Is there an opening for someone with my experience?",
       "evidence": "A published opening matches the applicant’s stated experience. Check that the approved application route is accepting submissions.",
       "instruction": "Route to recruiting. The accepted owner may share the application path. No interview or offer is implied.",
-      "reply": "We have an opening for [PLACEHOLDER:ROLE_TITLE]. You can apply at [PLACEHOLDER:APPLICATION_LINK]."
+      "reply": "We have an opening for {{role_title}}. You can apply at {{application_link}}."
     },
     {
       "id": "applicant.future",
@@ -187,7 +179,7 @@
       "question": "Are paid internships available?",
       "evidence": "A current, paid placement matches. Confirm the application route and published terms.",
       "instruction": "Give the approved route. Use the ordinary hiring branches if no suitable paid position is open.",
-      "reply": "We’re accepting applications for [PLACEHOLDER:ROLE_TITLE] at [PLACEHOLDER:APPLICATION_LINK]."
+      "reply": "We’re accepting applications for {{role_title}} at {{application_link}}."
     },
     {
       "id": "applicant.unpaid_internship",
@@ -230,7 +222,7 @@
       "question": "Where do I file an expense claim?",
       "evidence": "Verify staff identity, applicable policy revision and this audience’s access to the supporting page.",
       "instruction": "Answer the policy question in the approved staff channel.",
-      "reply": "The current policy says [PLACEHOLDER:POLICY_ANSWER]. You can find it in [PLACEHOLDER:STAFF_POLICY_LINK]."
+      "reply": "The current policy says {{policy_answer}}. You can find it in {{staff_policy_link}}."
     },
     {
       "id": "employee.sensitive",
@@ -244,7 +236,7 @@
       "question": "My pay looks wrong. Who can check it?",
       "evidence": "The person is verified, and the message concerns an individual personnel matter. Identify the authorized confidential intake.",
       "instruction": "Transfer privately with minimal context. The owner can give the secure route without repeating personal details.",
-      "reply": "Please use [PLACEHOLDER:PRIVATE_STAFF_INTAKE] so the people team can review this with you privately."
+      "reply": "Please use {{private_staff_intake}} so the people team can review this with you privately."
     },
     {
       "id": "employee.unverified",
@@ -287,7 +279,7 @@
       "question": "Could you send a short overview?",
       "evidence": "Explicit interest or a request for a short introduction, current release, eligible recipients and permitted link or attachment.",
       "instruction": "Include the released overview in the substantive reply. Stop the proactive sequence.",
-      "reply": "You can read the one-page overview at [PLACEHOLDER:OVERVIEW_LINK]."
+      "reply": "You can read the one-page overview at {{overview_link}}."
     },
     {
       "id": "investor.deck",
@@ -302,7 +294,7 @@
       "question": "Can I read the full deck?",
       "evidence": "Match the actual request. Verify the current released deck and the entire recipient list’s access to the chosen delivery method.",
       "instruction": "Include the exact deck in the same substantive reply.",
-      "reply": "You can read the full deck you asked for at [PLACEHOLDER:DECK_LINK]."
+      "reply": "You can read the full deck you asked for at {{deck_link}}."
     },
     {
       "id": "investor.release_pending",
@@ -330,7 +322,7 @@
       "question": "Can our team review the data room?",
       "evidence": "The requested scope, named recipients, room policy and usable permissions have each been verified. Reassess new recipients.",
       "instruction": "Provide only the audience-specific access actually confirmed.",
-      "reply": "You can open the approved materials at [PLACEHOLDER:ROOM_LINK]."
+      "reply": "You can open the approved materials at {{room_link}}."
     },
     {
       "id": "investor.room_hold",
@@ -358,7 +350,7 @@
       "question": "Could we meet to discuss the round?",
       "evidence": "Verify actual investor and investing entity, mandate, fit, eligibility, expressed interest, meeting purpose and audience-approved calendar.",
       "instruction": "Offer a booking route. Confirm the booking only from the actual event.",
-      "reply": "Yes. You can pick a time at [PLACEHOLDER:INVESTOR_CALENDAR]."
+      "reply": "Yes. You can pick a time at {{investor_calendar}}."
     },
     {
       "id": "investor.fit_gap",
@@ -386,7 +378,7 @@
       "question": "What milestone have you reached?",
       "evidence": "A dated approved source supports the precise milestone and its status.",
       "instruction": "Answer the actual question. Distinguish forecast, intention, signature, payment and measured result. Omit unsupported claims.",
-      "reply": "As of [PLACEHOLDER:SOURCE_DATE], [PLACEHOLDER:RELEASED_MILESTONE]."
+      "reply": "As of {{source_date}}, {{released_milestone}}."
     },
     {
       "id": "investor.pass_generic",
@@ -428,7 +420,7 @@
       "question": "We’ll pass this time. May we hear from you after the pilot?",
       "evidence": "The investor explicitly invited a future update tied to a specific milestone.",
       "instruction": "Record the current pass separately from the invitation and its trigger. Thank them if useful.",
-      "reply": "Thank you. I’ll share an update when [PLACEHOLDER:INVITED_MILESTONE]."
+      "reply": "Thank you. I’ll share an update when {{invited_milestone}}."
     },
     {
       "id": "investor.form_redirect",
@@ -456,7 +448,7 @@
       "question": "Can your service handle our use case?",
       "evidence": "A released capability statement directly answers the question. Any proposed scope still needs evidence.",
       "instruction": "Answer with the supported scope and ask only for a detail needed to assess the next step.",
-      "reply": "We support [PLACEHOLDER:RELEASED_CAPABILITY]. What volume do you expect?"
+      "reply": "We support {{released_capability}}. What volume do you expect?"
     },
     {
       "id": "customer.price",
@@ -470,7 +462,7 @@
       "question": "What would this order cost?",
       "evidence": "Verified product, quantity, eligible buyer, current price, currency, unit, tax basis, inclusions and any stated conditions.",
       "instruction": "Give the approved price and basis. Label an estimate or starting price accurately.",
-      "reply": "For that quantity, the published price is [PLACEHOLDER:PRICE_AND_BASIS]."
+      "reply": "For that quantity, the published price is {{price_and_basis}}."
     },
     {
       "id": "customer.exception",
@@ -498,7 +490,7 @@
       "question": "Has my order shipped?",
       "evidence": "Verified customer, matching order, audience entitlement and current status from the order record.",
       "instruction": "Share only the confirmed status in the approved channel.",
-      "reply": "Your order is [PLACEHOLDER:ORDER_STATUS]."
+      "reply": "Your order is {{order_status}}."
     },
     {
       "id": "customer.verify",
@@ -512,7 +504,7 @@
       "question": "Can you check this order for me?",
       "evidence": "Order ownership or account access is unresolved.",
       "instruction": "Request verification using the approved customer route before disclosing order details.",
-      "reply": "Please use [PLACEHOLDER:CUSTOMER_VERIFICATION_ROUTE] so we can check the order securely."
+      "reply": "Please use {{customer_verification_route}} so we can check the order securely."
     },
     {
       "id": "customer.payer",
@@ -540,7 +532,7 @@
       "question": "Can we get a budget estimate for the stated scope?",
       "evidence": "Verify scope, buyer role, eligibility, capacity and currently approved estimate basis. Identify conditions and exclusions.",
       "instruction": "Give a clearly qualified estimate and ask for the next material scope detail if needed.",
-      "reply": "Our estimate is [PLACEHOLDER:ESTIMATE_AND_BASIS] for [PLACEHOLDER:SCOPED_WORK]. It may change if the scope changes."
+      "reply": "Our estimate is {{estimate_and_basis}} for {{scoped_work}}. It may change if the scope changes."
     },
     {
       "id": "customer.call",
@@ -554,7 +546,7 @@
       "question": "Can we discuss this project next week?",
       "evidence": "A genuine paid need, buying role, eligibility, meeting purpose and approved booking route are verified.",
       "instruction": "Offer the relevant sales calendar or available time.",
-      "reply": "Yes. We can discuss [PLACEHOLDER:MEETING_PURPOSE]. You can pick a time at [PLACEHOLDER:SALES_CALENDAR]."
+      "reply": "Yes. We can discuss {{meeting_purpose}}. You can pick a time at {{sales_calendar}}."
     },
     {
       "id": "customer.remedy",
@@ -568,7 +560,7 @@
       "question": "What can you do about the damaged item?",
       "evidence": "The account and order match. A current policy authorizes a specific remedy for the evidence provided.",
       "instruction": "Explain the eligible remedy. Report completion only after performing and verifying it.",
-      "reply": "Your order qualifies for [PLACEHOLDER:APPROVED_REMEDY]."
+      "reply": "Your order qualifies for {{approved_remedy}}."
     },
     {
       "id": "adviser.fees_unknown",
@@ -624,7 +616,7 @@
       "question": "Would you like to evaluate our service?",
       "evidence": "A documented current purchase need fits the offer. One decision-relevant point is missing.",
       "instruction": "Ask about the missing purchase criterion without committing to buy.",
-      "reply": "Can you confirm [PLACEHOLDER:PURCHASE_REQUIREMENT] for this service?"
+      "reply": "Can you confirm {{purchase_requirement}} for this service?"
     },
     {
       "id": "vendor.future",
@@ -722,7 +714,7 @@
       "question": "Can you join the workshop?",
       "evidence": "The event, timing, attendance authority, availability and any required registration are verified.",
       "instruction": "Use the appropriate attendance step. Claim registration only after confirmation.",
-      "reply": "I’m available for [PLACEHOLDER:EVENT_NAME]. Thank you for the invitation."
+      "reply": "I’m available for {{event_name}}. Thank you for the invitation."
     },
     {
       "id": "specialist.technical",
@@ -750,7 +742,7 @@
       "question": "Where can I find your published specifications?",
       "evidence": "There is a current public source that answers the question.",
       "instruction": "Give the answer or the relevant page directly.",
-      "reply": "You can find the specifications at [PLACEHOLDER:PUBLIC_SPECS_LINK]."
+      "reply": "You can find the specifications at {{public_specs_link}}."
     },
     {
       "id": "inbox.official",
@@ -782,7 +774,7 @@
       "question": "Can you send what we agreed on the call?",
       "evidence": "Verify occurrence, actual participants, existing thread, CRM matter and one writer. Read the complete required record, including the supporting speaker and statement. Reconcile later human replies and prior sends. Verify the useful item, its current release and the whole audience.",
       "instruction": "Apply the five-step meeting policy. The accepted owner may send one useful follow-up. Reserve and read back email, private Markdown note, each outstanding company commitment’s Linear issue and any private calendar work block independently.",
-      "reply": "You can find [PLACEHOLDER:AGREED_ITEM] from our call at [PLACEHOLDER:APPROVED_ITEM_LINK]."
+      "reply": "You can find {{agreed_item}} from our call at {{approved_item_link}}."
     },
     {
       "id": "investor.introduction",
@@ -797,7 +789,7 @@
       "question": "A qualified opportunity has an authorized first-touch task.",
       "evidence": "The originating task explicitly permits outreach, the route accepts pitches, and the sender verified fit, prior contact, suppression and release of any factual claim.",
       "instruction": "Only the assigned writer may initiate. Ask about interest on the permitted route. Leave materials and calendar links for an appropriate later request.",
-      "reply": "We’re working on [PLACEHOLDER:PUBLIC_PROJECT]. Your investment in [PLACEHOLDER:VERIFIED_COMPARABLE] led me to reach out. Would you be interested in hearing more?"
+      "reply": "We’re working on {{public_project}}. Your investment in {{verified_comparable}} led me to reach out. Would you be interested in hearing more?"
     },
     {
       "id": "investor.acknowledgment",
@@ -840,7 +832,7 @@
       "question": "Can you tell me what happened to my order here?",
       "evidence": "The question on a public post concerns a specific customer's account.",
       "instruction": "Give the approved private intake route. Keep personal details and account status off the public thread.",
-      "reply": "Please contact us through [PLACEHOLDER:CUSTOMER_VERIFICATION_ROUTE] so we can check your order privately."
+      "reply": "Please contact us through {{customer_verification_route}} so we can check your order privately."
     },
     {
       "id": "inbox.followup",
@@ -854,7 +846,7 @@
       "question": "An agreed next action is due.",
       "evidence": "The recorded promise or reminder is due, the correct party owes the next step, checks on all relevant channels show it remains open and follow-up is permitted.",
       "instruction": "Follow up in the same conversation with the agreed next step. Cancel if a fresh reply, opt-out or takeover supersedes it.",
-      "reply": "Following up on [PLACEHOLDER:AGREED_ITEM]. Is [PLACEHOLDER:AGREED_NEXT_STEP] still useful?"
+      "reply": "Following up on {{agreed_item}}. Is {{agreed_next_step}} still useful?"
     },
     {
       "id": "applicant.internship_terms",
@@ -868,7 +860,7 @@
       "question": "Is this internship paid?",
       "evidence": "The exact active posting names the compensation terms. The approved text applies to this position and audience.",
       "instruction": "Answer directly using the published terms. An individual salary or binding offer requires its own authority.",
-      "reply": "The posting lists [PLACEHOLDER:PUBLISHED_INTERNSHIP_TERMS]."
+      "reply": "The posting lists {{published_internship_terms}}."
     },
     {
       "id": "inbox.meeting_already_answered",

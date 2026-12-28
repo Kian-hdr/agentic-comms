@@ -167,7 +167,7 @@ def main():
         "review-missing-block": "inbox.meeting_work_block",
     }.items():
         _, detail = demo.decide(by_id[message], policy, rules)
-        if not detail.startswith(rule_id + " / ") or "[PLACEHOLDER" in detail:
+        if not detail.startswith(rule_id + " / ") or demo.unresolved(detail):
             raise ValueError(f"{message} used the wrong rule or left a placeholder: {detail}")
     for field in ("future_roles", "no_foreseeable_roles"):
         conflict = dict(policy)
@@ -177,12 +177,12 @@ def main():
             if demo.decide(applicant, conflict, rules)[0] != "hold":
                 raise ValueError(f"Conflicting hiring records in {field} produced a decision")
     deck = by_id["sample-13"]
-    for values in ({}, {"DECK_LINK": "[PLACEHOLDER:PRIVATE_URL]"}, {"DECK_LINK": "[REDACTED:DECK_LINK]"}):
+    for values in ({}, {"deck_link": "{{private_url}}"}, {"DECK_LINK": "[REDACTED:DECK_LINK]"}):
         if demo.decide(dict(deck, values=values), policy, rules)[0] != "hold":
             raise ValueError("Unresolved deck link escaped the sandbox hold")
-    redacted_rules = [dict(rule, reply="[REDACTED:REPLY]") if rule["id"] == "investor.deck" else rule for rule in rules]
-    if demo.decide(deck, policy, redacted_rules)[0] != "hold":
-        raise ValueError("Redacted template escaped the sandbox hold")
+    private_rules = [dict(rule, reply="{{hiring_plan}}") if rule["id"] == "investor.deck" else rule for rule in rules]
+    if demo.decide(dict(deck, values={"hiring_plan": "internal only"}), policy, private_rules)[0] != "hold":
+        raise ValueError("Internal policy field escaped the sandbox hold")
     if demo.decide(dict(deck, facts={"requested": "deck"}), policy, rules)[0] != "hold":
         raise ValueError("Missing release evidence produced a reply")
     if demo.decide(dict(deck, human=True), policy, rules)[0] != "hold":

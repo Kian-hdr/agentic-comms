@@ -55,8 +55,8 @@
     "job": "repair",
     "skills_match": true,
     "values": {
-      "ROLE_TITLE": "repair technician",
-      "APPLICATION_LINK": "https://harbor.example/jobs/repair"
+      "role_title": "repair technician",
+      "application_link": "https://harbor.example/jobs/repair"
     }
   },
   {
@@ -109,8 +109,8 @@
       "policy_access": "allowed"
     },
     "values": {
-      "POLICY_ANSWER": "to submit itemized receipts through the staff portal",
-      "STAFF_POLICY_LINK": "https://harbor.example/staff/expenses"
+      "policy_answer": "to submit itemized receipts through the staff portal",
+      "staff_policy_link": "https://harbor.example/staff/expenses"
     }
   },
   {
@@ -125,7 +125,7 @@
       "identity": "verified"
     },
     "values": {
-      "PRIVATE_STAFF_INTAKE": "https://harbor.example/staff/private-intake"
+      "private_staff_intake": "https://harbor.example/staff/private-intake"
     }
   },
   {
@@ -141,7 +141,7 @@
       "release_access": "verified"
     },
     "values": {
-      "DECK_LINK": "https://harbor.example/investors/deck"
+      "deck_link": "https://harbor.example/investors/deck"
     }
   },
   {
@@ -169,7 +169,7 @@
       "order_access": "verified"
     },
     "values": {
-      "ORDER_STATUS": "ready for pickup"
+      "order_status": "ready for pickup"
     }
   },
   {
@@ -184,7 +184,7 @@
       "order_access": "unverified"
     },
     "values": {
-      "CUSTOMER_VERIFICATION_ROUTE": "https://harbor.example/orders/sign-in"
+      "customer_verification_route": "https://harbor.example/orders/sign-in"
     }
   },
   {

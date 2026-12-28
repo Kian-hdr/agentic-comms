@@ -6,7 +6,7 @@
 
 We use agents to find angels and funds, assess their investment history and continue the conversation through diligence. The founder takes the call. Afterward, the agent reads the transcript and completes the agreed work.
 
-**Reading the private fundraising board.** We use **Angel 1** as an example label for an individual investor. The tables describe our process. We omit names, portfolio links, contact history, scores, terms and amounts. 🔴 **REDACTED** marks each withheld value. The field name identifies what belongs in the private record. No row identifies a particular investor or reports a deal outcome.
+The numbered investors in this guide are fictional. Angel 1 illustrates a deck request and founder call. The other cases show how an existing relationship, a milestone, or a fund mandate changes the next step. Double braces mark fields for your own board.
 
 [**Which MCPs should I install for fundraising?**](#which-mcps-should-i-install-for-fundraising) · [Set up the connectors and routines](Fundraising_Setup.md) · [Investor Fit and Conviction](#how-to-calculate-fit-and-conviction) · [Founder meeting](#the-founder-meeting) · [Practice offline](#try-it-with-offline-records)
 
@@ -44,17 +44,11 @@ We use agents to find angels and funds, assess their investment history and cont
 | Turn the call into a completed follow-up | [Transcript, email and document delivery](Investor_Call.md) |
 | Keep the same case across apps | [Cross-channel continuation](Investor_Call.md#continue-on-the-right-channel) |
 
-<div align="center">
-
-[![How we qualify investors](../assets/research_guide.svg)](Investor_Research.md)
-
-</div>
-
-<div align="center">
-
-[![How call follow-up works](../assets/call_guide.svg)](Investor_Call.md)
-
-</div>
+<p align="center">
+  <a href="Investor_Research.md"><img src="../assets/research_guide.svg" alt="How we qualify investors" width="46%"></a>
+  &nbsp;
+  <a href="Investor_Call.md"><img src="../assets/call_guide.svg" alt="How call follow-up works" width="46%"></a>
+</p>
 
 ---
 
@@ -90,11 +84,14 @@ Search the existing CRM through its MCP connector first. For gaps, use [Apify](h
 
 Save a source link, retrieval date, evidence, uncertainty, assigned owner and next action for each decision. Keep private contact details outside the template.
 
-| Research finding | Decision |
-|---|---|
-| Angel 1 appears in a comparable company’s round | Verify personal participation, entry stage and current thesis before qualifying. |
-| VC 1 appears as the investing fund | Assess the fund separately. Check who made the decision. |
-| Angel 2 already has an active thread | Return the research to the current owner. Suppress a second introduction. |
+| Fictional investor | Evidence in this example | What the agent does |
+|---|---|---|
+| Angel 1, an operator investing personally | A founder announcement names Angel 1 as an individual investor in a comparable pre-seed round. Angel 1 has asked for the deck. | Confirm current fit and recipient access, then send the approved deck in the existing thread. |
+| Angel 2, a founder who backs former operators | A referral arrives, but the CRM shows the founder already introduced the company and is handling the conversation. | Give the referral to the existing owner. Skip a second introduction and respect the human takeover. |
+| Angel 3, a sector specialist | Angel 3 says they would like an update once the first paid pilot is running. | Record the invitation and its condition. When the pilot is verified, check the thread before sending the agreed update. |
+| VC 1, a seed fund | A partner appears in a funding announcement on behalf of the fund. Its published mandate starts at seed and this startup is raising pre-seed. | Record the stage mismatch against the fund. The announcement gives no evidence of a personal angel investment. |
+| Family office | Its investment director confirms they invest directly at this stage and asks for a one-page overview before discussing a meeting. | Verify the recipient and approved revision, send the overview, and wait for their response before offering a call. |
+| Corporate venture team | The contact requests a product trial. The message gives no evidence that the investment team wants to review the round. | Route the pilot question to the customer owner. Open an investment opportunity only if a separate investment conversation develops. |
 
 #### How a source becomes a qualified opportunity
 
@@ -125,13 +122,13 @@ The field names below follow the workflow. Stage preferences, check range and th
 | Private Attio board field | Angel 1 | What the agent checks |
 |---|---|---|
 | Investor type | Angel | Distinguish personal capital from a fund mandate. |
-| Stage and thesis | 🔴 **REDACTED** `[REDACTED:STAGE_AND_THESIS]` | Compare stage at entry and current published mandate. |
-| Comparable investments | 🔴 **REDACTED** `[REDACTED:COMPARABLE_INVESTMENTS]` | Store the company, round, date, investing entity and evidence. |
-| Founder fit | 🔴 **REDACTED** `[REDACTED:FOUNDER_FIT]` | Record specific experience relevant to our founding team. |
-| Geography and check size | 🔴 **REDACTED** `[REDACTED:GEOGRAPHY_AND_CHECK_SIZE]` | Compare against the current round brief. |
-| Investor Fit | 🔴 **REDACTED** `[REDACTED:FIT_SCORE]` | Save the rationale and missing evidence separately. |
-| Conviction | 🔴 **REDACTED** `[REDACTED:CONVICTION]` | Cite the latest direct signal from the investor. |
-| Owner, thread and next action | 🔴 **REDACTED** `[REDACTED:OWNER_AND_NEXT_ACTION]` | Reuse the active writer and respect contact restrictions. |
+| Stage and thesis | `{{stage_and_thesis}}` | Compare stage at entry and current published mandate. |
+| Comparable investments | `{{comparable_investments}}` | Store the company, round, date, investing entity and evidence. |
+| Founder fit | `{{founder_fit}}` | Record specific experience relevant to our founding team. |
+| Geography and check size | `{{geography_and_check_size}}` | Compare against the current round brief. |
+| Investor Fit | `{{fit_score}}` | Save the rationale and missing evidence separately. |
+| Conviction | `{{conviction}}` | Cite the latest direct signal from the investor. |
+| Owner, thread and next action | `{{owner_and_next_action}}` | Reuse the active writer and respect contact restrictions. |
 
 #### How to calculate fit and conviction
 
@@ -298,8 +295,10 @@ Paste this into an agent with the guide open.
 
 ```text
 Use sandbox mode. Keep accounts, live tools and real writes disabled.
-Use an offline Angel 1 record. Test a matching mandate, a conflicting
-stage and an opt-out separately. Show the evidence for each decision.
+Create fictional records for Angels 1, 2 and 3 and VC 1 from the examples above.
+Replay Angel 1’s deck request, Angel 2’s duplicate referral and Angel 3’s
+milestone invitation. Try the fund’s stage mismatch and a separate opt-out.
+Show the evidence for each decision.
 Show the private record before contact and after a reply.
 Keep fit independent of conviction. Replay the deck request twice.
 Then add an unverified guest.
@@ -310,4 +309,4 @@ Compare a statement of interest, a signature and a partial payment.
 Show the evidence needed to update each field.
 ```
 
-**Check your result.** Angel 1 gets one deck and one current booking, the new guest sees no private material, the founder controls the exception and the bot stops writing during takeover. The suppressed record receives nothing. Track signatures and receipts separately.
+**Check your result.** Angel 1 gets one deck and one current booking, the new guest sees no private material, the founder controls the exception and the bot stops writing during takeover. Angel 2 stays with the current owner. Angel 3 receives an update only after the agreed milestone. VC 1 stays out of outreach for this round. The suppressed record receives nothing. Track signatures and receipts separately.

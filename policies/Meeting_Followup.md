@@ -18,7 +18,7 @@ On an authorized event creation or update, use a stable occurrence key scoped to
 
 Keep one pending check at the latest verified end plus the private buffer. A reschedule moves the existing check. A cancellation removes it. Re-read the event revision before running a queued job so an old deadline cannot start follow-up. Ignore the agent’s own calendar work blocks. At the deadline, verify that the call took place. An invitation, elapsed time or booking link alone cannot establish attendance.
 
-If a required record is still processing, retry that occurrence within the configured attempt and time limits. A provider-ready event, if configured, wakes the same job. After the limit, record the missing evidence and route the case for private human review. Keep unrelated calls moving. 🔴 **REDACTED** `[REDACTED:MEETING_SCHEDULE_LIMITS]` covers source-specific buffers and retry limits. Configure equivalents privately.
+If a required record is still processing, retry that occurrence within the configured attempt and time limits. A provider-ready event, if configured, wakes the same job. After the limit, record the missing evidence and route the case for private human review. Keep unrelated calls moving. Set the buffer and retry limits in `{{meeting_schedule_limits}}`.
 
 #### 2. Retrieve and check the complete source
 

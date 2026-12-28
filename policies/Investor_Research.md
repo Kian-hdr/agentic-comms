@@ -2,7 +2,7 @@
 
 ### Find the right investor
 
-At Exlumina we work backward from comparable companies. We start with the stage and thesis in our private round brief, then look for the people who actually funded similar teams. **Angel 1** represents an example investor. The underlying investor list and board values stay private.
+At Exlumina we work backward from comparable companies. We start with the stage and thesis in our private round brief, then look for the people who actually funded similar teams. The [fictional shortlist](Fundraising.md#2-research-qualify-and-route) includes three angels, a seed fund, a family office and a corporate venture team. The underlying investor list and board values stay private.
 
 [Compare an individual check with a fund investment.](Fundraising.md#2-research-qualify-and-route)
 
@@ -96,10 +96,10 @@ Third-party Actors are candidate tools. Validate the maintained version, date, c
 
 | Field | Public view |
 |---|---|
-| Comparable company and investment announcement | 🔴 **REDACTED** `[REDACTED:COMPARABLE_ROUND]` |
-| Investing entity and stage at entry | 🔴 **REDACTED** `[REDACTED:INVESTING_ENTITY]` |
-| Founder fit and thesis evidence | 🔴 **REDACTED** `[REDACTED:THESIS_EVIDENCE]` |
-| Fit score and latest investor signal | 🔴 **REDACTED** `[REDACTED:FIT_AND_SIGNAL]` |
+| Comparable company and investment announcement | `{{comparable_round}}` |
+| Investing entity and stage at entry | `{{investing_entity}}` |
+| Founder fit and thesis evidence | `{{thesis_evidence}}` |
+| Fit score and latest investor signal | `{{fit_and_signal}}` |
 
 The scout checks Attio again before handing over the record. A duplicate source strengthens the record only if it supplies independent evidence. A missing contact route keeps the Deal in research.
 
