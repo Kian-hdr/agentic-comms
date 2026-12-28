@@ -42,7 +42,7 @@ def check_sections(document, body):
 
 def markdown_files(root):
     for directory, subdirs, files in os.walk(root):
-        subdirs[:] = [name for name in subdirs if name not in {".git", "node_modules", "__pycache__"}]
+        subdirs[:] = [name for name in subdirs if name not in {".git", ".venv", "node_modules", "__pycache__"}]
         for name in files:
             if name.endswith(".md"):
                 yield Path(directory, name)

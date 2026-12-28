@@ -12,3 +12,6 @@ __pycache__/
 .wrangler*
 *.pem
 *.key
+
+# Local Python integration environment
+.venv/

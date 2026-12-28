@@ -30,6 +30,10 @@ def install(parent):
                     "relay/worker.mjs", "relay/wrangler.jsonc", "relay/events.test.mjs",
                     "relay/runtime.test.cjs"):
         paths.append(ROOT / example)
+    bridge = ROOT / "integrations/grokbot"
+    for filename in ("bridge.py", "server.py", "requirements.txt"):
+        paths.append(bridge / filename)
+    paths.extend(bridge.glob("test*.py"))
     # Do not add local notes or dependencies to an agent's published reference set.
     catalog = (ROOT / CATALOG).read_text(encoding="utf-8")
     published = {ROOT / unquote(link) for link in re.findall(r"^- \[[^\n]+?\]\(([^)]+)\)", catalog, re.M)}
