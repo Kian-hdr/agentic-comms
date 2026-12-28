@@ -29,8 +29,8 @@ notes, secrets, writing profiles and configuration outside the template.
 Start from policies/Company_Communications_Template.md and its prefilled rules.
 Use policies/Response_Decision_Table.json and policies/Response_Routing.md
 for the decisions and examples. Keep the public originals intact. Bind my
-accounts, evidence sources, owners and authority in a private copy. Redacted
-values are withheld. Resolve setup placeholders from my approved sources.
+accounts, evidence sources, owners and authority in a private copy. Resolve required
+placeholders from my approved sources.
 Keep only the affected action pending when a required value is missing.
 Use fictional inputs in sandbox mode, including an ordinary request, a
 missing fact and an exception.

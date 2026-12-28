@@ -6,10 +6,7 @@
 
 This is a public starter policy for companies to adapt. The questions and replies are fictional. Recruiting branches describe choices a company can make based on its actual needs. The employee examples are suggested workflows.
 
-> [!CAUTION]
-> 🔴 **REDACTED** `[REDACTED:HIRING_PLAN]` marks the source company’s withheld hiring plan. 🔴 **REDACTED** `[REDACTED:RELEASE_REGISTER]` marks its withheld document and audience register. Use your own authorized private records to decide which branch applies.
->
-> **SETUP VALUE** means a configurable input such as `[PLACEHOLDER:ROLE_TITLE]`. Replace it with a verified value appropriate for this recipient. Keep unresolved markers out of outgoing messages.
+The replies below are fictional. Fill placeholders such as `{{role_title}}` from a verified source before sending. Private records such as the hiring plan determine which reply applies.
 
 <div align="center">
 
@@ -45,7 +42,7 @@ Use approved sources to fill only the placeholders the exact recipient may see. 
 
 | What the applicant asks and what recruiting verifies | Decision and example |
 |---|---|
-| “Can I apply?” An approved opening fits the work they described. | **Route to recruiting.** “We have an opening for [PLACEHOLDER:ROLE_TITLE]. You can apply at [PLACEHOLDER:APPLICATION_LINK].” |
+| “Can I apply?” An approved opening fits the work they described. | **Route to recruiting.** “We have an opening for {{role_title}}. You can apply at {{application_link}}.” |
 | “Do you need someone with my background?” There is a documented future need and no suitable opening today. | **Soft decline.** “We don’t have an opening in that area right now. Thanks for telling us about your work.” Keep the internal plan private. |
 | “Could I join in this role?” The hiring owner has checked both current and planned roles and found no foreseeable match. | **Firm decline.** “We won’t be taking this application further. Thank you for considering us, and I wish you well with your search.” This decision applies to the application at hand. |
 | “Can I work for you?” The type of work is missing and changes the answer. | **Clarify.** “What kind of role are you looking for?” If the missing fact is the company’s plan, ask the hiring owner privately. |
@@ -62,9 +59,9 @@ These examples let operators configure ordinary internal support and confidentia
 
 | What the employee asks and what the writer checks | Decision and example |
 |---|---|
-| “Where do I file an expense claim?” Staff identity, policy version and access are verified. | **Reply in the approved staff channel.** “The current policy says [PLACEHOLDER:POLICY_ANSWER]. You can find it in [PLACEHOLDER:STAFF_POLICY_LINK].” |
+| “Where do I file an expense claim?” Staff identity, policy version and access are verified. | **Reply in the approved staff channel.** “The current policy says {{policy_answer}}. You can find it in {{staff_policy_link}}.” |
 | “Can you send the handbook to this address?” The writer cannot verify the account. | **Clarify identity.** “Please make this request through your usual signed-in staff channel.” |
-| “My pay looks wrong.” This is an individual case for the designated confidential intake. | **Transfer privately.** The accepted owner may say, “Please use [PLACEHOLDER:PRIVATE_STAFF_INTAKE] so the people team can review this with you privately.” |
+| “My pay looks wrong.” This is an individual case for the designated confidential intake. | **Transfer privately.** The accepted owner may say, “Please use {{private_staff_intake}} so the people team can review this with you privately.” |
 | “Can I approve an expense outside the policy?” The writer’s authority excludes the exception. | **Escalate privately.** Give the approver the narrow decision and relevant policy. Keep the exception pending. |
 
 ---
@@ -73,9 +70,9 @@ These examples let operators configure ordinary internal support and confidentia
 
 | What comes in and what the writer checks | Decision and example |
 |---|---|
-| “Could you send a short overview?” The overview is released for everyone on the thread. | **Reply with the overview.** “You can read the one-page overview at [PLACEHOLDER:OVERVIEW_LINK].” |
-| “Can I read the full deck?” The current deck and access are verified. | **Reply with the deck.** “You can read the full deck you asked for at [PLACEHOLDER:DECK_LINK].” If an essential file or permission is unresolved, hold this reply internally. |
-| “Can our team review the data room?” Named recipients, authorization and usable access are confirmed. | **Share only that access.** “You can open the approved materials at [PLACEHOLDER:ROOM_LINK].” A new guest triggers a new audience check. |
+| “Could you send a short overview?” The overview is released for everyone on the thread. | **Reply with the overview.** “You can read the one-page overview at {{overview_link}}.” |
+| “Can I read the full deck?” The current deck and access are verified. | **Reply with the deck.** “You can read the full deck you asked for at {{deck_link}}.” If an essential file or permission is unresolved, hold this reply internally. |
+| “Can our team review the data room?” Named recipients, authorization and usable access are confirmed. | **Share only that access.** “You can open the approved materials at {{room_link}}.” A new guest triggers a new audience check. |
 | “Could we talk?” A material fit question remains after research. | **Clarify.** “Would you be investing personally or through a fund?” Once fit, interest and purpose qualify, offer the approved calendar. A shared link alone does not confirm a booking. |
 | “We’ll pass.” The notice is generic and asks nothing. | **Record and stop.** No outward reply. Specific, personal feedback warrants a brief thank-you. An explicit invitation to revisit a milestone can be recorded separately. |
 | “Can we help you raise?” The adviser’s fees are unclear. | **Ask how fees work.** “Do you charge anything upfront, a retainer or deposit, or only a fee after an investment?” Decline excluded terms. Refer proposed commitments to the authorized decision maker. |
@@ -90,12 +87,12 @@ The raw table also covers authorized first contact, official form redirects, cou
 
 | What the customer asks and what the writer checks | Decision and example |
 |---|---|
-| “Can your service handle our use case?” A current public source supports part of the scope. | **Answer and qualify.** “We support [PLACEHOLDER:RELEASED_CAPABILITY]. What volume do you expect?” |
-| “What would this order cost?” Product, quantity, eligible buyer and approved terms are known. | **Give the price and basis.** “For that quantity, the published price is [PLACEHOLDER:PRICE_AND_BASIS].” An estimate must say what it covers and what could change it. |
+| “Can your service handle our use case?” A current public source supports part of the scope. | **Answer and qualify.** “We support {{released_capability}}. What volume do you expect?” |
+| “What would this order cost?” Product, quantity, eligible buyer and approved terms are known. | **Give the price and basis.** “For that quantity, the published price is {{price_and_basis}}.” An estimate must say what it covers and what could change it. |
 | “Could you quote this project?” The contracting party changes eligibility. | **Clarify.** “Which company would sign the agreement and pay for the project?” |
-| “Has my order shipped?” The order, customer and current status match. | **Reply privately.** “Your order is [PLACEHOLDER:ORDER_STATUS].” If access is unclear, give the approved verification route first. |
+| “Has my order shipped?” The order, customer and current status match. | **Reply privately.** “Your order is {{order_status}}.” If access is unclear, give the approved verification route first. |
 | “Can you guarantee an earlier delivery date and a discount?” This exceeds the writer’s authority. | **Escalate the exception.** Check actual capacity and the standard alternative. Keep the proposed change pending. |
-| “What can you do about the damaged item?” A verified order qualifies for a documented remedy. | **Explain the remedy.** “Your order qualifies for [PLACEHOLDER:APPROVED_REMEDY].” Record a refund or replacement as completed only after confirmation. |
+| “What can you do about the damaged item?” A verified order qualifies for a documented remedy. | **Explain the remedy.** “Your order qualifies for {{approved_remedy}}.” Record a refund or replacement as completed only after confirmation. |
 
 ---
 

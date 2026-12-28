@@ -1,16 +1,27 @@
 """Simulate decisions using fictional facts. No network or provider tools."""
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 
 FOLDER = Path(__file__).resolve().parent
 TABLE_PATH = FOLDER.parent / "policies/Response_Decision_Table.json"
-PLACEHOLDER = re.compile(r"\[PLACEHOLDER:([A-Z][A-Z_0-9]*)\]")
+PLACEHOLDER = re.compile(r"\{\{([a-z][a-z_0-9]*)\}\}")
+
+
+@lru_cache(maxsize=1)
+def read_table():
+    return json.loads(TABLE_PATH.read_text(encoding="utf-8"))
 
 
 def read_rules():
-    return json.loads(TABLE_PATH.read_text(encoding="utf-8"))["rules"]
+    return read_table()["rules"]
+
+
+def unresolved(value):
+    # Older private copies may still supply a bracketed marker as a field value.
+    return any(marker in value for marker in ("{{", "}}", "[PLACEHOLDER", "[REDACTED"))
 
 
 def route(audience, intent, facts, values, rules):
@@ -32,13 +43,18 @@ def route(audience, intent, facts, values, rules):
         return rule["action"], f"{detail} / No outward reply. Internal instruction: {rule['instruction']}"
 
     template = rule["reply"]
-    for key in PLACEHOLDER.findall(template):
-        value = values.get(key)
-        if not isinstance(value, str) or not value.strip() or "[PLACEHOLDER" in value or "[REDACTED" in value:
+    bindings = {}
+    for match in PLACEHOLDER.finditer(template):
+        key = match.group(1)
+        if match.group() not in read_table()["placeholders"]:
+            return "hold", f"{detail} / This field is outside the approved reply fields."
+        value = values.get(key, values.get(key.upper()))
+        if not isinstance(value, str) or not value.strip() or unresolved(value):
             return "hold", f"{detail} / Missing verified value for {key}."
-    wording = PLACEHOLDER.sub(lambda match: values[match.group(1)], template)
-    if "[PLACEHOLDER" in wording or "[REDACTED" in wording:
-        return "hold", f"{detail} / Unresolved placeholder or redaction."
+        bindings[key] = value
+    wording = PLACEHOLDER.sub(lambda match: bindings[match.group(1)], template)
+    if unresolved(wording):
+        return "hold", f"{detail} / Unresolved placeholder."
     return rule["action"], f"{detail} / {wording}"
 
 
