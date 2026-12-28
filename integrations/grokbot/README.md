@@ -11,8 +11,7 @@ This integration lets a local MCP client submit a text task to **one explicitly 
 
 A bot used for both jobs needs two distinct routines and permissions. Never submit the question to a thread-intake webhook. Keep personal, company and client profiles separate. The example profiles below, `research-desk` and `support-desk`, are fictional.
 
-> [!CAUTION]
-> 🔴 **REDACTED** `[REDACTED:ROUTINE_BINDINGS]` covers the source installation’s account identifiers, webhook URLs, credentials and private return locations. Register your own values through the local setup command.
+Configure the webhook and private return path for each bot through the local setup command. Keep credentials in the bot’s private registration.
 
 ---
 
