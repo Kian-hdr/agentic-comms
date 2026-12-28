@@ -53,6 +53,10 @@ Set my permissions for lookup, generation, sharing and delivery separately.
 Check the fictional buyer alone and with a guest. Recheck the recipients,
 contents and any inherited sharing rights immediately before sending.
 
+If meeting follow-up is in scope, use policies/Meeting_Followup.md. Bind my
+calendar, note taker, Markdown destination, CRM, Linear and sending permissions
+privately. Rehearse a moved call, a late transcript and a prior human reply.
+
 4. Set up one runtime.
 Choose one runtime that will be online when inbound messages arrive. Load my
 role contract in roles/README.md, the policy skill and approved guides. Prepare

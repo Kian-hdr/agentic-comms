@@ -33,7 +33,7 @@ Keep chats and secrets private.
 
 If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
 
-[How it works](#how-it-works) · [Company policy template](policies/Company_Communications_Template.md) · [Response decision table](policies/Response_Routing.md) · [Fundraising](#how-exlumina-runs-fundraising) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
+[How it works](#how-it-works) · [Company policy template](policies/Company_Communications_Template.md) · [Response decision table](policies/Response_Routing.md) · [Meetings and referrals](policies/Meeting_Followup.md) · [Fundraising](#how-exlumina-runs-fundraising) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
 
 ---
 

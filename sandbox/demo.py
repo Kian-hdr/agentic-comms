@@ -29,7 +29,7 @@ def route(audience, intent, facts, values, rules):
     rule = matches[0]
     detail = f"{rule['id']} / {rule['owner']}"
     if rule["reply"] is None:
-        return rule["action"], f"{detail} / No outward reply."
+        return rule["action"], f"{detail} / No outward reply. Internal instruction: {rule['instruction']}"
 
     template = rule["reply"]
     for key in PLACEHOLDER.findall(template):

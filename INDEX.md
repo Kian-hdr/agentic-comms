@@ -4,4 +4,4 @@
 
 Start from the active account and authorized role. Link private facts from a separate private index. Keep this example distributable.
 
-[Fundraising](policies/Fundraising.md) · [Investor research](policies/Investor_Research.md) · [Meeting follow-up](policies/Investor_Call.md)
+[Fundraising](policies/Fundraising.md) · [Investor research](policies/Investor_Research.md) · [Meetings and referrals](policies/Meeting_Followup.md) · [Investor call example](policies/Investor_Call.md)

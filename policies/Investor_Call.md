@@ -4,7 +4,7 @@
 
 In the regular workflow the founder has one scheduled job: **speak with the investor**. The agents prepare the meeting, capture the discussion, deliver agreed work and keep the conversation moving. A human returns only when a decision exceeds the bot’s mandate, a required human signature is due or a case cannot be resolved with the available evidence.
 
-At **Exlumina** we use a scheduled routine to retrieve completed Wispr Flow notes through MCP. The webhook is an optional extension. Angel 1 is the example investor label. We omit the transcript, exact times, private correspondence and document references.
+At **Exlumina**, a Google Calendar occurrence schedules a check for its finished Wispr Flow transcript shortly after the call ends. Moving or canceling the occurrence updates that check. The same [meeting follow-up policy](Meeting_Followup.md) also works with a connected Gemini or Granola reader. Angel 1 is the example investor label. We omit the transcript, exact times, private correspondence and document references.
 
 <div align="center">
 
@@ -23,24 +23,24 @@ Angel 1 asks to meet on LinkedIn. The fundraising Grok Bot reads the existing De
 | Before the meeting | Recheck attendees, open questions, contact history and the versions Angel 1 has already seen. |
 | During the call | The founder speaks with Angel 1. Capture authorized notes with the agreed settings. |
 | Call ends | Match the meeting to the private board record. |
-| Scheduled check | If notes are still processing, keep the task pending. |
+| Scheduled check | If the transcript is processing, retry within the configured limit. Flag the call for review when that limit is reached. |
 | Transcript ready | Read the complete record once and begin follow-up. |
 
 ---
 
 ### Choose a schedule or an event
 
-The original workflow runs on a **schedule**. Begin there. Adding a webhook later makes the same follow-up happen sooner. Keep a scheduled recovery check for late files and missed callbacks.
+Create one durable check for the current end time of each eligible Google Calendar occurrence, plus a short buffer. Move the check when the event moves. Cancel it when the event is canceled. An optional transcript-ready notification wakes the same job. A recovery timer can find missed calendar changes or overdue jobs.
 
 <div align="center">
 
-![Illustrative timing. An optional ready event and the next five-minute check use one job for the same meeting transcript.](../assets/fundraising_trigger.svg)
+![A calendar occurrence schedules one transcript check after the call ends. A late transcript gets bounded retries. A ready event can wake the same job.](../assets/fundraising_trigger.svg)
 
 </div>
 
 | Which trigger? | How to configure it | What proves the notes are ready? |
 |---|---|---|
-| Scheduled routine | Poll recent completed meetings using a saved cursor plus a small overlap. Include pending meetings whose next check is due. Start with five minutes and adjust to your limits. | The authorized reader can open the final notes or all required transcript segments. |
+| Calendar end-time check | Save the occurrence ID, current end, due time and retry budget. When due, reread the event and fetch the finished transcript. Route exhausted retries to review. | The occurrence took place and the authorized reader can open every required transcript part. |
 | Google Meet event | Subscribe through [Workspace Events](https://developers.google.com/workspace/events/guides/events-meet) to `google.workspace.meet.transcript.v2.fileGenerated` or `google.workspace.meet.smartNote.v2.fileGenerated` for the required artifact. | Read the matching artifact. A conference-end notification by itself only proves the call ended. |
 | Another provider | Bind an available approved meeting-ready event, connector or authorized adapter. Otherwise keep the schedule. | The source reports a completed artifact and the agent can read it under the correct identity. |
 
@@ -149,19 +149,23 @@ On arrival, the writer opens the newest messages in this channel, reads the perm
 
 ### Configure the after-call routine
 
-Set the bot’s approved sources, calendar account, data-room scope, sender identity and communication limits in its private workspace. Choose the scheduled trigger first. Enable the event path only after it points to the same persistent job store.
+Set the bot’s approved sources, calendar account, data-room scope, sender identity and communication limits in its private workspace. Bind the calendar, transcript reader, private Markdown location, Linear destination and work calendar your organization authorizes. Route any optional provider notification to the same occurrence. [Configure meeting jobs and per-action duplicate checks](Meeting_Followup.md)
 
 ```text
-After each eligible investor call, find its final notes and full available
-transcript. Match the meeting occurrence to the correct investor and Deal.
+For each eligible calendar occurrence, schedule a check just after its end.
+Move or cancel that check with the event. Retry a late transcript within the
+configured limit, then flag it for review. Read all required transcript parts. Match the meeting occurrence to the correct investor and Deal.
 Read the latest authorized email, WhatsApp and LinkedIn exchanges first.
 Separate my promises, the investor’s requests, their promises and conditions.
 Use the final wording if someone corrected an earlier statement.
 
-Write the meeting record privately. Complete each authorized digital action.
+Write private Markdown notes. Check Sent, existing Linear tasks and work blocks.
+For each promise needing work, create or reuse its issue and reserve or reuse
+private preparation time before the deadline. Complete each authorized action.
 Look up authorized evidence. Generate any promised output and verify the
-recipient, contents and access. Send one concise follow-up in the right thread
-with the ready materials. Keep restricted or unresolved items pending.
+recipient, contents and access. Email the verified recipients in the right thread
+when there is a useful answer, decision, promised item or next step. Skip a
+duplicate if someone already answered. Check the task and work block separately. Keep restricted or unresolved items pending.
 Preserve existing conversation ownership and stop if a human takes over.
 Save the channel receipt, document versions, open actions and next date in Attio.
 On uncertain delivery, check sent history. Repair missing records without resending.
@@ -176,7 +180,9 @@ Use the [offline test](Fundraising.md#try-it-with-offline-records) and disable l
 | Simulated input | Passing result |
 |---|---|
 | Meeting ends before the transcript is ready | One pending case, no invented summary |
-| A provider sends a webhook and the timer runs too | One private note and one email |
+| A provider sends a webhook and the timer runs too | Reuse the meeting note. Send at most one useful email and reconcile the other obligations individually. |
+| The founder already sent the deck but still owes a financial breakdown by Friday | Skip the duplicate email. Reuse or create one Linear issue and one private preparation block. |
+| The meeting moved or was canceled | Move the check to the new end time or cancel it. Ignore a stale timer for the old occurrence state. |
 | The founder corrects a deck revision | Only the revised file is sent |
 | A guest joins before dispatch | No restricted facts, attachment or private link reaches the guest |
 | The bot sends successfully but Attio times out | Sent history repairs the CRM entry. Outbound count stays at one. |

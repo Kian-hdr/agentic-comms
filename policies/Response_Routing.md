@@ -80,7 +80,9 @@ These examples let operators configure ordinary internal support and confidentia
 | “We’ll pass.” The notice is generic and asks nothing. | **Record and stop.** No outward reply. Specific, personal feedback warrants a brief thank-you. An explicit invitation to revisit a milestone can be recorded separately. |
 | “Can we help you raise?” The adviser’s fees are unclear. | **Ask how fees work.** “Do you charge anything upfront, a retainer or deposit, or only a fee after an investment?” Decline excluded terms. Refer proposed commitments to the authorized decision maker. |
 
-The raw table also covers authorized first contact, introductions, official form redirects, courtesy acknowledgments and milestone questions. Research fit alone supplies neither interest nor permission to send private material. [Investor journey](Fundraising.md)
+When an investor introduces another investor, link the referral privately. Check each recipient’s permissions, thread and existing owner independently. Investor Relations keeps the fundraising matter through its existing claim or an explicitly accepted transfer. [Referral example](Meeting_Followup.md#when-one-investor-refers-another)
+
+The raw table also covers authorized first contact, official form redirects, courtesy acknowledgments and milestone questions. Research fit alone supplies neither interest nor permission to send private material. [Investor journey](Fundraising.md)
 
 ---
 
@@ -108,5 +110,16 @@ The raw table also covers authorized first contact, introductions, official form
 | Formal notice | Verify the represented party and required channel. Preserve the deadline and route it privately to the authorized representative. |
 | Public account question | Offer the approved private intake route. Keep order details and personal information out of a public reply. |
 | Promised follow-up | Verify the actual agreement and later thread activity. Deliver the permitted item once. If a delivery outcome is unclear, check the provider record before any retry. |
+
+#### How a completed call changes the reply
+
+| Verified situation | Decision |
+|---|---|
+| A fundraising call or customer meeting produced a useful promised item. | Investor Relations or the assigned sales writer verifies the exact thread, audience and released item, then sends one useful email. Inbox coordinates mixed or unresolved purposes. |
+| A required transcript segment or participant identity is missing. | Hold the dependent action. Retry the occurrence within its configured limits, then route the unresolved item for private review. Label notes-only evidence when policy permits it. |
+| A person already sent the follow-up. | Suppress the duplicate email. Verify private meeting notes and each outstanding company promise separately. An explicit takeover governs its actual scope. |
+| A breakdown was promised by Friday and is still pending. | Resolve the agreed date and owner. Create or reuse the native Linear issue and private calendar work block. Record someone else’s commitment separately. |
+
+[Calendar trigger, source alternatives, effect readback and referral policy](Meeting_Followup.md)
 
 To adapt the table, replace the generic owner roles with private assignments, bind each fact to its authoritative source, and test a positive case, an exclusion and missing evidence for each route. Start with [fictional offline conversations](../sandbox/README.md).

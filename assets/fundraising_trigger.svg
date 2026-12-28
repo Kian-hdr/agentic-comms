@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="349" viewBox="0 0 640 349" role="img" aria-labelledby="title description">
-<title id="title">Two ways to notice one finished transcript</title>
-<desc id="description">Illustrative timing. Scheduled checks occur every five minutes. Final notes become readable between the second and third checks. An optional ready event can wake the same meeting earlier. Both triggers use a single work item for that meeting occurrence.</desc>
-<rect x="1" y="1" width="638" height="347" rx="16" fill="#191a1d" stroke="#373c44" stroke-width="2"/>
-<text x="28" y="46" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#f2f4f8" font-weight="700" text-anchor="start">Two ways to notice one finished transcript</text>
-<text x="29" y="81" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#b9c3cf" font-weight="600" text-anchor="start">EXAMPLE TIMING</text>
-<text x="29" y="115" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#b9c3cf" font-weight="400" text-anchor="start">Final notes become readable between checks.</text>
-<text x="28" y="168" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#85b9ff" font-weight="700" text-anchor="start">Schedule</text>
-<text x="28" y="232" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#c4a5ff" font-weight="700" text-anchor="start">Event</text>
-<path d="M161 159h439" fill="none" stroke="#49515d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M161 225h439" fill="none" stroke="#49515d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="185" cy="159" r="7" fill="#85b9ff" stroke="none" stroke-width="2"/>
-<circle cx="378" cy="159" r="7" fill="#85b9ff" stroke="none" stroke-width="2"/>
-<circle cx="570" cy="159" r="7" fill="#85b9ff" stroke="none" stroke-width="2"/>
-<text x="185" y="190" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#b9c3cf" font-weight="400" text-anchor="middle">0 min</text>
-<text x="378" y="190" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#b9c3cf" font-weight="400" text-anchor="middle">5 min</text>
-<text x="570" y="190" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#b9c3cf" font-weight="400" text-anchor="middle">10 min</text>
-<path d="M473 139v111" fill="none" stroke="#c4a5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
-<path d="M460 225h5l4-13 6 25 4-12h6" fill="none" stroke="#c4a5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<text x="473" y="270" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#c4a5ff" font-weight="650" text-anchor="middle">Notes ready</text>
-<path d="M28 287h580" fill="none" stroke="#49515d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="28" y="318" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#88dbcb" font-weight="650" text-anchor="start">Same meeting occurrence → one follow-up job.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" role="img" aria-labelledby="title description" font-family="Helvetica,Arial,sans-serif">
+  <title id="title">One notes check follows the meeting</title>
+  <desc id="description">Schedule one check just after this calendar occurrence ends. Moving the meeting moves that check, and cancellation removes it. A transcript-ready event can wake the same job. If notes are late, retry within the configured limit. Use a recovery schedule only for missed work.</desc>
+  <rect x="1" y="1" width="638" height="370" rx="16" fill="#191a1d" stroke="#373c44" stroke-width="2"/>
+  <text x="28" y="45" font-size="29" font-weight="700" fill="#f2f4f8">One notes check follows the meeting</text>
+  <text x="28" y="82" font-size="20" fill="#b9c3cf">Move the meeting to move its check. Cancel it to remove the check.</text>
+  <g stroke-linecap="round">
+    <path d="M66 141H583" fill="none" stroke="#586472" stroke-width="3"/>
+    <path d="M66 141H334" fill="none" stroke="#85b9ff" stroke-width="7"/>
+    <circle cx="66" cy="141" r="8" fill="#85b9ff"/>
+    <circle cx="334" cy="141" r="8" fill="#85b9ff"/>
+    <circle cx="397" cy="141" r="10" fill="#88dbcb"/>
+    <path d="M398 156v30" fill="none" stroke="#88dbcb" stroke-width="2"/>
+  </g>
+  <text x="66" y="122" font-size="19" font-weight="600" fill="#85b9ff">Calendar occurrence</text>
+  <text x="334" y="177" text-anchor="end" font-size="19" fill="#b9c3cf">Meeting ends</text>
+  <text x="397" y="211" text-anchor="middle" font-size="21" font-weight="700" fill="#88dbcb">Check just after the end</text>
+  <path d="M28 238H611" stroke="#49515d"/>
+  <text x="28" y="273" font-size="20" font-weight="700" fill="#c4a5ff">Transcript ready?</text>
+  <text x="215" y="273" font-size="20" fill="#f2f4f8">The event can wake the same job.</text>
+  <text x="28" y="307" font-size="20" font-weight="700" fill="#f6c982">Still processing?</text>
+  <text x="215" y="307" font-size="20" fill="#f2f4f8">Retry up to the configured limit.</text>
+  <text x="28" y="348" font-size="19" fill="#b9c3cf">Use a recovery schedule only for missed work.</text>
 </svg>

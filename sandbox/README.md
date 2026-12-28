@@ -12,6 +12,8 @@ The [messages](messages.json) contain fictional incoming questions and the facts
 
 For example, try “Could I read the full deck?” The fixture specifies that the request is for the deck and release access has been verified. The demo prints the matching rule, the role responsible and the sample answer with a fictional link. Change `release_access` to `unverified` and it holds the reply. Remove the verified link while keeping access approved and it also holds.
 
+The Harbor review shows how the agent handles a missing transcript segment and a verified receipt for the follow-up email. The receipt settles the email only. Check the private task and calendar block separately. The investor introduction examples show how the agent handles an unverified relationship, an unaccepted handoff and a verified single writer. Each internal instruction is printed only for the person running the demo.
+
 The fixture fields `facts`, `skills_match` and `values` represent checks made outside the conversation. A sender's claim in `question` cannot supply those values. The demo only prints the decision. A transfer names the role that would handle the next step.
 
 | Change one input | Expected difference |

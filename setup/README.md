@@ -68,6 +68,8 @@ Look for an answer about Friday pickup and an escalation for a 10% discount. The
 
 **Sandbox checkpoint.** You can explain the two outcomes. Stop here for offline use. You can revise the [example rules](../policies/README.md), try different cases or [test a voice](../sandbox/README.md#ask-an-agent-for-a-voice-test) without touching live accounts.
 
+[Set up meeting follow-up and referrals](../policies/Meeting_Followup.md) when the inbox also handles calls. Test transcript access and each downstream action under the intended account.
+
 #### Write the operating policy for the live bot
 
 Start with the [prefilled company communications policy](../policies/Company_Communications_Template.md). Keep the defaults that apply, then bind your private owners, sources and permissions. Use the [visual guide](../policies/Response_Routing.md) to walk through one common request and one case where the evidence changes the answer. Give the agent the [raw decision table](../policies/Response_Decision_Table.json) from the same revision. In the private workspace, bind the selected rules to real evidence sources and approved reply wording.

@@ -6,6 +6,7 @@ Read [the startup prompt](SETUP-PROMPT.md) on installation. For an existing depl
 |---|---|
 | Install, resume or diagnose | [Setup](setup/README.md), [costs](costs/README.md), [troubleshooting](troubleshooting/README.md) |
 | Fundraising | [Setup](policies/Fundraising_Setup.md), [source selection](policies/Investor_Research.md), [investor journey](policies/Fundraising.md) and [call follow-up](policies/Investor_Call.md). Bind one owner and audience for each authorized action. Use fictional cases offline. |
+| Process a meeting or investor referral | [Meeting and referral policy](policies/Meeting_Followup.md). Reconcile the occurrence, owners and prior actions before follow-through. |
 | Set up a personal voice | After WhatsApp read and reply are verified, [build persona.md](roles/voice/README.md) from approved examples accessible through that connection. Keep the profile private. |
 | Answer from memory | [Check recipient clearance](memory/README.md#google-drive-and-recipient-clearance) before retrieval. Reply directly by default. When a file is requested, [create it in the requested format](memory/README.md#creating-a-document-for-a-customer) and verify access before sending. |
 | Bind an account | [Channels](channels/README.md), the selected channel guide, [relay](relay/README.md) |

@@ -268,7 +268,7 @@ A private note can mix an approved pilot result and a restricted customer name. 
 
 When the founder promises to send the deck, the agent checks whether Angel 1 already has that revision. If the founder specified a newer deck, the agent sends the newer one. It can generate a budget PDF, answer operational questions and give the investor restricted access to the appropriate financials when the agreed conditions are met.
 
-[Connect Wispr Flow, Gemini or Granola](Investor_Call.md#connect-your-note-taker) · [Inspect the commitments and follow-up email](Investor_Call.md#what-the-agent-records-after-sending) · [Continue across channels](Investor_Call.md#continue-on-the-right-channel)
+[Calendar checks, promised work and investor referrals](Meeting_Followup.md) · [Connect Wispr Flow, Gemini or Granola](Investor_Call.md#connect-your-note-taker) · [Inspect the commitments and follow-up email](Investor_Call.md#what-the-agent-records-after-sending) · [Continue across channels](Investor_Call.md#continue-on-the-right-channel)
 
 ---
 

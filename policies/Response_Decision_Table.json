@@ -10,7 +10,8 @@
         "[REDACTED:HIRING_PLAN]": "Private current and planned hiring needs.",
         "[REDACTED:RELEASE_REGISTER]": "Approved revisions and named-recipient disclosure rules.",
         "[REDACTED:COMMERCIAL_LIMITS]": "Private purchasing, contracting and fee authority.",
-        "[REDACTED:INVESTOR_MANDATE]": "Private round-specific investor qualification criteria."
+        "[REDACTED:INVESTOR_MANDATE]": "Private round-specific investor qualification criteria.",
+        "[REDACTED:MEETING_SCHEDULE_LIMITS]": "Private meeting buffer, retry limits and review window."
       }
     },
     "setup_value": {
@@ -770,13 +771,17 @@
       "audience": "inbox",
       "intent": "meeting_followup",
       "when": {
-        "commitments": "verified"
+        "email_state": "needed",
+        "commitments": "verified",
+        "meeting_match": "verified",
+        "release_access": "verified",
+        "writer": "authorized"
       },
       "owner": "Thread owner",
       "action": "reply",
       "question": "Can you send what we agreed on the call?",
-      "evidence": "Match meeting, participants, final source and later messages. Verify the exact promise, authorized action, audience and current release.",
-      "instruction": "Complete the permitted obligation once. Record the provider receipt and remaining action separately.",
+      "evidence": "Verify occurrence, actual participants, existing thread, CRM matter and one writer. Read the complete required record, including the supporting speaker and statement. Reconcile later human replies and prior sends. Verify the useful item, its current release and the whole audience.",
+      "instruction": "Apply the five-step meeting policy. The accepted owner may send one useful follow-up. Reserve and read back email, private Markdown note, each outstanding company commitment’s Linear issue and any private calendar work block independently.",
       "reply": "You can find [PLACEHOLDER:AGREED_ITEM] from our call at [PLACEHOLDER:APPROVED_ITEM_LINK]."
     },
     {
@@ -813,13 +818,14 @@
       "audience": "investor",
       "intent": "introduction",
       "when": {
-        "relationship": "verified"
+        "relationship": "verified",
+        "ownership": "accepted_or_retained"
       },
       "owner": "Investor relations",
       "action": "transfer",
       "question": "I’d like to introduce someone who may invest.",
       "evidence": "Verify the referring exchange, named parties and investing entity. Match any existing opportunity without disclosing earlier recipients or correspondence.",
-      "instruction": "Hand the reference to the existing investor relationship owner. Recompute the audience before any substantive reply.",
+      "instruction": "Route privately to the existing or explicitly accepting Investor Relations writer. Link the referral to the original relationship, match the introduced person and any distinct opportunity, and preserve separate histories, threads, participants, suppression and permissions. Verify the exclusive writer and audience before any reply. A referral grants no material or data-room access.",
       "reply": null
     },
     {
@@ -863,6 +869,156 @@
       "evidence": "The exact active posting names the compensation terms. The approved text applies to this position and audience.",
       "instruction": "Answer directly using the published terms. An individual salary or binding offer requires its own authority.",
       "reply": "The posting lists [PLACEHOLDER:PUBLISHED_INTERNSHIP_TERMS]."
+    },
+    {
+      "id": "inbox.meeting_already_answered",
+      "audience": "inbox",
+      "intent": "meeting_followup",
+      "when": {
+        "email_state": "already_answered"
+      },
+      "owner": "Thread owner",
+      "action": "suppress",
+      "question": "The meeting owner already sent the promised email.",
+      "evidence": "A verified Sent message in the relevant thread satisfies the intended external reply.",
+      "instruction": "Suppress only the duplicate email. Check private notes, Linear and calendar separately. Perform any missing independently authorized work. Honor an explicit takeover or stop at its actual scope.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_source_pending",
+      "audience": "inbox",
+      "intent": "meeting_followup",
+      "when": {
+        "email_state": "source_incomplete"
+      },
+      "owner": "Thread owner",
+      "action": "hold",
+      "question": "A transcript needed to establish a promise is missing a segment.",
+      "evidence": "The required transcript or critical supporting detail remains incomplete.",
+      "instruction": "Retry the exact occurrence within the configured attempt and time limits. After exhaustion refer the dependent action for private human review. Keep missing ranges explicit and label notes-only evidence.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_no_email",
+      "audience": "inbox",
+      "intent": "meeting_followup",
+      "when": {
+        "email_state": "no_useful_external_action"
+      },
+      "owner": "Thread owner",
+      "action": "ignore",
+      "question": "The meeting ended without any useful external answer or next step.",
+      "evidence": "The authorized source and subsequent conversation show no useful outstanding external action.",
+      "instruction": "Skip a courtesy email. Save the private note and reconcile any separately authorized internal obligation.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_owner_pending",
+      "audience": "inbox",
+      "intent": "meeting_followup",
+      "when": {
+        "email_state": "owner_unresolved"
+      },
+      "owner": "Inbox",
+      "action": "hold",
+      "question": "Guests discussed both a purchase and an investment.",
+      "evidence": "Discussion purpose, relationship scope or accountable writer is unresolved after checking actual attendees, existing thread and CRM.",
+      "instruction": "Inbox coordinates classification privately and preserves any existing writer. Confirm the specialist’s acceptance and exclusive claim before transferring an affected action.",
+      "reply": null
+    },
+    {
+      "id": "investor.referral_unresolved",
+      "audience": "investor",
+      "intent": "introduction",
+      "when": {
+        "relationship": "unverified"
+      },
+      "owner": "Investor relations",
+      "action": "hold",
+      "question": "A forwarded message mentions a new investor.",
+      "evidence": "The referring exchange, named participants, investing entity, recipient permissions or separate opportunity remains uncertain.",
+      "instruction": "Resolve the missing identity or scope privately. Keep existing histories separate. Avoid forwarding or disclosure until the audience qualifies.",
+      "reply": null
+    },
+    {
+      "id": "investor.referral_owner_pending",
+      "audience": "investor",
+      "intent": "introduction",
+      "when": {
+        "relationship": "verified",
+        "ownership": "unconfirmed"
+      },
+      "owner": "Investor relations",
+      "action": "hold",
+      "question": "The introduction needs a different specialist.",
+      "evidence": "The relationship is verified. Handoff acceptance or exclusive ownership has not been confirmed.",
+      "instruction": "Keep the existing claim and route the minimum necessary case reference privately. Wait for explicit acceptance and a verified exclusive writer before the new role dispatches.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_issue",
+      "audience": "inbox",
+      "intent": "meeting_internal_effect",
+      "when": {
+        "commitment_owner": "company",
+        "effect_state": "missing",
+        "source": "verified",
+        "authority": "granted",
+        "effect": "linear_issue"
+      },
+      "owner": "Assigned commitment owner",
+      "action": "create issue",
+      "question": "How do we track a promised breakdown?",
+      "evidence": "A verified, outstanding company-side promise has an accountable owner and a resolved deadline. The authorized team has no matching issue or uncertain write.",
+      "instruction": "Reserve the obligation-specific operation. Create the native private Linear issue in the appropriate team and read back its scope, owner and deadline. Keep the issue independent of the follow-up email.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_work_block",
+      "audience": "inbox",
+      "intent": "meeting_internal_effect",
+      "when": {
+        "commitment_owner": "company",
+        "effect_state": "missing",
+        "source": "verified",
+        "authority": "granted",
+        "effect": "calendar_block",
+        "work_slot": "available"
+      },
+      "owner": "Assigned commitment owner",
+      "action": "reserve work time",
+      "question": "When will the owner prepare the promised breakdown?",
+      "evidence": "A verified company-side commitment needs work. Check its linked issue, estimated effort, free/busy and previous block receipts under the correct private account.",
+      "instruction": "Reserve the obligation-specific calendar operation and create the private work block before the deadline. Exclude the counterparty, skip generated work blocks as meeting triggers and read back the occupied time.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_effect_done",
+      "audience": "inbox",
+      "intent": "meeting_internal_effect",
+      "when": {
+        "effect_state": "confirmed"
+      },
+      "owner": "Assigned commitment owner",
+      "action": "reuse",
+      "question": "A retry finds the matching issue or work block.",
+      "evidence": "The provider readback matches this occurrence, commitment, effect and responsible owner.",
+      "instruction": "Reuse the saved item and repair any missing internal reference. Preserve other pending effects.",
+      "reply": null
+    },
+    {
+      "id": "inbox.meeting_effect_uncertain",
+      "audience": "inbox",
+      "intent": "meeting_internal_effect",
+      "when": {
+        "effect_state": "uncertain"
+      },
+      "owner": "Assigned commitment owner",
+      "action": "hold",
+      "question": "The earlier issue or calendar write timed out.",
+      "evidence": "A reservation exists, but the provider outcome remains unclear.",
+      "instruction": "Reconcile the actual native issue or calendar before considering any retry of this effect.",
+      "reply": null
     }
   ]
 }

@@ -64,6 +64,7 @@ Keep your existing calendar and note taker if they already expose the required r
 |---|---|---|
 | Booking | [Calendly](https://calendly.com/blog/mcp-server) at `https://mcp.calendly.com/` or the [founder’s calendar](#6-connect-the-founders-calendar) | Read the booking status and reschedules. |
 | Transcript | [Wispr Flow Notetaker](https://docs.wisprflow.ai/articles/9551372685-connect-an-mcp-client-to-wispr-flow) | Copy the exact URL from Settings → MCP privately. Check access to completed notes. |
+| Gemini Notes | Give the agent or connected GPT access to the authorized Calendar occurrence and its matching Meet or Drive artifact. | Verify a permitted read under the intended account. If the workflow requires a full transcript, verify transcription and every required part. |
 | Alternative notes | [Granola](https://www.granola.ai/blog/granola-mcp) at `https://mcp.granola.ai/mcp` or [Fathom](https://developers.fathom.ai/mcp-docs) | Match one completed meeting to its record. |
 | Optional deck sharing | [DocSend](https://help.dropbox.com/integrations/connect-docsend-mcp-server) at `https://docsend.com/mcp` or [Papermark](https://docs.papermark.com/docs/mcp) at `https://mcp.papermark.com/mcp` | Inspect an offline test document’s audience before enabling delivery. |
 
@@ -84,8 +85,9 @@ sender account, founder booking page and handoff limits where missing.
 Check existing integrations and reuse my active writer.
 Connect Attio MCP and Apify MCP within scope. Map inbound triggers and tools.
 Connect approved Isolinear Memory sources and the permitted Drive folder.
-Use my meeting reader and scheduled post-call routine. If I request a webhook,
-route it through the same job store and keep a recovery schedule.
+Schedule a transcript check just after each eligible calendar occurrence ends.
+Move or cancel it with the event. Bound retries and send exhausted jobs to review.
+A transcript-ready event can wake the same job. Deduplicate each follow-up effect.
 Test a booking, a canceled meeting, a late transcript, a duplicate event,
 a restricted cap table, an expanded audience and a human takeover.
 Report missing permissions, source coverage and expected cost.
@@ -247,7 +249,7 @@ Check the booking page from outside the founder’s account. Show only the inten
 
 ### After the meeting
 
-Configure the [meeting reader and after-call routine](Investor_Call.md#configure-the-after-call-routine) in the same private workspace. Start with the scheduled path. Add the event option later if supported. The agent needs its own authorized reading, file generation, sharing and dispatch tools.
+Use the [meeting and referral policy](Meeting_Followup.md) and [investor routine](Investor_Call.md#configure-the-after-call-routine) in the private workspace. Bind the transcript reader, private Markdown destination, CRM, email, Linear and work calendar. Verify each permission separately. Reuse existing replies, tasks and work blocks for the same obligation.
 
 **Check:** Simulate [a transcript with a correction, a sensitive request and a repeated event](Investor_Call.md#test-the-complete-loop). Verify one correct reply and no unintended recipients.
 

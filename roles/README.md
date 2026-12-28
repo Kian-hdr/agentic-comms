@@ -96,7 +96,7 @@ Sales owns thread A. A customer switches from pricing to a broken part. In both 
 
 </div>
 
-**Transfer the conversation.** The customer needs ongoing repair help. Sales passes a short case reference and next action. Support reads the original thread and checks the new ownership version. Subsequent repair messages go directly to Support.
+**Transfer the conversation.** The customer needs ongoing repair help. Sales offers a short case reference and next action. Support explicitly accepts the matter. The ownership store moves the sole writer to Support, which reads the original thread and verifies the new ownership revision. Subsequent repair messages go directly to Support.
 
 <div align="center">
 
@@ -118,6 +118,15 @@ A handoff can carry only the fields the next role needs:
 
 #### Handoff checklist
 
-The inbox bot assigns the thread before sending. For advice, pass an opaque case reference to a specialist and keep the writer. To transfer, record the last provider message, pending action, relevant rule and new role in the [ownership store](../architecture/README.md). Revoke the previous writer. The new bot rereads the thread. A new event follows the recorded owner even if its keywords match a different team.
+The inbox bot assigns the thread before sending. For advice, pass an opaque case reference to a specialist and keep the writer. To transfer, record the last provider message, pending action, relevant rule and new role in the [ownership store](../architecture/README.md). Ask the specialist to accept the exact case. Keep the current writer while acceptance or delivery is uncertain. After acceptance, atomically release the previous claim and assign the new writer. Read back exclusive ownership and reconcile any reserved sends before the new bot rereads the thread. A new event follows the recorded owner even if its keywords match a different team.
 
 If a human replies, pause automation for that thread. Resume only on a clear release from the human. Keep private and business account memory separate even when one agent can access both.
+
+
+---
+
+### Own the next step after a meeting or referral
+
+Investor Relations handles verified fundraising calls. The assigned sales bot handles a customer meeting. Inbox coordinates general or mixed matters and resolves an uncertain classification without replacing an active writer. Confirm the actual participants, existing thread and matching CRM opportunity before taking action. [Five-step post-call policy](../policies/Meeting_Followup.md)
+
+If one investor introduces another, link the referral privately and retain each participant’s history, permissions, suppression and responsible writer. Use a distinct opportunity when the new investor or purpose warrants it. Check the actual audience before replying in a group thread. A referral grants no automatic file access. If a separate customer opportunity emerges, ask the assigned specialist to accept it before transferring ownership. [Investor referral example](../policies/Meeting_Followup.md#when-one-investor-refers-another)

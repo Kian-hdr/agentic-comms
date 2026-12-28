@@ -135,7 +135,8 @@ def main():
     results = [result[0] for result in demo.simulate(cases, policy)]
     expected = ["reply", "decline", "escalate", "clarify", "soft decline", "firm decline",
                 "transfer", "transfer", "suppress", "hold", "escalate", "ignore",
-                "reply", "transfer", "reply", "hold", "reply", "clarify", "escalate", "hold"]
+                "reply", "transfer", "reply", "hold", "reply", "clarify", "escalate", "hold",
+                "hold", "suppress", "hold", "hold", "transfer", "create issue", "reserve work time"]
     if results != expected:
         raise ValueError(results)
     changed = dict(policy, discount_limit=10)
@@ -157,6 +158,13 @@ def main():
         "sample-14": "investor.release_pending", "sample-15": "customer.status",
         "sample-16": "customer.verify", "sample-17": "customer.exception",
         "sample-18": "applicant.unknown",
+        "review-missing-segment": "inbox.meeting_source_pending",
+        "review-email-receipt": "inbox.meeting_already_answered",
+        "intro-unverified": "investor.referral_unresolved",
+        "intro-owner-pending": "investor.referral_owner_pending",
+        "intro-owner-accepted": "investor.introduction_received",
+        "review-missing-task": "inbox.meeting_issue",
+        "review-missing-block": "inbox.meeting_work_block",
     }.items():
         _, detail = demo.decide(by_id[message], policy, rules)
         if not detail.startswith(rule_id + " / ") or "[PLACEHOLDER" in detail:

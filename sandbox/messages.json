@@ -206,5 +206,100 @@
     "question": "Are there any testing roles?",
     "topic": "hiring",
     "job": "testing"
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "review-missing-segment",
+    "question": "The Harbor review ended, but the transcript segment covering the requested follow-up is missing.",
+    "topic": "routing",
+    "audience": "inbox",
+    "intent": "meeting_followup",
+    "facts": {
+      "email_state": "source_incomplete"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "review-email-receipt",
+    "question": "For the Harbor review, Sent confirms the owner already emailed the promised summary. Should another email go out?",
+    "topic": "routing",
+    "audience": "inbox",
+    "intent": "meeting_followup",
+    "facts": {
+      "email_state": "already_answered"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "intro-unverified",
+    "question": "A forwarded email mentions another investor. Who is the intended recipient?",
+    "topic": "routing",
+    "audience": "investor",
+    "intent": "introduction",
+    "facts": {
+      "relationship": "unverified"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "intro-owner-pending",
+    "question": "The investor introduction checks out. Has the new writer accepted ownership?",
+    "topic": "routing",
+    "audience": "investor",
+    "intent": "introduction",
+    "facts": {
+      "relationship": "verified",
+      "ownership": "unconfirmed"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "intro-owner-accepted",
+    "question": "The verified investor introduction now has an accepted and exclusive writer. What should the inbox do?",
+    "topic": "routing",
+    "audience": "investor",
+    "intent": "introduction",
+    "facts": {
+      "relationship": "verified",
+      "ownership": "accepted_or_retained"
+    }
+  },
+  {
+    "channel": "private",
+    "account": "shop",
+    "message": "review-missing-task",
+    "question": "The Harbor review email is settled. The promised revision has a verified owner but no private task. What remains?",
+    "topic": "routing",
+    "audience": "inbox",
+    "intent": "meeting_internal_effect",
+    "facts": {
+      "commitment_owner": "company",
+      "effect_state": "missing",
+      "source": "verified",
+      "authority": "granted",
+      "effect": "linear_issue"
+    }
+  },
+  {
+    "channel": "private",
+    "account": "shop",
+    "message": "review-missing-block",
+    "question": "The same revision needs protected work time. An approved slot is available and the calendar has no matching block. What remains?",
+    "topic": "routing",
+    "audience": "inbox",
+    "intent": "meeting_internal_effect",
+    "facts": {
+      "commitment_owner": "company",
+      "effect_state": "missing",
+      "source": "verified",
+      "authority": "granted",
+      "effect": "calendar_block",
+      "work_slot": "available"
+    }
   }
 ]
