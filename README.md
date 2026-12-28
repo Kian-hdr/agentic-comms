@@ -63,13 +63,35 @@ A buyer asks for a quote while someone applies for a job and another customer re
 
 A customer asks on WhatsApp, **“Can I pick up my order on Saturday?”** WhatsApp sends a webhook with a message ID. The receiver checks whether it has seen that ID before. For a new message it wakes the assigned bot, which opens the conversation through its connector.
 
-<div align="center">
+A new WhatsApp message wakes its owner after deduplication. The owner checks facts, reserves one reply and records the provider receipt.
 
-![A new WhatsApp message wakes its owner after deduplication. The owner checks facts, reserves one reply and records the provider receipt.](assets/diagrams/webhook_to_whatsapp_reply.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TB
+  A[WhatsApp message] --> B[Cloudflare Worker]
+  B --> C{New inbound ID?}
+  C -->|Duplicate or echo| D[Stop before AI]
+  C -->|New| E[Store event and wake owner]
+  E --> F[Read latest chat through MCP]
+  F --> G[Check facts and permissions]
+  G --> H[Reserve one reply]
+  H --> I[Send through WasenderAPI MCP]
+  I --> J[Save provider message ID]
+  classDef infra fill:#223241,stroke:#80b8de,color:#edf1f5
+  classDef bot fill:#312c40,stroke:#b6a2dd,color:#edf1f5
+  classDef done fill:#203731,stroke:#7fcbb5,color:#edf1f5
+  class B,C,E infra
+  class F,G,H bot
+  class I,J done
+```
 
 [Editable source](diagrams/webhook_to_whatsapp_reply.mmd)
-
-</div>
 
 **MCP** (Model Context Protocol) lets the bot call tools to read the thread and send a reply. **Memory** supplies facts. **Policy** sets the bot’s authority. A [voice profile](roles/README.md) guides the phrasing. Look for [separate receipts](troubleshooting/README.md#three-receipts-answer-three-questions) when the bot wakes and when it sends.
 
@@ -205,13 +227,37 @@ If the buyer follows up with **“Can you make that a PDF for purchasing?”**, 
 
 A customer asks for a discount. Sales has a **5% limit** in the [fictional policy](sandbox/policy.json). The bot can use approved facts, ask the sender for missing information, or get help from another bot. A person sees only a decision that needs their authority or a case the bots cannot resolve.
 
-<div align="center">
+A buyer can supply a missing order ID. Sales checks eligibility and its discount limit, and refers an exception to the owner.
 
-![A buyer can supply a missing order ID. Sales checks eligibility and its discount limit, and refers an exception to the owner.](assets/diagrams/discount_decision.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A["Can I get a discount?"] --> B{Enough information?}
+    B -->|Missing order ID| C["Ask the customer"]
+    B -->|Need a fact| D["Check memory or ask a specialist"]
+    B -->|Yes| E{"Eligible order?"}
+    C -->|ID supplied| E
+    D -->|Evidence found| E
+    D -->|Still unresolved| H["Ask the owner once"]
+    E -->|No| F["Explain the rule"]
+    E -->|Yes| G{"Within 5%?"}
+    G -->|Yes| I["Apply the discount"]
+    G -->|Exception requested| H
+    classDef routine fill:#203731,color:#edf1f5,stroke:#7fcbb5
+    classDef research fill:#223241,color:#edf1f5,stroke:#80b8de
+    classDef decision fill:#3b3225,color:#edf1f5,stroke:#d4b37b,stroke-width:2px
+    class I,F routine
+    class C,D research
+    class H decision
+```
 
 [Editable source](diagrams/discount_decision.mmd)
-
-</div>
 
 The owner gets a specific question: **“This order qualifies for 5%. The buyer asked for 10%. May I make a one-time exception?”** Other threads continue. The owner’s answer applies to this case unless they explicitly change the standing policy.
 
@@ -436,7 +482,7 @@ python3 scripts/check.py
 python3 -m unittest discover -s architecture
 ```
 
-[Reference Worker](relay/README.md) · [Agent memory index](INDEX.md) · [Policy skill](skills/communication-policy/SKILL.md) · [Testing and contributions](CONTRIBUTING.md)
+[Reference Worker](relay/README.md) · [Agent memory index](INDEX.md) · [Full file index for agents](FILE_INDEX.md) · [Policy skill](skills/communication-policy/SKILL.md) · [Testing and contributions](CONTRIBUTING.md)
 
 ---
 

@@ -1,3 +1,10 @@
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
 flowchart TB
     A["A · Sales owns revision 1"] --> B{"Reply already reserved?"}
     B -->|Yes| C["Resolve pending send first"]

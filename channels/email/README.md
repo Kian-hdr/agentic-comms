@@ -4,13 +4,31 @@
 
 For a connected Gmail account, use its incoming-mail trigger when it binds the right mailbox. For a custom webhook use Gmail’s mailbox watch and Google Cloud Pub/Sub. Both wake a bot that reads the thread, applies policy and replies through an authorized Gmail tool.
 
-<div align="center">
+A Gmail history notification wakes the receiver, which lists changes since its cursor and wakes the bot only for new inbound messages.
 
-![A Gmail history notification wakes the receiver, which lists changes since its cursor and wakes the bot only for new inbound messages.](../../assets/diagrams/gmail_history_push.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  themeVariables: {noteBkgColor: "#312c40", noteTextColor: "#edf1f5", noteBorderColor: "#b6a2dd"}
+  sequence: {wrap: true, width: 190, height: 52, actorMargin: 46, messageMargin: 48, noteMargin: 18, wrapPadding: 12, mirrorActors: false}
+---
+sequenceDiagram
+    participant G as Gmail
+    participant P as Pub/Sub
+    participant W as Receiver
+    participant B as Bot
+    G->>P: Mailbox history changed
+    P->>W: Push with history ID
+    W->>G: List changes since saved cursor
+    W->>B: Wake for new inbound IDs
+    B->>G: Read thread and reply
+    G-->>B: Sent message ID
+```
 
 [Editable source](../../diagrams/gmail_history_push.mmd)
-
-</div>
 
 ---
 

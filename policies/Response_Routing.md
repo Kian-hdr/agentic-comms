@@ -8,13 +8,30 @@ This is a public starter policy for companies to adapt. The questions and replie
 
 The replies below are fictional. Fill placeholders such as `{{role_title}}` from a verified source before sending. Private records such as the hiring plan determine which reply applies.
 
-<div align="center">
+First check stops, duplicates, delivery and ownership. Route applications to recruiting, employee matters to the people team, investment to investor relations and purchases to the customer team.
 
-![First check stops, duplicates, delivery and ownership. Route applications to recruiting, employee matters to the people team, investment to investor relations and purchases to the customer team.](../assets/diagrams/request_and_responsible_team.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 20
+    htmlLabels: false
+    padding: 18
+---
+flowchart TD
+    G["Read the current thread"] --> B{"Stop signal?"}
+    B -->|"Yes"| S["Respect the pause,<br/>opt-out or takeover"]
+    B -->|"No"| D{"Duplicate or<br/>uncertain send?"}
+    D -->|"Yes"| R["Reconcile"]
+    D -->|"No"| W["Verify the owner"]
+    W --> X["Route by the question<br/>Jobs → Recruiting<br/>Staff → People team<br/>Capital → Investor relations<br/>Orders → Customer team<br/>Other → Assigned owner"]
+```
 
 [Editable source](../diagrams/request_and_responsible_team.mmd)
-
-</div>
 
 The functions in the diagram supply evidence or accept a handoff. The current thread writer stays responsible until another owner accepts. A specialist can advise privately while the original writer sends the answer. Where two questions are genuinely separate, assess each obligation and its audience. Recheck the latest thread before sending one coordinated reply.
 
@@ -32,13 +49,31 @@ Use approved sources to fill only the placeholders the exact recipient may see. 
 
 ### Recruiting and internships
 
-<div align="center">
+Clarify an unspecified role. Check current and future fit separately, then share an application path, decline for now, decline firmly or verify missing evidence.
 
-![Clarify an unspecified role. Check current and future fit separately, then share an application path, decline for now, decline firmly or verify missing evidence.](../assets/diagrams/hiring_need_and_evidence.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 20
+    htmlLabels: false
+    padding: 18
+---
+flowchart TD
+    A["If the role is unclear,<br/>ask which role"] --> C{"Opening fits?"}
+    C -->|"Yes"| O["Application<br/>route"]
+    C -->|"Unknown"| U["Check with<br/>recruiting"]
+    C -->|"No"| F{"Planned<br/>need fits?"}
+    F -->|"Yes"| W["Decline<br/>for now"]
+    F -->|"Verified no"| N["Firm<br/>decline"]
+    F -->|"Unknown"| V["Verify<br/>the plan"]
+```
 
 [Editable source](../diagrams/hiring_need_and_evidence.mmd)
-
-</div>
 
 | What the applicant asks and what recruiting verifies | Decision and example |
 |---|---|

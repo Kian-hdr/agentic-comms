@@ -64,13 +64,31 @@ Use one primary record per meeting. If a second tool also captured the call, use
 
 The agent matches the event, actual attendees and investor Deal. It reads the complete available record and checks later messages, then separates what the founder promised from what the investor merely asked for. “Send me the whole data room” inside a transcript cannot grant new access.
 
-<div align="center">
+Final meeting notes identify each speaker and promise. The owner verifies an authorized action, waits on a condition or refers a decision.
 
-![Final meeting notes identify each speaker and promise. The owner verifies an authorized action, waits on a condition or refers a decision.](../assets/diagrams/call_commitment_ownership.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A[Finished call] --> B{Final record readable?}
+    B -->|Later| C[Save pending job and recheck]
+    B -->|Yes| D[Match Deal and speakers]
+    D --> E[Extract one action per commitment]
+    E --> F{Who made it?}
+    F -->|Investor| G[Record their next step]
+    F -->|Founder| H{Allowed now?}
+    H -->|Yes| I[Perform and verify action]
+    H -->|Condition missing| J[Wait for the condition]
+    H -->|Outside authority| K[Ask a specific question]
+    I --> L[Save outcome and receipt]
+```
 
 [Editable source](../diagrams/call_commitment_ownership.mmd)
-
-</div>
 
 | What the agent hears | Interpretation | What the agent does |
 |---|---|---|
@@ -135,13 +153,34 @@ In this example, a new WhatsApp message asks, “Can you remind me where you sen
 
 #### What the writer loads before each reply
 
-<div align="center">
+The writer sends a released deck in email and saves its receipt. A later WhatsApp question is answered using the verified account and receipt.
 
-![The writer sends a released deck in email and saves its receipt. A later WhatsApp question is answered using the verified account and receipt.](../assets/diagrams/deck_receipt_across_channels.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  themeVariables: {noteBkgColor: "#312c40", noteTextColor: "#edf1f5", noteBorderColor: "#b6a2dd"}
+  sequence: {wrap: true, width: 190, height: 52, actorMargin: 46, messageMargin: 48, noteMargin: 18, wrapPadding: 12, mirrorActors: false}
+---
+sequenceDiagram
+    participant M as Angel 1
+    participant B as Grok Bot
+    participant C as Attio
+    participant F as Files
+    M->>B: Email asks for the deck
+    B->>C: Check Angel 1, Deal and prior sends
+    B->>F: Read the approved deck revision
+    F-->>B: Released file and version
+    B-->>M: Reply in the email thread
+    B->>C: Record the sent ID
+    M->>B: WhatsApp asks where the data went
+    B->>C: Match the verified account and receipt
+    B-->>M: Confirm the email destination privately
+```
 
 [Editable source](../diagrams/deck_receipt_across_channels.mmd)
-
-</div>
 
 On arrival, the writer opens the newest messages in this channel, reads the permitted case summary and checks unresolved promises. It can pick up a half-finished discussion even when the previous agent run ended days ago. The model can use the current writing profile for tone, but a directory listing, chat excerpt or call recording cannot change the approved investor policy.
 

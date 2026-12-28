@@ -4,13 +4,35 @@
 
 The WhatsApp connector has two jobs. The webhook tells the bot **when** a new message arrives. The WasenderAPI MCP server gives the bot tools to **act** on a specific WhatsApp session. Keep the event receiver online even when the computer used for setup is asleep.
 
-<div align="center">
+WasenderAPI delivers a WhatsApp event. The receiver verifies and saves it, and the thread owner uses the connector to reply and check status.
 
-![WasenderAPI delivers a WhatsApp event. The receiver verifies and saves it, and the thread owner uses the connector to reply and check status.](../../assets/diagrams/whatsapp_delivery_sequence.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  themeVariables: {noteBkgColor: "#312c40", noteTextColor: "#edf1f5", noteBorderColor: "#b6a2dd"}
+  sequence: {wrap: true, width: 190, height: 52, actorMargin: 46, messageMargin: 48, noteMargin: 18, wrapPadding: 12, mirrorActors: false}
+---
+sequenceDiagram
+    participant Phone as Sender
+    participant WA as WasenderAPI
+    participant Edge as Cloudflare Worker
+    participant Bot as Thread owner
+    Phone->>WA: Direct message
+    WA->>Edge: messages.received
+    Edge->>Edge: Verify, claim once and store
+    Edge-->>WA: Acknowledge
+    Edge->>Bot: Wake with event reference
+    Bot->>Bot: Read context and apply policy
+    Bot->>WA: Reply through MCP
+    WA-->>Bot: Message ID
+    Bot->>WA: Check message status
+    WA-->>Phone: WhatsApp reply
+```
 
 [Editable source](../../diagrams/whatsapp_delivery_sequence.mmd)
-
-</div>
 
 ---
 

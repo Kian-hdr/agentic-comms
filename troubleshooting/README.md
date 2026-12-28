@@ -4,13 +4,28 @@
 
 Start with the last stage you can prove. Use a single provider message ID in a private trace. Keep raw events and customer names out of support tickets. A second live send can make diagnosis harder.
 
-<div align="center">
+Trace a missing reply through provider intake, callback, routine and writer checks, then compare the receipt with the conversation.
 
-![Trace a missing reply through provider intake, callback, routine and writer checks, then compare the receipt with the conversation.](../assets/diagrams/trace_a_missing_reply.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A{Provider shows inbound?} -->|No| B[Check account and subscription]
+    A -->|Yes| C{Receiver accepted it?}
+    C -->|No| D[Inspect callback and status]
+    C -->|Yes| E{Routine ran?}
+    E -->|No| F[Inspect alarm, limits and filters]
+    E -->|Yes| G{Reply recorded?}
+    G -->|No| H[Check tools, owner and policy]
+    G -->|Yes| I[Compare thread and receipt]
+```
 
 [Editable source](../diagrams/trace_a_missing_reply.mmd)
-
-</div>
 
 ---
 
@@ -51,13 +66,36 @@ Start with the last stage you can prove. Use a single provider message ID in a p
 A buyer says they never heard back. Trace the same message ID from intake to the channel before the bot decides to retry.
 
 
-<div align="center">
+An HTTP acknowledgement, a routine wake and a provider send receipt establish different facts. Reconcile sent history when delivery is ambiguous.
 
-![An HTTP acknowledgement, a routine wake and a provider send receipt establish different facts. Reconcile sent history when delivery is ambiguous.](../assets/diagrams/intake_wake_and_send_receipts.svg)
+```mermaid
+---
+config:
+  theme: dark
+  htmlLabels: false
+  themeCSS: '& { background-color: #191a1d; }'
+  flowchart: {htmlLabels: false, padding: 18, diagramPadding: 16}
+---
+flowchart TD
+    A["Provider saw HTTP 200"] --> B{"Stored a new event?"}
+    B -->|No| C[Check filters and duplicates]
+    B -->|Yes| D["Routine accepted the wake"]
+    D --> E{"Did the bot run?"}
+    E -->|No| F[Check trigger and limits]
+    E -->|Yes| G{"Provider returned a send ID?"}
+    G -->|Yes| H[Inspect delivery status]
+    G -->|Unknown| I[Compare sent history]
+    I -->|Found| J[Save ID and stop]
+    I -->|Ambiguous| K[Hold the affected reply]
+    classDef check fill:#223241,stroke:#80b8de,color:#edf1f5
+    classDef hold fill:#3b3225,stroke:#d4b37b,color:#edf1f5
+    classDef ok fill:#203731,stroke:#7fcbb5,color:#edf1f5
+    class A,D check
+    class C,F,K hold
+    class H,J ok
+```
 
 [Editable source](../diagrams/intake_wake_and_send_receipts.mmd)
-
-</div>
 
 In the example receiver, a 200 can mean an ignored event or duplicate. A successful wake shows the routine accepted the reference. The outbound provider ID is the evidence that the sender submitted a reply. Delivery and read status depend on the channel.
 

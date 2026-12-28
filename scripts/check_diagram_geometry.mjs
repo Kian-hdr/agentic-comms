@@ -1,10 +1,10 @@
-/** Measure standalone Mermaid SVGs with the browser's actual reader fonts. */
+/** Render the published Mermaid source and measure its native labels with browser fonts. */
 import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const assets = new URL('../assets/diagrams/', import.meta.url);
+const diagrams = new URL('../diagrams/', import.meta.url);
 
 function measureLabels() {
   const svg = document.documentElement;
@@ -308,17 +308,18 @@ try {
   await parser.evaluate(() => window.mermaid.initialize({startOnLoad: false}));
   const page = await browser.newPage();
   await page.route(/^https?:/, route => route.abort());
-  const files = (await readdir(assets)).filter(file => file.endsWith('.svg')).sort();
-  if (!files.length) throw new Error('No generated diagrams to measure');
+  const files = (await readdir(diagrams)).filter(file => file.endsWith('.mmd')).sort();
+  if (!files.length) throw new Error('No Mermaid sources to measure');
   const errors = [];
   await negativeControls(page);
   for (const width of [390, 1050]) {
     await page.setViewportSize({width, height: 900});
     await page.emulateMedia({colorScheme: width === 390 ? 'light' : 'dark'});
     for (const file of files) {
-      const svg = new URL(file, assets);
-      const source = await readFile(new URL('../../diagrams/' + file.replace(/\.svg$/, '.mmd'), svg), 'utf8');
-      await page.goto(svg.href);
+      const source = await readFile(new URL(file, diagrams), 'utf8');
+      await parser.setViewportSize({width, height: 900});
+      const svg = await parser.evaluate(async source => (await mermaid.render('figure', source)).svg, source);
+      await page.goto('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
       await page.evaluate(async () => {
         const svg = document.documentElement;
         svg.style.width = Math.min(svg.viewBox.baseVal.width, window.innerWidth - 24) + 'px';
