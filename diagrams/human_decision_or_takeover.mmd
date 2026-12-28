@@ -1,0 +1,14 @@
+flowchart TD
+    A[Owner response] --> B{Decision or takeover?}
+    B -->|Takeover| C[Pause automation on A]
+    C -->|Explicit release| D[Reread thread A]
+    B -->|Decision| D
+    D --> E{Already answered?}
+    E -->|Yes| F[Record outcome and stop]
+    E -->|No| G{Same order and terms?}
+    G -->|Yes| H[Apply decision once]
+    G -->|No| I[Reevaluate changed facts]
+    classDef hold fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef live fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    class C,I hold
+    class F,H live

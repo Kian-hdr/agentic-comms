@@ -1,0 +1,14 @@
+flowchart TD
+    A[Exlumina round brief] --> B[Crunchbase funding rounds]
+    B --> C[Match investor to round and company]
+    C --> D[Apify MCP reads permitted public sources]
+    D --> E{Who invested?}
+    E -->|Individual| F[Angel 1]
+    E -->|Fund| G[Check fund mandate and partner]
+    E -->|Unclear| H[Keep in research]
+    F --> I[Compare entry stage and thesis]
+    G --> I
+    I --> J{Current mandate fits?}
+    J -->|Yes| K[Check founder fit and contact route]
+    J -->|Unclear| H
+    J -->|No| L[Save exclusion in Attio]

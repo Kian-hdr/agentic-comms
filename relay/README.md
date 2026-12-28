@@ -4,18 +4,13 @@
 
 The [Worker](worker.mjs) handles incoming WhatsApp or LinkedIn notifications, or a normalized email reference via a private service binding. It wakes one Grok Bot routine. The [mapper](events.mjs) deliberately drops message text and attachments. The receiving bot must be able to fetch the event from its connector. If a connector lacks historical reads, add an authorized private message store before using this design.
 
-```mermaid
-flowchart TD
-  A[Provider callback] --> B[Check provider and map IDs]
-  B --> C{Already recorded?}
-  C -->|Yes| D[Acknowledge duplicate]
-  C -->|No| E[Save reference and alarm]
-  E --> F[Return success to provider]
-  E --> G[POST to routine]
-  G -->|Accepted| H[Keep duplicate marker]
-  G -->|Failed| I[Retry same reference]
-  I -->|Attempts exhausted| J[Alert and reconcile]
-```
+<div align="center">
+
+![The receiver acknowledges only after storage. Failed routine delivery retries the same reference and unresolved failures require reconciliation.](../assets/diagrams/webhook_delivery_retries.svg)
+
+[Editable source](../diagrams/webhook_delivery_retries.mmd)
+
+</div>
 
 Use this receiver in [WhatsApp](../channels/whatsapp/README.md) step 5 or [LinkedIn](../channels/linkedin/README.md) step 5.
 

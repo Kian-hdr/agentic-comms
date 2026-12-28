@@ -6,7 +6,7 @@ Start with [one verified sender](../setup/README.md#6-verify-one-real-reply). Us
 
 <div align="center">
 
-![Connect Attio, Apify, inbox, Drive and the founder’s calendar. Each has a separate verification step.](../assets/fundraising_setup.svg)
+![Verify the CRM, research source, inbox, file store and calendar with a read before authorizing any changes.](../assets/fundraising_setup.svg)
 
 </div>
 
@@ -112,11 +112,7 @@ One bot can perform several jobs. Only the current thread owner may send. Keep c
 
 ### 2. Connect Attio through MCP
 
-<div align="center">
-
-![The private card tracks mandate fit independently of investor interest through each turn.](../assets/fundraising_score.svg)
-
-</div>
+[See how mandate fit and investor interest change independently.](Fundraising.md#how-to-calculate-fit-and-conviction)
 
 1. Follow [Attio’s MCP setup](https://attio.com/help/reference/attio-ai/attio-mcp). For compatible clients, register `https://mcp.attio.com/mcp` and authorize the intended workspace.
 2. Inspect the available operations. Map People, Companies, Deals and fundraising list membership to the [example card](Fundraising.md#what-belongs-on-the-card). Use the actual field identifiers the connector reports.
@@ -151,20 +147,13 @@ Use an authorized API, export, directory or permitted scraper for each source. A
 
 ### 4. Set up three routines
 
-```mermaid
-flowchart TD
-    A[Scheduled research] --> S[Scout checks the mandate]
-    S --> T[Attio qualified task]
-    T --> W[Fundraising writer]
-    M[Investor reply webhook] --> W
-    U[Due reminder] --> W
-    W --> X{Conversation state}
-    X -->|Opt-out or takeover| Y[Stop dispatch]
-    X -->|Eligible next action| Z[Answer or share material]
-    X -->|Call requested| L[Offer booking page]
-    L --> P[Wait for calendar evidence]
-    P --> H[Notify founder once]
-```
+<div align="center">
+
+![Research, inbound replies and reminders reach the fundraising writer. Stops, material requests and confirmed bookings lead to different actions.](../assets/diagrams/fundraising_routines.svg)
+
+[Editable source](../diagrams/fundraising_routines.mmd)
+
+</div>
 
 Create the routines in the hosted workspace where the bots can reach their connectors while your computer is asleep. [Grok Bot triggers](https://docs.grok.com/grok-bot/routine-triggers) support different ways to start work. Use an authorized queue or runtime adapter for any missing event source.
 
@@ -199,11 +188,7 @@ Stop on a pass or opt-out. Escalate only an unresolved or reserved decision.
 
 ### 5. Connect the Google Drive data room
 
-<div align="center">
-
-![Check the investor’s access, retrieve a released file or generate a summary and verify the channel receipt.](../assets/fundraising_files.svg)
-
-</div>
+[See the release record and channel receipt for a deck request.](Fundraising.md#6-prepare-the-right-diligence-materials)
 
 Give the bot approved current sources through [Isolinear Memory](../memory/README.md#connect-isolinear-memory) and an authorized Drive connection. Keep a private release index with one row per document. Use a stable reference, version, audience, effective date, allowed delivery route and person responsible for updates.
 
@@ -221,11 +206,7 @@ The writer can reply in chat, send the original file or ask an approved document
 
 ### 6. Connect the founder’s calendar
 
-<div align="center">
-
-![The fundraising bot offers one Calendar or Calendly link and waits for a verified booking before alerting the founder.](../assets/fundraising_handoff.svg)
-
-</div>
+[See what changes when the investor books a slot.](Fundraising.md#the-founder-meeting)
 
 Use **one scheduling page per meeting type**. In the Google Workspace example, the founder offers a 25-minute investor call. The link opens a page where the investor chooses a slot. The meeting invitation follows the reservation.
 
@@ -267,12 +248,6 @@ Check the booking page from outside the founder’s account. Show only the inten
 ### After the meeting
 
 Configure the [meeting reader and after-call routine](Investor_Call.md#configure-the-after-call-routine) in the same private workspace. Start with the scheduled path. Add the event option later if supported. The agent needs its own authorized reading, file generation, sharing and dispatch tools.
-
-<div align="center">
-
-![A delayed meeting transcript enters one job through either a timer or an optional notification.](../assets/fundraising_trigger.svg)
-
-</div>
 
 **Check:** Simulate [a transcript with a correction, a sensitive request and a repeated event](Investor_Call.md#test-the-complete-loop). Verify one correct reply and no unintended recipients.
 

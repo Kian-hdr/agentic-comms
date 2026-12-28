@@ -7,5 +7,6 @@
   "discount_limit": 5,
   "open_roles": ["repair"],
   "future_roles": ["design"],
+  "no_foreseeable_roles": ["diver"],
   "specialists": {"warranty": "service"}
 }

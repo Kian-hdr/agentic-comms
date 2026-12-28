@@ -1,3 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="370" viewBox="0 0 840 370" font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f3f5fa"><title>When does the founder take over?</title>
-<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#99afc9"/></marker></defs>
-<rect width="840" height="370" rx="18" fill="#191a1d"/><text x="26" y="43" text-anchor="start" font-size="26" font-weight="bold">When does the founder take over?</text><path d="M248 136 L313 136" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><path d="M527 136 L592 136" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><path d="M420 179 L420 247" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><path d="M699 179 L699 247" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><rect x="35" y="94" width="212" height="84" rx="14" fill="#242a32" stroke="#8396af" stroke-width="2"/><text x="141" y="131" font-size="21" font-weight="bold">Call request</text><text x="141" y="159" font-size="18" fill="#dae1ee">Send booking link</text><rect x="314" y="94" width="212" height="84" rx="14" fill="#192d45" stroke="#70afff" stroke-width="2"/><text x="420" y="131" font-size="21" font-weight="bold">Booked?</text><text x="420" y="159" font-size="18" fill="#dae1ee">Check calendar</text><rect x="593" y="94" width="212" height="84" rx="14" fill="#2c253e" stroke="#ba93fc" stroke-width="2"/><text x="699" y="131" font-size="21" font-weight="bold">Confirmed</text><text x="699" y="159" font-size="18" fill="#dae1ee">Stop reminders</text><rect x="314" y="248" width="212" height="84" rx="14" fill="#192d45" stroke="#70afff" stroke-width="2"/><text x="420" y="285" font-size="21" font-weight="bold">Pending</text><text x="420" y="313" font-size="18" fill="#dae1ee">Wait for booking</text><rect x="593" y="248" width="212" height="84" rx="14" fill="#192f28" stroke="#49be92" stroke-width="2"/><text x="699" y="285" font-size="21" font-weight="bold">Founder call</text><text x="699" y="313" font-size="18" fill="#dae1ee">Use private brief</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="329" viewBox="0 0 640 329" role="img" aria-labelledby="title description">
+<title id="title">When does the founder get the brief?</title>
+<desc id="description">Sending an appointment link leaves the invitation pending. Match an active booking to the investor and event, then stop reminders and give the founder the attendee list and open questions.</desc>
+<rect x="1" y="1" width="638" height="327" rx="16" fill="#191a1d" stroke="#373c44" stroke-width="2"/>
+<text x="28" y="45" font-family="Helvetica,Arial,sans-serif" font-size="29" fill="#f2f4f8" font-weight="700" text-anchor="start">When does the founder get the brief?</text>
+<rect x="28" y="78" width="211" height="172" rx="12" fill="#222b35" stroke="#85b9ff" stroke-width="2"/>
+<path d="M29 123h209" fill="none" stroke="#85b9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M74 70v20 M189 70v20" fill="none" stroke="#85b9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="133" y="111" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#85b9ff" font-weight="650" text-anchor="middle">CALENDAR</text>
+<rect x="49" y="146" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="85" y="146" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="121" y="146" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="157" y="146" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="193" y="146" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="49" y="178" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="85" y="178" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="121" y="178" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="193" y="178" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="49" y="210" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="85" y="210" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="121" y="210" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="157" y="210" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<rect x="193" y="210" width="20" height="12" rx="3" fill="#4c596b" stroke="none" stroke-width="2"/>
+<circle cx="167" cy="184" r="15" fill="#88dbcb" stroke="none" stroke-width="2"/>
+<path d="M160 184l5 5 10-12" fill="none" stroke="#13362e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="268" y="102" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#b9c3cf" font-weight="600" text-anchor="start">LINK SHARED</text>
+<text x="268" y="134" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#f2f4f8" font-weight="650" text-anchor="start">Invitation pending</text>
+<path d="M269 157h337" fill="none" stroke="#49515d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="268" y="190" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#88dbcb" font-weight="600" text-anchor="start">ACTIVE BOOKING</text>
+<text x="268" y="222" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#f2f4f8" font-weight="400" text-anchor="start">Match investor and event.</text>
+<text x="268" y="251" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#f2f4f8" font-weight="400" text-anchor="start">Stop invitation reminders.</text>
+<path d="M28 275h580" fill="none" stroke="#49515d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="28" y="306" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#f6c982" font-weight="600" text-anchor="start">Brief the founder with the attendees and open questions.</text>
+</svg>

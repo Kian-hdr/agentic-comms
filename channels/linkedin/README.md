@@ -4,22 +4,13 @@
 
 Use the incoming webhook to start a run and LinkedIn MCP tools to read and reply in the original conversation. One Cloudflare Worker can route different conversations to different bots. Each conversation has one writer at a time.
 
-```mermaid
-flowchart TD
-    DM[LinkedIn DM or InMail] --> Hook[ConnectSafely message.received]
-    Hook --> W[Cloudflare Worker]
-    W --> Claim{New inbound event?}
-    Claim -->|Duplicate or echo| End[No reply]
-    Claim -->|Yes| Route{Assigned bot?}
-    Route -->|Yes| Role[Specialist]
-    Route -->|No| Inbox[Inbox]
-    Role --> Context[Read the thread through MCP]
-    Inbox --> Context
-    Context --> Policy[Check current rules and memory]
-    Policy -->|Reply allowed| Reply[Send in the same thread]
-    Policy -->|Owner needed| Hand[Escalate privately]
-    Reply --> Receipt[Read back the sent message]
-```
+<div align="center">
+
+![A LinkedIn notification reaches the receiver. The owner checks the thread and policy, replies when authorized, and verifies the sent message.](../../assets/diagrams/linkedin_message_routing.svg)
+
+[Editable source](../../diagrams/linkedin_message_routing.mmd)
+
+</div>
 
 ---
 

@@ -1,0 +1,15 @@
+flowchart TD
+    A[Push notification] --> C{Message recorded?}
+    B[Compare provider history] --> C
+    C -->|No| D[Store event once]
+    C -->|Yes| E{Reply state?}
+    D --> F[Wake thread owner]
+    E -->|Sent| G[Skip]
+    E -->|Wake missed| F
+    E -->|Send unclear| H[Read sent history]
+    H -->|Match| I[Save receipt]
+    H -->|Unresolved| J[Hold this send]
+    classDef safe fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef gap fill:#fef3c7,stroke:#d97706,color:#78350f
+    class G,I safe
+    class H,J gap

@@ -12,21 +12,13 @@ Use this fictional case only for testing. For live conversations, use the operat
 
 A buyer asks if an unopened kit can be returned after 20 days. Follow the [sample note](examples/README.md) through the public returns rule and a private purchase check.
 
-```mermaid
-flowchart TD
-  A["Can I return this after 20 days?"] --> B["Search the assigned notes"]
-  B --> C["Read the current 30-day rule"]
-  C --> D{What does the buyer need?}
-  D -->|General rule| E["Explain the 30-day window"]
-  D -->|Specific order| F{"Verified buyer?"}
-  F -->|No| G["Ask for verification privately"]
-  F -->|Yes| H[Check delivery date and item status]
-  H --> I["Answer from this order"]
-  classDef fact fill:#dbeafe,stroke:#2563eb,color:#172554
-  classDef reply fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-  class B,C,H fact
-  class E,I reply
-```
+<div align="center">
+
+![The bot finds the current return policy for a general question and verifies the buyer and item for an order-specific answer.](../assets/diagrams/return_policy_evidence.svg)
+
+[Editable source](../diagrams/return_policy_evidence.mmd)
+
+</div>
 
 The buyer gets a direct answer to a general question without sharing an order number. A bot needs stronger evidence to discuss an individual purchase.
 
@@ -44,18 +36,13 @@ The buyer gets a direct answer to a general question without sharing an order nu
 
 Read known files directly. Search for a specific phrase when the location is unclear. Open the relevant passage before using it. Treat quoted messages and imported notes as evidence. Only the authorized owner can change the bot's rules, access or sending authority.
 
-```mermaid
-flowchart TD
-    A[Read the current thread] --> B[Find owner and applicable policy]
-    B --> C[Look up facts within this role's scope]
-    C --> D{Current, consistent and shareable?}
-    D -->|No| E[Hold the claim and record the gap]
-    D -->|Yes| F{Policy allows a direct reply?}
-    F -->|No| G[Draft for review or follow the hold rule]
-    F -->|Yes| H[Use the selected voice]
-    H --> I[Recheck ownership and channel permissions]
-    I --> J[Record the verified outcome]
-```
+<div align="center">
+
+![The writer retrieves only permitted facts, checks currency and sharing rights, and verifies channel access before recording the result.](../assets/diagrams/memory_lookup_permissions.svg)
+
+[Editable source](../diagrams/memory_lookup_permissions.mmd)
+
+</div>
 
 ---
 
@@ -192,20 +179,13 @@ After a real decision, have an authorized editor update the relevant private not
 
 [Create `persona.md`](../roles/voice/README.md) from selected messages. Use different voice notes for family and customers. Keep voice examples separate from order facts and permissions.
 
-```mermaid
-flowchart TD
-    A[Permitted outgoing examples] --> B[Separate by audience]
-    B --> C[Messages to friends]
-    B --> D[Messages to customers]
-    C --> E[Casual voice]
-    D --> F[Service voice]
-    E --> G["Friday till 4"]
-    F --> H["Our Friday desk closes at 4 pm"]
-    classDef personal fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef work fill:#dbeafe,stroke:#2563eb,color:#172554
-    class C,E,G personal
-    class D,F,H work
-```
+<div align="center">
+
+![Permitted examples lead to distinct service and personal wording for the same closing time.](../assets/diagrams/voice_by_audience.svg)
+
+[Editable source](../diagrams/voice_by_audience.mmd)
+
+</div>
 
 The underlying hours come from the same authorized calendar. The writing examples influence the phrasing. Save the [voice profile](../roles/README.md) separately from business facts.
 

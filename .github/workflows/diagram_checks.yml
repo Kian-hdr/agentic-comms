@@ -1,0 +1,27 @@
+name: Diagram checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - name: Check documentation and installed bundle
+        run: python3 scripts/check.py
+      - name: Install pinned diagram tools
+        run: npm ci --prefix scripts
+      - name: Install pinned Chromium
+        run: node scripts/node_modules/playwright/cli.js install --with-deps chromium --only-shell
+      - name: Check diagram sources and generated assets
+        run: node scripts/render_diagrams.mjs --check
+      - name: Measure rendered labels and exercise clipping controls
+        run: node scripts/check_diagram_geometry.mjs

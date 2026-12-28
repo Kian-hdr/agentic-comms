@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant C as Buyer
+    participant S as Sales
+    participant T as Support
+    C->>S: Is the motor covered?
+    S->>T: Check this order
+    T-->>S: Covered for one year
+    S-->>C: Yes, for one year
+    C->>S: How much for a spare?
+    Note over S,T: Sales still owns A

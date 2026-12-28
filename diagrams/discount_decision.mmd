@@ -1,0 +1,18 @@
+flowchart TD
+    A["Can I get a discount?"] --> B{Enough information?}
+    B -->|Missing order ID| C["Ask the customer"]
+    B -->|Need a fact| D["Check memory or ask a specialist"]
+    B -->|Yes| E{"Eligible order?"}
+    C -->|ID supplied| E
+    D -->|Evidence found| E
+    D -->|Still unresolved| H["Ask the owner once"]
+    E -->|No| F["Explain the rule"]
+    E -->|Yes| G{"Within 5%?"}
+    G -->|Yes| I["Apply the discount"]
+    G -->|Exception requested| H
+    classDef routine fill:#ccfbf1,color:#134e4a,stroke:#0d9488
+    classDef research fill:#dbeafe,color:#172554,stroke:#2563eb
+    classDef decision fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px
+    class I,F routine
+    class C,D research
+    class H decision

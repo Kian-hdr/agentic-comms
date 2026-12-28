@@ -1,3 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="370" viewBox="0 0 840 370" font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f3f5fa"><title>How Exlumina gets to a founder call</title>
-<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#99afc9"/></marker></defs>
-<rect width="840" height="370" rx="18" fill="#191a1d"/><text x="26" y="43" text-anchor="start" font-size="26" font-weight="bold">How Exlumina gets to a founder call</text><path d="M248 136 L313 136" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><path d="M527 136 L592 136" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><path d="M420 179 L420 247" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><path d="M699 179 L699 247" stroke="#99afc9" stroke-width="3" marker-end="url(#tip)"/><rect x="35" y="94" width="212" height="84" rx="14" fill="#242a32" stroke="#8396af" stroke-width="2"/><text x="141" y="131" font-size="21" font-weight="bold">Prior rounds</text><text x="141" y="159" font-size="18" fill="#dae1ee">Who invested?</text><rect x="314" y="94" width="212" height="84" rx="14" fill="#192d45" stroke="#70afff" stroke-width="2"/><text x="420" y="131" font-size="21" font-weight="bold">Thesis fits?</text><text x="420" y="159" font-size="18" fill="#dae1ee">Check entry stage</text><rect x="593" y="94" width="212" height="84" rx="14" fill="#2c253e" stroke="#ba93fc" stroke-width="2"/><text x="699" y="131" font-size="21" font-weight="bold">Yes · Grok Bot</text><text x="699" y="159" font-size="18" fill="#dae1ee">Book founder call</text><rect x="314" y="248" width="212" height="84" rx="14" fill="#192d45" stroke="#70afff" stroke-width="2"/><text x="420" y="285" font-size="21" font-weight="bold">Unclear</text><text x="420" y="313" font-size="18" fill="#dae1ee">Research further</text><rect x="593" y="248" width="212" height="84" rx="14" fill="#192f28" stroke="#49be92" stroke-width="2"/><text x="699" y="285" font-size="21" font-weight="bold">After the call</text><text x="699" y="313" font-size="18" fill="#dae1ee">Reply in thread</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="332" viewBox="0 0 640 332" role="img" aria-labelledby="title description">
+<title id="title">Who owns each part of the conversation?</title>
+<desc id="description">On a qualified opportunity the scout verifies fit and the writer briefs the founder. The founder takes the call. The writer returns to the thread to deliver the agreed work.</desc>
+<rect x="1" y="1" width="638" height="330" rx="16" fill="#191a1d" stroke="#373c44" stroke-width="2"/>
+<text x="28" y="47" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#f2f4f8" font-weight="700" text-anchor="start">Who owns each part of the conversation?</text>
+<text x="158" y="90" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#b9c3cf" font-weight="600" text-anchor="start">BEFORE</text>
+<text x="334" y="90" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#b9c3cf" font-weight="600" text-anchor="start">CALL</text>
+<text x="471" y="90" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#b9c3cf" font-weight="600" text-anchor="start">AFTER</text>
+<path d="M146 104h466 M146 165h466 M146 226h466 M146 287h466" fill="none" stroke="#49515d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="27" y="144" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#85b9ff" font-weight="700" text-anchor="start">Scout</text>
+<text x="27" y="205" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#88dbcb" font-weight="700" text-anchor="start">Writer</text>
+<text x="27" y="266" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#f6c982" font-weight="700" text-anchor="start">Founder</text>
+<path d="M166 135 H202 Q213 135 213 148 V181 Q213 196 224 196 H290 Q302 196 308 209 L324 246 Q329 257 341 257 H397 Q409 257 414 245 L430 208 Q435 196 447 196 H473" fill="none" stroke="#b9c3cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="166" cy="135" r="6" fill="#85b9ff" stroke="none" stroke-width="2"/>
+<circle cx="248" cy="196" r="6" fill="#88dbcb" stroke="none" stroke-width="2"/>
+<circle cx="371" cy="257" r="6" fill="#f6c982" stroke="none" stroke-width="2"/>
+<circle cx="473" cy="196" r="6" fill="#88dbcb" stroke="none" stroke-width="2"/>
+<text x="224" y="143" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#85b9ff" font-weight="600" text-anchor="start">Verify fit</text>
+<text x="222" y="182" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#88dbcb" font-weight="600" text-anchor="start">Brief</text>
+<text x="367" y="239" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#f6c982" font-weight="600" text-anchor="middle">Meet</text>
+<text x="486" y="191" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#88dbcb" font-weight="600" text-anchor="start">Deliver</text>
+<text x="486" y="216" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#b9c3cf" font-weight="400" text-anchor="start">promises</text>
+<text x="27" y="313" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#b9c3cf" font-weight="400" text-anchor="start">One conversation owner keeps the thread and its history.</text>
+</svg>

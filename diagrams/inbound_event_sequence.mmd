@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant P as Channel
+    participant R as Receiver
+    participant L as Event store
+    participant B as Sales bot
+    participant M as Private memory
+    participant T as MCP tools
+    P->>R: Push inbound event
+    R->>L: Insert account plus message ID
+    R-->>P: Acknowledge durable intake
+    L->>B: Wake assigned role once
+    B->>T: Read current conversation
+    B->>M: Look up approved delivery terms
+    M-->>B: Fact, scope and date
+    B->>L: Reserve reply for latest message
+    B->>T: Reply to the same thread
+    T-->>B: Provider receipt
+    B->>L: Save outcome

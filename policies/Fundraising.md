@@ -6,7 +6,7 @@
 
 We use agents to find angels and funds, assess their investment history and continue the conversation through diligence. The founder takes the call. Afterward, the agent reads the transcript and completes the agreed work.
 
-**Reading the private fundraising board.** We use **Angel 1** as an example label for an individual investor. The tables describe our process. We omit names, portfolio links, contact history, scores, terms and amounts. Fields marked `[redacted]` show where private values belong. No row identifies a particular investor or reports a deal outcome.
+**Reading the private fundraising board.** We use **Angel 1** as an example label for an individual investor. The tables describe our process. We omit names, portfolio links, contact history, scores, terms and amounts. 🔴 **REDACTED** marks each withheld value. The field name identifies what belongs in the private record. No row identifies a particular investor or reports a deal outcome.
 
 [**Which MCPs should I install for fundraising?**](#which-mcps-should-i-install-for-fundraising) · [Set up the connectors and routines](Fundraising_Setup.md) · [Investor Fit and Conviction](#how-to-calculate-fit-and-conviction) · [Founder meeting](#the-founder-meeting) · [Practice offline](#try-it-with-offline-records)
 
@@ -34,12 +34,6 @@ We use agents to find angels and funds, assess their investment history and cont
 ---
 
 ### From research to the founder call
-
-<div align="center">
-
-![Research, outreach, calendar handoff, the investor call, documents and payment verification.](../assets/fundraising_overview.svg)
-
-</div>
 
 **The normal path needs one founder action during the conversation: taking the call.** The agent manages the research, qualified introductions, replies, files, scheduling, meeting notes and follow-through. A human handles any required approvals, unusual terms and signatures.
 
@@ -86,7 +80,7 @@ Set the channel, sender, contact limits and permitted outreach separately. The f
 
 <div align="center">
 
-![The agent evaluates an investment mandate, identifies the decision maker and reconciles the right opportunity.](../assets/fundraising_discovery.svg)
+![In a fictional announcement, Fund A invests and its partner speaks for the fund. A personal check needs separate evidence.](../assets/fundraising_discovery.svg)
 
 </div>
 
@@ -104,18 +98,13 @@ Save a source link, retrieval date, evidence, uncertainty, assigned owner and ne
 
 #### How a source becomes a qualified opportunity
 
-```mermaid
-flowchart TD
-    A[Read round brief and previous contact] --> B[Check existing Attio records]
-    B --> C{Contact suppressed?}
-    C -->|Yes| D[Stop the outreach path]
-    C -->|No| E[Research gaps with approved sources]
-    E --> F{Current thesis and stage verified?}
-    F -->|Unknown| G[Keep a research task]
-    F -->|Mismatch| H[Record the mismatch and stop]
-    F -->|Yes| I["Check size, region and conflicts"]
-    I --> J[Save the assessment and read it back]
-```
+<div align="center">
+
+![Check existing contact and suppression, then verify the thesis, entry stage, check size and region before saving a qualified opportunity.](../assets/diagrams/investor_qualification.svg)
+
+[Editable source](../diagrams/investor_qualification.mmd)
+
+</div>
 
 ---
 
@@ -136,19 +125,19 @@ The field names below follow the workflow. Stage preferences, check range and th
 | Private Attio board field | Angel 1 | What the agent checks |
 |---|---|---|
 | Investor type | Angel | Distinguish personal capital from a fund mandate. |
-| Stage and thesis | [redacted] | Compare stage at entry and current published mandate. |
-| Comparable investments | [redacted] | Store the company, round, date, investing entity and evidence. |
-| Founder fit | [redacted] | Record specific experience relevant to our founding team. |
-| Geography and check size | [redacted] | Compare against the current round brief. |
-| Investor Fit | [redacted] | Save the rationale and missing evidence separately. |
-| Conviction | [redacted] | Cite the latest direct signal from the investor. |
-| Owner, thread and next action | [redacted] | Reuse the active writer and respect contact restrictions. |
+| Stage and thesis | 🔴 **REDACTED** `[REDACTED:STAGE_AND_THESIS]` | Compare stage at entry and current published mandate. |
+| Comparable investments | 🔴 **REDACTED** `[REDACTED:COMPARABLE_INVESTMENTS]` | Store the company, round, date, investing entity and evidence. |
+| Founder fit | 🔴 **REDACTED** `[REDACTED:FOUNDER_FIT]` | Record specific experience relevant to our founding team. |
+| Geography and check size | 🔴 **REDACTED** `[REDACTED:GEOGRAPHY_AND_CHECK_SIZE]` | Compare against the current round brief. |
+| Investor Fit | 🔴 **REDACTED** `[REDACTED:FIT_SCORE]` | Save the rationale and missing evidence separately. |
+| Conviction | 🔴 **REDACTED** `[REDACTED:CONVICTION]` | Cite the latest direct signal from the investor. |
+| Owner, thread and next action | 🔴 **REDACTED** `[REDACTED:OWNER_AND_NEXT_ACTION]` | Reuse the active writer and respect contact restrictions. |
 
 #### How to calculate fit and conviction
 
 <div align="center">
 
-![Angel 1’s investment mandate and evidence of interest are tracked separately.](../assets/fundraising_score.svg)
+![A matrix separates mandate fit from investor interest. A deck request creates a task. A strong match alone leaves interest unknown.](../assets/fundraising_score.svg)
 
 </div>
 
@@ -186,19 +175,13 @@ Return the verified Deal reference to the fundraising bot. Do not send as Scout.
 
 Once the introduction arrives in a verified email thread, the receiver records the inbound ID. The router checks the account and thread, finds the existing relationship and assigns the fundraising Grok Bot. A shared record grants one bot the right to send. The research and diligence bots can provide evidence privately.
 
-```mermaid
-flowchart TD
-    A[Approved prospect] --> B{Existing conversation?}
-    B -->|Yes| C[Resume the recorded owner]
-    B -->|No| D[Use the authorized contact route]
-    D --> E[Record the new thread ID]
-    E --> F[Fundraising bot claims thread]
-    C --> G[One writer]
-    F --> G
-    G --> H[Check latest messages and recipients]
-    H --> I[Reply and save receipt]
-    I --> J[Next webhook resumes the owner]
-```
+<div align="center">
+
+![A known conversation returns to its owner. An authorized first contact creates a thread for a single writer that follows later replies.](../assets/diagrams/fundraising_thread_owner.svg)
+
+[Editable source](../diagrams/fundraising_thread_owner.mmd)
+
+</div>
 
 When a directly authorized route exists, the assigned sender can initiate outreach within its limits. If the provider creates a thread on the first send, reserve the prospect and action first, then associate the returned conversation ID. Check sent history after an uncertain result. Cancel queued follow-ups as soon as the investor responds, opts out or a human takes over.
 
@@ -208,7 +191,7 @@ When a directly authorized route exists, the assigned sender can initiate outrea
 
 <div align="center">
 
-![Angel 1 asks for files in email, checks the receipt in WhatsApp and requests a meeting on LinkedIn.](../assets/fundraising_threads.svg)
+![One example case across email, WhatsApp and LinkedIn. The writer sends the deck, checks its receipt and then responds to a meeting request.](../assets/fundraising_threads.svg)
 
 </div>
 
@@ -238,7 +221,7 @@ For Angel 1, the writer checks the private board before each reply.
 
 <div align="center">
 
-![From checking Angel 1’s identity to retrieving a verified deck and recording one file receipt in Attio.](../assets/fundraising_files.svg)
+![Pair the deck release record with the channel receipt to verify the file, audience, destination and delivery.](../assets/fundraising_files.svg)
 
 </div>
 
@@ -270,7 +253,7 @@ A private note can mix an approved pilot result and a restricted customer name. 
 
 <div align="center">
 
-![Grok Bot shares the booking page and waits for a verified reservation before briefing the founder.](../assets/fundraising_handoff.svg)
+![An invitation stays pending until an active booking matches the investor and event. Then the writer can brief the founder.](../assets/fundraising_handoff.svg)
 
 </div>
 
@@ -282,12 +265,6 @@ A private note can mix an approved pilot result and a restricted customer name. 
 | Confirmed meeting time and audience | Checked the booking, canceled redundant reminders and linked the conversation |
 
 #### After the call
-
-<div align="center">
-
-![The scheduled bot reads the final transcript, resolves promises and sends the owner-authorized reply in the existing email thread.](../assets/fundraising_call.svg)
-
-</div>
 
 When the founder promises to send the deck, the agent checks whether Angel 1 already has that revision. If the founder specified a newer deck, the agent sends the newer one. It can generate a budget PDF, answer operational questions and give the investor restricted access to the appropriate financials when the agreed conditions are met.
 
@@ -301,22 +278,13 @@ After each event the assigned bot rereads the Deal, stores new evidence, updates
 
 If a CRM write fails after the channel accepted a reply, recover the CRM update using the saved receipt. Never send the investor a second copy just to fix the CRM.
 
-```mermaid
-flowchart TD
-    A[Investor reviewing materials] --> B{Response}
-    B -->|Question| C[Answer from approved facts]
-    C --> A
-    B -->|Pass| D[Record the decision and stop]
-    B -->|Later| E[Set the agreed reminder]
-    B -->|Interested| F[Record proposed amount]
-    F --> G[Route final terms to authorized signers]
-    G --> H{All required signatures present?}
-    H -->|No| I[Track outstanding signatures]
-    H -->|Yes| J[Record signed instrument]
-    J --> K{Funds reconciled?}
-    K -->|No| L[Payment pending]
-    K -->|Yes| M[Record amount received]
-```
+<div align="center">
+
+![A pass, an agreed reminder and active interest produce different next steps. Proposed amounts, signed instruments and reconciled receipts are tracked separately.](../assets/diagrams/investment_outcome_evidence.svg)
+
+[Editable source](../diagrams/investment_outcome_evidence.mmd)
+
+</div>
 
 Record proposed amounts and conditions privately. Track verbal interest, signed documents and reconciled payments separately.
 

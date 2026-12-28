@@ -1,0 +1,11 @@
+flowchart TD
+    P[Provider] -->|Webhook or push| R[Receiver]
+    R --> Q[Event queue]
+    Q --> B[Assigned bot]
+    B -->|Read thread| C[Channel connector]
+    C -->|API| P
+    B -->|Look up facts| M[Approved memory]
+    B --> D[Draft and policy check]
+    D -->|Review needed| H[Human]
+    D -->|Allowed and verified| S[Sender]
+    S -->|API| P

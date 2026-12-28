@@ -4,11 +4,7 @@
 
 At Exlumina we work backward from comparable companies. We start with the stage and thesis in our private round brief, then look for the people who actually funded similar teams. **Angel 1** represents an example investor. The underlying investor list and board values stay private.
 
-<div align="center">
-
-![Research starts with a mandate, checks current evidence and separates personal investments from fund investments before updating Attio.](../assets/fundraising_discovery.svg)
-
-</div>
+[Compare an individual check with a fund investment.](Fundraising.md#2-research-qualify-and-route)
 
 ---
 
@@ -79,22 +75,13 @@ Third-party Actors are candidate tools. Validate the maintained version, date, c
 
 **Trace Angel 1 back to the original investment.** An investor directory gives us a lead. The agent checks what that person funded and when.
 
-```mermaid
-flowchart TD
-    A[Exlumina round brief] --> B[Crunchbase funding rounds]
-    B --> C[Match investor to round and company]
-    C --> D[Apify MCP reads permitted public sources]
-    D --> E{Who invested?}
-    E -->|Individual| F[Angel 1]
-    E -->|Fund| G[Check fund mandate and partner]
-    E -->|Unclear| H[Keep in research]
-    F --> I[Compare entry stage and thesis]
-    G --> I
-    I --> J{Current mandate fits?}
-    J -->|Yes| K[Check founder fit and contact route]
-    J -->|Unclear| H
-    J -->|No| L[Save exclusion in Attio]
-```
+<div align="center">
+
+![Round records and permitted public evidence establish who invested. Personal and fund mandates are assessed separately, with ambiguous cases held for research.](../assets/diagrams/investing_entity_research.svg)
+
+[Editable source](../diagrams/investing_entity_research.mmd)
+
+</div>
 
 | Step | What we look up | What goes on the board |
 |---|---|---|
@@ -109,10 +96,10 @@ flowchart TD
 
 | Field | Public view |
 |---|---|
-| Comparable company and investment announcement | [redacted] |
-| Investing entity and stage at entry | [redacted] |
-| Founder fit and thesis evidence | [redacted] |
-| Fit score and latest investor signal | [redacted] |
+| Comparable company and investment announcement | 🔴 **REDACTED** `[REDACTED:COMPARABLE_ROUND]` |
+| Investing entity and stage at entry | 🔴 **REDACTED** `[REDACTED:INVESTING_ENTITY]` |
+| Founder fit and thesis evidence | 🔴 **REDACTED** `[REDACTED:THESIS_EVIDENCE]` |
+| Fit score and latest investor signal | 🔴 **REDACTED** `[REDACTED:FIT_AND_SIGNAL]` |
 
 The scout checks Attio again before handing over the record. A duplicate source strengthens the record only if it supplies independent evidence. A missing contact route keeps the Deal in research.
 

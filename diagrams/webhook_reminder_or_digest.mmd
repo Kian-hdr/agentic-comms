@@ -1,0 +1,18 @@
+flowchart TD
+    A{What starts the work?} -->|Inbound| B[Webhook]
+    A -->|A promised date| C[One-time reminder]
+    A -->|Digest requested| D[Scheduled summary]
+    B --> E[Resume thread owner]
+    C --> F{Still waiting on sender?}
+    F -->|No| G[Cancel reminder]
+    F -->|Yes| H[Recheck permission and timing]
+    H -->|Allowed| E
+    H -->|Suppressed| G
+    D --> I[Read completed outcomes]
+    I --> J[Send private digest]
+    classDef push fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef clock fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef digest fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    class B,E push
+    class C,F,H clock
+    class D,I,J digest

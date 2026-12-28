@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant S as Sales
+    participant L as Shared store
+    participant T as Support
+    par Same thread A
+      S->>L: Claim A
+    and Same thread A
+      T->>L: Claim A
+    end
+    L-->>S: Granted revision 1
+    L-->>T: Already owned
+    Note over L,T: Support stops
+    S->>L: Reserve reply to ID 17
+    L-->>S: Granted
+    S->>L: Repeat reservation for 17
+    L-->>S: Already reserved

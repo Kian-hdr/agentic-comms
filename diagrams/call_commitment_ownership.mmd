@@ -1,0 +1,12 @@
+flowchart TD
+    A[Finished call] --> B{Final record readable?}
+    B -->|Later| C[Save pending job and recheck]
+    B -->|Yes| D[Match Deal and speakers]
+    D --> E[Extract one action per commitment]
+    E --> F{Who made it?}
+    F -->|Investor| G[Record their next step]
+    F -->|Founder| H{Allowed now?}
+    H -->|Yes| I[Perform and verify action]
+    H -->|Condition missing| J[Wait for the condition]
+    H -->|Outside authority| K[Ask a specific question]
+    I --> L[Save outcome and receipt]

@@ -1,0 +1,8 @@
+flowchart TD
+ A[Applicant] --> B{Current opening fits?}
+ B -->|Yes| C[Route to recruiting]
+ B -->|Unknown| G[Check with recruiting]
+ B -->|Verified no opening| D{Documented future need?}
+ D -->|Yes| E[Soft decline]
+ D -->|Confirmed no fit| F[Firm decline]
+ D -->|Unknown| G[Check with recruiting]

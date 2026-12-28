@@ -1,0 +1,11 @@
+flowchart TD
+    A[Approved prospect] --> B{Existing conversation?}
+    B -->|Yes| C[Resume the recorded owner]
+    B -->|No| D[Use the authorized contact route]
+    D --> E[Record the new thread ID]
+    E --> F[Fundraising bot claims thread]
+    C --> G[One writer]
+    F --> G
+    G --> H[Check latest messages and recipients]
+    H --> I[Reply and save receipt]
+    I --> J[Next webhook resumes the owner]

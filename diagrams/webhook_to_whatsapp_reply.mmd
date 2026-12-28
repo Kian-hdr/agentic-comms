@@ -1,0 +1,16 @@
+flowchart TB
+  A[WhatsApp message] --> B[Cloudflare Worker]
+  B --> C{New inbound ID?}
+  C -->|Duplicate or echo| D[Stop before AI]
+  C -->|New| E[Store event and wake owner]
+  E --> F[Read latest chat through MCP]
+  F --> G[Check facts and permissions]
+  G --> H[Reserve one reply]
+  H --> I[Send through WasenderAPI MCP]
+  I --> J[Save provider message ID]
+  classDef infra fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef bot fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+  classDef done fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  class B,C,E infra
+  class F,G,H bot
+  class I,J done

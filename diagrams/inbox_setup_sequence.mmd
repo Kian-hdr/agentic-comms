@@ -1,0 +1,13 @@
+flowchart TD
+    A["1 · Pick an inbox and budget"] --> B["2 · Prepare private files"]
+    B --> C["3 · Test the policy offline"]
+    C --> D{Authorized for live use?}
+    D -->|Sandbox| E[Stop with simulated replies]
+    D -->|Live| F["4 · Prepare the runtime"]
+    F --> G["5 · Bind one account and writer"]
+    G --> H["6 · Verify the first reply"]
+    H --> I["7 · Add a voice or another inbox"]
+    classDef live fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef test fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    class F,G,H,I live
+    class E test

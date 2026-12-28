@@ -1,0 +1,14 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 20
+    padding: 8
+---
+flowchart TD
+    G["Read the current thread"] --> B{"Stop signal?"}
+    B -->|"Yes"| S["Respect the pause,<br/>opt-out or takeover"]
+    B -->|"No"| D{"Duplicate or<br/>uncertain send?"}
+    D -->|"Yes"| R["Reconcile"]
+    D -->|"No"| W["Verify the owner"]
+    W --> X["Route by the question<br/>Jobs → Recruiting<br/>Staff → People team<br/>Capital → Investor relations<br/>Orders → Customer team<br/>Other → Assigned owner"]

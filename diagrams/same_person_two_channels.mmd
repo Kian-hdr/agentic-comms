@@ -1,0 +1,12 @@
+flowchart TD
+    A[Email about an order] --> B[Sales owns email A]
+    C[WhatsApp about pickup] --> D[Shop owns chat B]
+    B --> E{Verified same order?}
+    D --> E
+    E -->|Yes| F[Share permitted order facts]
+    E -->|No| G[Keep histories separate]
+    F --> H[Reply in the requesting thread]
+    classDef sales fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef shop fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    class A,B sales
+    class C,D shop

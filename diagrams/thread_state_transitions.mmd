@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> Waiting
+  Waiting --> Owned: Claim
+  Owned --> Waiting: Transfer before send
+  Owned --> Held: Human takeover
+  Owned --> Reserved: Reserve reply
+  Reserved --> Sent: Provider ID
+  Reserved --> Uncertain: Timeout
+  Uncertain --> Sent: Matching sent item
+  Uncertain --> Held: Cannot establish outcome
+  Sent --> [*]
+  Held --> Waiting: Authorized resume

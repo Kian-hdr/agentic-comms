@@ -1,0 +1,11 @@
+flowchart TD
+ A[Inbound] --> B{Duplicate or automatic echo?}
+ B -->|Yes| C[Ignore]
+ B -->|No| D{Opt-out or takeover?}
+ D -->|Yes| E[Stop automated replies]
+ D -->|No| F{Routine answer supported?}
+ F -->|Yes| G[Reply directly]
+ F -->|No| H{Missing detail?}
+ H -->|Sender knows| I[Ask sender]
+ H -->|Specialist knows| J[Consult assigned bot]
+ H -->|Human decision required| K[Escalate once]

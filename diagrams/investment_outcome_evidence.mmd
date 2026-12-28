@@ -1,0 +1,14 @@
+flowchart TD
+    A[Investor reviewing materials] --> B{Response}
+    B -->|Question| C[Answer from approved facts]
+    C --> A
+    B -->|Pass| D[Record the decision and stop]
+    B -->|Later| E[Set the agreed reminder]
+    B -->|Interested| F[Record proposed amount]
+    F --> G[Route final terms to authorized signers]
+    G --> H{All required signatures present?}
+    H -->|No| I[Track outstanding signatures]
+    H -->|Yes| J[Record signed instrument]
+    J --> K{Funds reconciled?}
+    K -->|No| L[Payment pending]
+    K -->|Yes| M[Record amount received]

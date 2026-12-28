@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant M as Angel 1
+    participant B as Grok Bot
+    participant C as Attio
+    participant F as Files
+    M->>B: Email asks for the deck
+    B->>C: Check Angel 1, Deal and prior sends
+    B->>F: Read the approved deck revision
+    F-->>B: Released file and version
+    B-->>M: Reply in the email thread
+    B->>C: Record the sent ID
+    M->>B: WhatsApp asks where the data went
+    B->>C: Match the verified account and receipt
+    B-->>M: Confirm the email destination privately

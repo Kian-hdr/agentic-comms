@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant S as Sales
+    participant L as Thread store
+    participant T as Support
+    S->>L: Transfer A to Support
+    L-->>S: Writer revoked
+    L->>T: Resume A at revision 2
+    T->>L: Reserve repair reply
+    L-->>T: Granted
+    S->>L: Late attempt at revision 1
+    L-->>S: Refused
+    Note over L,T: Next event goes to Support

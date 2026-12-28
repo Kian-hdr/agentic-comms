@@ -4,18 +4,13 @@
 
 Give each bot a purpose, a set of tools and a narrow set of facts. Add a role when the task needs different knowledge, style or permission. A single inbox bot can handle several channels.
 
-```mermaid
-flowchart TD
-    A[Incoming thread] --> B{Existing owner?}
-    B -->|Yes| C[Continue with that owner]
-    B -->|No| D{What is the request?}
-    D -->|Quote| E[Sales]
-    D -->|Application| F[Recruiting]
-    D -->|Other| G[Inbox]
-    E --> H[Record one owner]
-    F --> H
-    G --> H
-```
+<div align="center">
+
+![An existing conversation retains its writer. New quotes go to Sales, applications to Recruiting, and other requests to Inbox.](../assets/diagrams/choose_new_thread_owner.svg)
+
+[Editable source](../diagrams/choose_new_thread_owner.mmd)
+
+</div>
 
 ---
 
@@ -93,35 +88,23 @@ Sales owns thread A. A customer switches from pricing to a broken part. In both 
 
 **Ask for advice.** Sales needs one fact to finish the purchase conversation. Support returns the fact privately. The next customer message still belongs to Sales.
 
-```mermaid
-sequenceDiagram
-    participant C as Buyer
-    participant S as Sales
-    participant T as Support
-    C->>S: Is the motor covered?
-    S->>T: Check this order
-    T-->>S: Covered for one year
-    S-->>C: Yes, for one year
-    C->>S: How much for a spare?
-    Note over S,T: Sales still owns A
-```
+<div align="center">
+
+![Support advises Sales on warranty coverage. Sales remains the only writer and answers the buyer in the same thread.](../assets/diagrams/specialist_advice.svg)
+
+[Editable source](../diagrams/specialist_advice.mmd)
+
+</div>
 
 **Transfer the conversation.** The customer needs ongoing repair help. Sales passes a short case reference and next action. Support reads the original thread and checks the new ownership version. Subsequent repair messages go directly to Support.
 
-```mermaid
-sequenceDiagram
-    participant S as Sales
-    participant L as Thread store
-    participant T as Support
-    S->>L: Transfer A to Support
-    L-->>S: Writer revoked
-    L->>T: Resume A at revision 2
-    T->>L: Reserve repair reply
-    L-->>T: Granted
-    S->>L: Late attempt at revision 1
-    L-->>S: Refused
-    Note over L,T: Next event goes to Support
-```
+<div align="center">
+
+![The thread store transfers ownership to Support and rejects a late Sales attempt using the old revision.](../assets/diagrams/exclusive_writer_transfer.svg)
+
+[Editable source](../diagrams/exclusive_writer_transfer.mmd)
+
+</div>
 
 A handoff can carry only the fields the next role needs:
 

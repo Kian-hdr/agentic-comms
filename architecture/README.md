@@ -4,26 +4,13 @@
 
 A sales bot and a founder bot share a LinkedIn account. A buyer asks about a delivery date. Sales owns the thread. The founder bot can retrieve logistics information and return a fact to Sales. Only Sales sends the reply.
 
-```mermaid
-sequenceDiagram
-    participant P as Channel
-    participant R as Receiver
-    participant L as Event store
-    participant B as Sales bot
-    participant M as Private memory
-    participant T as MCP tools
-    P->>R: Push inbound event
-    R->>L: Insert account plus message ID
-    R-->>P: Acknowledge durable intake
-    L->>B: Wake assigned role once
-    B->>T: Read current conversation
-    B->>M: Look up approved delivery terms
-    M-->>B: Fact, scope and date
-    B->>L: Reserve reply for latest message
-    B->>T: Reply to the same thread
-    T-->>B: Provider receipt
-    B->>L: Save outcome
-```
+<div align="center">
+
+![The receiver saves one event, the bot reads the current thread and permitted memory, then reserves a reply and records delivery evidence.](../assets/diagrams/inbound_event_sequence.svg)
+
+[Editable source](../diagrams/inbound_event_sequence.mmd)
+
+</div>
 
 ---
 
@@ -65,24 +52,13 @@ The receiver knows which account its subscription belongs to. It constructs this
 Sales and Support both see a message about a purchase. An atomic claim allows one writer to proceed. If Support wins, reverse the names in this example. The bot that gets an empty result stops.
 
 
-```mermaid
-sequenceDiagram
-    participant S as Sales
-    participant L as Shared store
-    participant T as Support
-    par Same thread A
-      S->>L: Claim A
-    and Same thread A
-      T->>L: Claim A
-    end
-    L-->>S: Granted revision 1
-    L-->>T: Already owned
-    Note over L,T: Support stops
-    S->>L: Reserve reply to ID 17
-    L-->>S: Granted
-    S->>L: Repeat reservation for 17
-    L-->>S: Already reserved
-```
+<div align="center">
+
+![Sales wins the thread claim. The shared store refuses Support’s competing claim and prevents a duplicate response reservation.](../assets/diagrams/concurrent_thread_claims.svg)
+
+[Editable source](../diagrams/concurrent_thread_claims.mmd)
+
+</div>
 
 A **claim** assigns a thread to a role. A **reservation** protects one outbound action. Two concurrent runs of the same role can both read the existing claim. Only one can reserve the same message. The sample tracks a role and revision. If two bots share a role, give them distinct writer identities in the host or serialize execution for that role.
 
@@ -91,21 +67,13 @@ A **claim** assigns a thread to a role. A **reservation** protects one outbound 
 Sales transfers A to Support after learning the order needs repair. The revision is a number that changes with each handoff. A draft can survive in an old bot’s memory, but it no longer carries permission to send.
 
 
-```mermaid
-flowchart TB
-    A["A · Sales owns revision 1"] --> B{"Reply already reserved?"}
-    B -->|Yes| C["Resolve pending send first"]
-    B -->|No| D["Transfer ownership to Support"]
-    D --> E["A · Support owns revision 2"]
-    E --> F["Old Sales run<br/>Revision 1 refused"]
-    E --> G["New Support run<br/>Revision 2 allowed"]
-    classDef hold fill:#fef3c7,color:#78350f,stroke:#d97706
-    classDef ok fill:#ccfbf1,color:#134e4a,stroke:#0d9488
-    classDef revoked fill:#ffe4e6,color:#881337,stroke:#e11d48
-    class C hold
-    class F revoked
-    class G,E ok
-```
+<div align="center">
+
+![A pending reply must be resolved before transfer. A new ownership revision authorizes Support and prevents the previous Sales writer from sending.](../assets/diagrams/transfer_writer_revision.svg)
+
+[Editable source](../diagrams/transfer_writer_revision.mmd)
+
+</div>
 
 #### Run the ownership example
 
@@ -139,20 +107,13 @@ Use a shared transactional database when several runtimes can touch the same thr
 | finish | Save the provider ID and outcome against that effect. If the result is unclear, mark it uncertain and inspect sent history. |
 | release | End active work. Keep the assigned role for follow-ups. Notify the next waiting message in order. |
 
-```mermaid
-stateDiagram-v2
-  [*] --> Waiting
-  Waiting --> Owned: Claim
-  Owned --> Waiting: Transfer before send
-  Owned --> Held: Human takeover
-  Owned --> Reserved: Reserve reply
-  Reserved --> Sent: Provider ID
-  Reserved --> Uncertain: Timeout
-  Uncertain --> Sent: Matching sent item
-  Uncertain --> Held: Cannot establish outcome
-  Sent --> [*]
-  Held --> Waiting: Authorized resume
-```
+<div align="center">
+
+![A thread moves through claim, reservation and delivery. A timeout requires reconciliation, while takeover requires an authorized return.](../assets/diagrams/thread_state_transitions.svg)
+
+[Editable source](../diagrams/thread_state_transitions.mmd)
+
+</div>
 
 If a second message arrives during drafting, reread the thread. Combine related requests and mark covered IDs in the same transaction. If an earlier writer may already have sent, reconcile before transferring. Never let an expired lease alone authorize another send. When a group conversation is enabled, bind it to the group and its visibility rules, even if the same person has a direct chat.
 
@@ -163,23 +124,13 @@ If a second message arrives during drafting, reread the thread. Combine related 
 A webhook gives the fast path. A separate program compares the provider's history against saved message IDs. If a webhook was lost while the receiver was unavailable, the program can recover the same reference without asking a model to reread every conversation.
 
 
-```mermaid
-flowchart TD
-    A[Push notification] --> C{Message recorded?}
-    B[Compare provider history] --> C
-    C -->|No| D[Store event once]
-    C -->|Yes| E{Reply state?}
-    D --> F[Wake thread owner]
-    E -->|Sent| G[Skip]
-    E -->|Wake missed| F
-    E -->|Send unclear| H[Read sent history]
-    H -->|Match| I[Save receipt]
-    H -->|Unresolved| J[Hold this send]
-    classDef safe fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gap fill:#fef3c7,stroke:#d97706,color:#78350f
-    class G,I safe
-    class H,J gap
-```
+<div align="center">
+
+![Provider history can recover a missed event. Already-sent replies are skipped, and an ambiguous send is reconciled or held.](../assets/diagrams/missing_event_recovery.svg)
+
+[Editable source](../diagrams/missing_event_recovery.mmd)
+
+</div>
 
 **Example:** Gmail reports a history change while the webhook endpoint is down. On recovery, [the adapter](../channels/email/README.md) lists changes after the last stored cursor. It finds four message IDs. Three already have receipts. Only the fourth needs a new model run, provided no human has answered.
 
@@ -198,26 +149,13 @@ For an optional digest, read resolved outcomes since the last successful digest.
 The same bot might answer a question now, remember to follow up tomorrow and prepare a Friday summary. These jobs need different triggers.
 
 
-```mermaid
-flowchart TD
-    A{What starts the work?} -->|Inbound| B[Webhook]
-    A -->|A promised date| C[One-time reminder]
-    A -->|Digest requested| D[Scheduled summary]
-    B --> E[Resume thread owner]
-    C --> F{Still waiting on sender?}
-    F -->|No| G[Cancel reminder]
-    F -->|Yes| H[Recheck permission and timing]
-    H -->|Allowed| E
-    H -->|Suppressed| G
-    D --> I[Read completed outcomes]
-    I --> J[Send private digest]
-    classDef push fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef clock fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef digest fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    class B,E push
-    class C,F,H clock
-    class D,I,J digest
-```
+<div align="center">
+
+![New messages wake their owner. Agreed reminders recheck timing and permission, while requested digests summarize completed outcomes.](../assets/diagrams/webhook_reminder_or_digest.svg)
+
+[Editable source](../diagrams/webhook_reminder_or_digest.mmd)
+
+</div>
 
 For example, the buyer asks to be contacted on Friday and then places the order on Wednesday. Cancel the Friday sales reminder as soon as the order is confirmed. A digest, if enabled, can still include the successful order.
 

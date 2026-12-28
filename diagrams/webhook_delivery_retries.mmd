@@ -1,0 +1,10 @@
+flowchart TD
+  A[Provider callback] --> B[Check provider and map IDs]
+  B --> C{Already recorded?}
+  C -->|Yes| D[Acknowledge duplicate]
+  C -->|No| E[Save reference and alarm]
+  E --> F[Return success to provider]
+  E --> G[POST to routine]
+  G -->|Accepted| H[Keep duplicate marker]
+  G -->|Failed| I[Retry same reference]
+  I -->|Attempts exhausted| J[Alert and reconcile]

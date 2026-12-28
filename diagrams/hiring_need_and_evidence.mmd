@@ -1,0 +1,15 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 20
+    padding: 8
+---
+flowchart TD
+    A["If the role is unclear,<br/>ask which role"] --> C{"Opening fits?"}
+    C -->|"Yes"| O["Application<br/>route"]
+    C -->|"Unknown"| U["Check with<br/>recruiting"]
+    C -->|"No"| F{"Planned<br/>need fits?"}
+    F -->|"Yes"| W["Decline<br/>for now"]
+    F -->|"Verified no"| N["Firm<br/>decline"]
+    F -->|"Unknown"| V["Verify<br/>the plan"]

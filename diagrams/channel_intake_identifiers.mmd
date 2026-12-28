@@ -1,0 +1,14 @@
+flowchart TB
+    A["WhatsApp<br/>WasenderAPI"] --> B["Read chat ID<br/>and message ID"]
+    C["LinkedIn<br/>ConnectSafely"] --> D["Read account<br/>and thread ID"]
+    E["Gmail<br/>Mailbox watch"] --> F["List changes<br/>since last cursor"]
+    B --> G["Worker · Verify and store"]
+    D --> G
+    F --> G
+    G --> H["Route to the bot that owns the thread"]
+    classDef wa fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef ln fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef mail fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B wa
+    class C,D ln
+    class E,F mail

@@ -1,0 +1,12 @@
+flowchart TD
+    A[Scheduled research] --> S[Scout checks the mandate]
+    S --> T[Attio qualified task]
+    T --> W[Fundraising writer]
+    M[Investor reply webhook] --> W
+    U[Due reminder] --> W
+    W --> X{Conversation state}
+    X -->|Opt-out or takeover| Y[Stop dispatch]
+    X -->|Eligible next action| Z[Answer or share material]
+    X -->|Call requested| L[Offer booking page]
+    L --> P[Wait for calendar evidence]
+    P --> H[Notify founder once]

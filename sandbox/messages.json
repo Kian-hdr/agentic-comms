@@ -35,7 +35,8 @@
     "message": "sample-4",
     "question": "Any design jobs?",
     "topic": "hiring",
-    "job": "design"
+    "job": "design",
+    "skills_match": true
   },
   {
     "channel": "email",
@@ -51,7 +52,12 @@
     "message": "sample-6",
     "question": "Can I apply for a repair job?",
     "topic": "hiring",
-    "job": "repair"
+    "job": "repair",
+    "skills_match": true,
+    "values": {
+      "ROLE_TITLE": "repair technician",
+      "APPLICATION_LINK": "https://harbor.example/jobs/repair"
+    }
   },
   {
     "channel": "linkedin",
@@ -89,5 +95,116 @@
     "message": "sample-0",
     "question": "When can I collect on Friday?",
     "topic": "pickup"
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-11",
+    "question": "Where should I submit my expenses?",
+    "topic": "routing",
+    "audience": "employee",
+    "intent": "policy",
+    "facts": {
+      "identity": "verified",
+      "policy_access": "allowed"
+    },
+    "values": {
+      "POLICY_ANSWER": "to submit itemized receipts through the staff portal",
+      "STAFF_POLICY_LINK": "https://harbor.example/staff/expenses"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-12",
+    "question": "Can we discuss an issue with my supervisor privately?",
+    "topic": "routing",
+    "audience": "employee",
+    "intent": "personnel_case",
+    "facts": {
+      "identity": "verified"
+    },
+    "values": {
+      "PRIVATE_STAFF_INTAKE": "https://harbor.example/staff/private-intake"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-13",
+    "question": "Could I read the full deck?",
+    "topic": "routing",
+    "audience": "investor",
+    "intent": "materials",
+    "facts": {
+      "requested": "deck",
+      "release_access": "verified"
+    },
+    "values": {
+      "DECK_LINK": "https://harbor.example/investors/deck"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-14",
+    "question": "Can you send my new partner the deck as well?",
+    "topic": "routing",
+    "audience": "investor",
+    "intent": "materials",
+    "facts": {
+      "requested": "deck",
+      "release_access": "unverified"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-15",
+    "question": "When can I collect my order?",
+    "topic": "routing",
+    "audience": "customer",
+    "intent": "order_status",
+    "facts": {
+      "order_access": "verified"
+    },
+    "values": {
+      "ORDER_STATUS": "ready for pickup"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-16",
+    "question": "This is my order. Can you look it up from this new email address?",
+    "topic": "routing",
+    "audience": "customer",
+    "intent": "order_status",
+    "facts": {
+      "order_access": "unverified"
+    },
+    "values": {
+      "CUSTOMER_VERIFICATION_ROUTE": "https://harbor.example/orders/sign-in"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-17",
+    "question": "Could we use different payment terms?",
+    "topic": "routing",
+    "audience": "customer",
+    "intent": "terms",
+    "facts": {
+      "terms": "exception"
+    }
+  },
+  {
+    "channel": "email",
+    "account": "shop",
+    "message": "sample-18",
+    "question": "Are there any testing roles?",
+    "topic": "hiring",
+    "job": "testing"
   }
 ]

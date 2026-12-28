@@ -1,0 +1,10 @@
+flowchart TD
+    A[Read round brief and previous contact] --> B[Check existing Attio records]
+    B --> C{Contact suppressed?}
+    C -->|Yes| D[Stop the outreach path]
+    C -->|No| E[Research gaps with approved sources]
+    E --> F{Current thesis and stage verified?}
+    F -->|Unknown| G[Keep a research task]
+    F -->|Mismatch| H[Record the mismatch and stop]
+    F -->|Yes| I["Check size, region and conflicts"]
+    I --> J[Save the assessment and read it back]

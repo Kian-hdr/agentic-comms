@@ -33,11 +33,13 @@ Keep chats and secrets private.
 
 If your agent can’t open [the repository](https://github.com/Kian-hdr/agentic-comms), paste the [full setup prompt](SETUP-PROMPT.md) and attach the guides it requests.
 
-[How it works](#how-it-works) · [Fundraising](#how-exlumina-runs-fundraising) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
+[How it works](#how-it-works) · [Company policy template](policies/Company_Communications_Template.md) · [Response decision table](policies/Response_Routing.md) · [Fundraising](#how-exlumina-runs-fundraising) · [Why this setup](#why-these-parts-work-together) · [Build your first inbox](#build-your-first-inbox) · [Troubleshooting](troubleshooting/README.md)
 
 ---
 
 ### How it works
+
+Start with the [prefilled company communications policy](policies/Company_Communications_Template.md). It gives your agent a starting point for qualifying people, choosing a reply, and handing a case to its owner. Add your own account, evidence sources and permissions in a private copy.
 
 A new message wakes the bot that owns the conversation. It checks the latest chat, looks up approved facts and decides whether to answer, ask for a missing detail or bring in a person. It saves the result for the next turn.
 
@@ -61,24 +63,13 @@ A buyer asks for a quote while someone applies for a job and another customer re
 
 A customer asks on WhatsApp, **“Can I pick up my order on Saturday?”** WhatsApp sends a webhook with a message ID. The receiver checks whether it has seen that ID before. For a new message it wakes the assigned bot, which opens the conversation through its connector.
 
-```mermaid
-flowchart TB
-  A[WhatsApp message] --> B[Cloudflare Worker]
-  B --> C{New inbound ID?}
-  C -->|Duplicate or echo| D[Stop before AI]
-  C -->|New| E[Store event and wake owner]
-  E --> F[Read latest chat through MCP]
-  F --> G[Check facts and permissions]
-  G --> H[Reserve one reply]
-  H --> I[Send through WasenderAPI MCP]
-  I --> J[Save provider message ID]
-  classDef infra fill:#dbeafe,stroke:#2563eb,color:#172554
-  classDef bot fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-  classDef done fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-  class B,C,E infra
-  class F,G,H bot
-  class I,J done
-```
+<div align="center">
+
+![A new WhatsApp message wakes its owner after deduplication. The owner checks facts, reserves one reply and records the provider receipt.](assets/diagrams/webhook_to_whatsapp_reply.svg)
+
+[Editable source](diagrams/webhook_to_whatsapp_reply.mmd)
+
+</div>
 
 **MCP** (Model Context Protocol) lets the bot call tools to read the thread and send a reply. **Memory** supplies facts. **Policy** sets the bot’s authority. A [voice profile](roles/README.md) guides the phrasing. Look for [separate receipts](troubleshooting/README.md#three-receipts-answer-three-questions) when the bot wakes and when it sends.
 
@@ -214,26 +205,13 @@ If the buyer follows up with **“Can you make that a PDF for purchasing?”**, 
 
 A customer asks for a discount. Sales has a **5% limit** in the [fictional policy](sandbox/policy.json). The bot can use approved facts, ask the sender for missing information, or get help from another bot. A person sees only a decision that needs their authority or a case the bots cannot resolve.
 
-```mermaid
-flowchart TD
-    A["Can I get a discount?"] --> B{Enough information?}
-    B -->|Missing order ID| C["Ask the customer"]
-    B -->|Need a fact| D["Check memory or ask a specialist"]
-    B -->|Yes| E{"Eligible order?"}
-    C -->|ID supplied| E
-    D -->|Evidence found| E
-    D -->|Still unresolved| H["Ask the owner once"]
-    E -->|No| F["Explain the rule"]
-    E -->|Yes| G{"Within 5%?"}
-    G -->|Yes| I["Apply the discount"]
-    G -->|Exception requested| H
-    classDef routine fill:#ccfbf1,color:#134e4a,stroke:#0d9488
-    classDef research fill:#dbeafe,color:#172554,stroke:#2563eb
-    classDef decision fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px
-    class I,F routine
-    class C,D research
-    class H decision
-```
+<div align="center">
+
+![A buyer can supply a missing order ID. Sales checks eligibility and its discount limit, and refers an exception to the owner.](assets/diagrams/discount_decision.svg)
+
+[Editable source](diagrams/discount_decision.mmd)
+
+</div>
 
 The owner gets a specific question: **“This order qualifies for 5%. The buyer asked for 10%. May I make a one-time exception?”** Other threads continue. The owner’s answer applies to this case unless they explicitly change the standing policy.
 
@@ -253,10 +231,13 @@ Sales can continue if the order still qualifies and nobody has already replied. 
 |---|---|
 | An open role matches | Shares the approved application link |
 | There is a documented future need | Declines for now without promising a job |
-| The business does not hire for that role | Gives a clear, final decline |
+| Current and planned needs have been checked and neither matches | Gives a clear, respectful decline |
+| The hiring plan is missing or out of date | Checks with Recruiting before answering |
 | The candidate asks for a binding offer | Uses the owner’s rule for commitments |
 
-Change the role, evidence or authority in the [policy interview](policies/README.md). Try the result with [fictional messages](sandbox/README.md).
+The same person might also be a current employee asking where to submit expenses. That question goes to the employee policy. An investor asking for a deck needs a release and recipient check. A customer asking about an order needs a verified order match.
+
+[See the decision trees and example replies](policies/Response_Routing.md) · [Read the raw rules](policies/Response_Decision_Table.json) · [Try fictional messages offline](sandbox/README.md)
 
 ---
 
@@ -280,7 +261,7 @@ We use Crunchbase and Apify MCP to find investors who backed similar companies a
 
 <div align="center">
 
-![Research checks fit. Qualified investors enter a conversation. A meeting leads to follow-up in the same thread.](assets/fundraising_overview.svg)
+![The scout verifies fit, the writer prepares the meeting, the founder takes the call, and the writer delivers agreed materials.](assets/fundraising_overview.svg)
 
 </div>
 

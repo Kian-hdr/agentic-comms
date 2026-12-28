@@ -1,0 +1,10 @@
+flowchart TD
+    A[Read the current thread] --> B[Find owner and applicable policy]
+    B --> C[Look up facts within this role's scope]
+    C --> D{Current, consistent and shareable?}
+    D -->|No| E[Hold the claim and record the gap]
+    D -->|Yes| F{Policy allows a direct reply?}
+    F -->|No| G[Draft for review or follow the hold rule]
+    F -->|Yes| H[Use the selected voice]
+    H --> I[Recheck ownership and channel permissions]
+    I --> J[Record the verified outcome]

@@ -1,0 +1,13 @@
+flowchart TD
+  A["Can I return this after 20 days?"] --> B["Search the assigned notes"]
+  B --> C["Read the current 30-day rule"]
+  C --> D{What does the buyer need?}
+  D -->|General rule| E["Explain the 30-day window"]
+  D -->|Specific order| F{"Verified buyer?"}
+  F -->|No| G["Ask for verification privately"]
+  F -->|Yes| H[Check delivery date and item status]
+  H --> I["Answer from this order"]
+  classDef fact fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef reply fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  class B,C,H fact
+  class E,I reply

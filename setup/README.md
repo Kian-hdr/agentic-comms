@@ -6,21 +6,13 @@ Use the [copy prompt](../README.md#copy-setup-prompt) to have an agent do the wo
 
 The running example is one shop bot answering questions about pickup. The [message walkthrough](../README.md#what-happens-between-the-webhook-and-the-reply) explains what each tool does.
 
-```mermaid
-flowchart TD
-    A["1 · Pick an inbox and budget"] --> B["2 · Prepare private files"]
-    B --> C["3 · Test the policy offline"]
-    C --> D{Authorized for live use?}
-    D -->|Sandbox| E[Stop with simulated replies]
-    D -->|Live| F["4 · Prepare the runtime"]
-    F --> G["5 · Bind one account and writer"]
-    G --> H["6 · Verify the first reply"]
-    H --> I["7 · Add a voice or another inbox"]
-    classDef live fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef test fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    class F,G,H,I live
-    class E test
-```
+<div align="center">
+
+![Define scope, prepare private records and test offline. Authorized live setup then binds the runtime, verifies the first response and permits expansion.](../assets/diagrams/inbox_setup_sequence.svg)
+
+[Editable source](../diagrams/inbox_setup_sequence.mmd)
+
+</div>
 
 ---
 
@@ -77,6 +69,8 @@ Look for an answer about Friday pickup and an escalation for a 10% discount. The
 **Sandbox checkpoint.** You can explain the two outcomes. Stop here for offline use. You can revise the [example rules](../policies/README.md), try different cases or [test a voice](../sandbox/README.md#ask-an-agent-for-a-voice-test) without touching live accounts.
 
 #### Write the operating policy for the live bot
+
+Start with the [prefilled company communications policy](../policies/Company_Communications_Template.md). Keep the defaults that apply, then bind your private owners, sources and permissions. Use the [visual guide](../policies/Response_Routing.md) to walk through one common request and one case where the evidence changes the answer. Give the agent the [raw decision table](../policies/Response_Decision_Table.json) from the same revision. In the private workspace, bind the selected rules to real evidence sources and approved reply wording.
 
 Use the [role files](../roles/README.md), [policy interview](../policies/README.md) and [memory map](../memory/README.md). Set the operator’s actual discount limit, permitted facts, escalation contact and human takeover behavior. Choose a default tone. The optional WhatsApp profile comes after the reply check.
 

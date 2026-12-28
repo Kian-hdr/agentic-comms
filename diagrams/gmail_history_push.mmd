@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant G as Gmail
+    participant P as Pub/Sub
+    participant W as Receiver
+    participant B as Bot
+    G->>P: Mailbox history changed
+    P->>W: Push with history ID
+    W->>G: List changes since saved cursor
+    W->>B: Wake for new inbound IDs
+    B->>G: Read thread and reply
+    G-->>B: Sent message ID

@@ -1,0 +1,9 @@
+flowchart TD
+    A{Provider shows inbound?} -->|No| B[Check account and subscription]
+    A -->|Yes| C{Receiver accepted it?}
+    C -->|No| D[Inspect callback and status]
+    C -->|Yes| E{Routine ran?}
+    E -->|No| F[Inspect alarm, limits and filters]
+    E -->|Yes| G{Reply recorded?}
+    G -->|No| H[Check tools, owner and policy]
+    G -->|Yes| I[Compare thread and receipt]

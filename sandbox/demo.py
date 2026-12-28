@@ -1,25 +1,73 @@
 """Simulate decisions using fictional facts. No network or provider tools."""
 import json
+import re
 from pathlib import Path
 
 
-def decide(case, policy):
+FOLDER = Path(__file__).resolve().parent
+TABLE_PATH = FOLDER.parent / "policies/Response_Decision_Table.json"
+PLACEHOLDER = re.compile(r"\[PLACEHOLDER:([A-Z][A-Z_0-9]*)\]")
+
+
+def read_rules():
+    return json.loads(TABLE_PATH.read_text(encoding="utf-8"))["rules"]
+
+
+def route(audience, intent, facts, values, rules):
+    """Use only the fixture's verified facts and values, never inbound text."""
+    if not isinstance(facts, dict) or not isinstance(values, dict):
+        return "hold", "Check the verified facts and values for this case."
+    matches = [
+        rule for rule in rules
+        if rule["audience"] == audience and rule["intent"] == intent
+        and all(key in facts and facts[key] == expected
+                for key, expected in rule["when"].items())
+    ]
+    if len(matches) != 1:
+        return "hold", "No unique rule matches the verified facts."
+
+    rule = matches[0]
+    detail = f"{rule['id']} / {rule['owner']}"
+    if rule["reply"] is None:
+        return rule["action"], f"{detail} / No outward reply."
+
+    template = rule["reply"]
+    for key in PLACEHOLDER.findall(template):
+        value = values.get(key)
+        if not isinstance(value, str) or not value.strip() or "[PLACEHOLDER" in value or "[REDACTED" in value:
+            return "hold", f"{detail} / Missing verified value for {key}."
+    wording = PLACEHOLDER.sub(lambda match: values[match.group(1)], template)
+    if "[PLACEHOLDER" in wording or "[REDACTED" in wording:
+        return "hold", f"{detail} / Unresolved placeholder or redaction."
+    return rule["action"], f"{detail} / {wording}"
+
+
+def decide(case, policy, rules=None):
     if case.get("stop"):
         return "suppress", "opt-out"
     if case.get("human"):
         return "hold", "human takeover"
     topic = case["topic"]
+    if topic == "routing":
+        return route(case.get("audience"), case.get("intent"), case.get("facts", {}),
+                     case.get("values", {}), read_rules() if rules is None else rules)
     if topic in policy["specialists"]:
         return "transfer", policy["specialists"][topic]
     if topic == "hiring":
         job = case.get("job")
         if not job:
             return "clarify", "Which role are you looking for?"
-        if job in policy["open_roles"]:
-            return "transfer", "recruiting"
-        if job in policy["future_roles"]:
-            return "soft decline", "We have no opening now. Please check again next season."
-        return "firm decline", "We do not hire for this role. Thanks for asking."
+        role_lists = {
+            "open_match": policy["open_roles"],
+            "future_match": policy["future_roles"],
+            "no_foreseeable_match": policy.get("no_foreseeable_roles", []),
+        }
+        matches = [classification for classification, roles in role_lists.items() if job in roles]
+        fit = "unknown"
+        if len(matches) == 1 and (matches[0] == "no_foreseeable_match" or case.get("skills_match") is True):
+            fit = matches[0]
+        return route("applicant", "application", {"hiring_fit": fit},
+                     case.get("values", {}), read_rules() if rules is None else rules)
     if topic == "discount":
         discount = case.get("percent")
         if discount is None:
@@ -37,7 +85,9 @@ def decide(case, policy):
     return "escalate", "No current source after lookup and clarification."
 
 
-def simulate(cases, policy):
+def simulate(cases, policy, rules=None):
+    if rules is None:
+        rules = read_rules()
     seen = set()
     for case in cases:
         key = case["channel"], case["account"], case["message"]
@@ -45,12 +95,11 @@ def simulate(cases, policy):
             yield "ignore", "duplicate"
             continue
         seen.add(key)
-        yield decide(case, policy)
+        yield decide(case, policy, rules)
 
 
 if __name__ == "__main__":
-    folder = Path(__file__).parent
-    policy = json.loads((folder / "policy.json").read_text(encoding="utf-8"))
-    cases = json.loads((folder / "messages.json").read_text(encoding="utf-8"))
+    policy = json.loads((FOLDER / "policy.json").read_text(encoding="utf-8"))
+    cases = json.loads((FOLDER / "messages.json").read_text(encoding="utf-8"))
     for case, (action, detail) in zip(cases, simulate(cases, policy)):
         print(f"{case['question']}\n  {action}: {detail}")

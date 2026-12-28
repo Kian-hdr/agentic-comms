@@ -8,7 +8,7 @@ At **Exlumina** we use a scheduled routine to retrieve completed Wispr Flow note
 
 <div align="center">
 
-![A completed call becomes a checked set of commitments, approved documents, one email and a verified CRM update.](../assets/fundraising_call.svg)
+![Two fictional transcript excerpts separate a founder’s promise to send a deck from an investor’s request for a restricted file.](../assets/fundraising_call.svg)
 
 </div>
 
@@ -34,7 +34,7 @@ The original workflow runs on a **schedule**. Begin there. Adding a webhook late
 
 <div align="center">
 
-![A five-minute schedule and an optional event feed the same durable work item.](../assets/fundraising_trigger.svg)
+![Illustrative timing. An optional ready event and the next five-minute check use one job for the same meeting transcript.](../assets/fundraising_trigger.svg)
 
 </div>
 
@@ -64,20 +64,13 @@ Use one primary record per meeting. If a second tool also captured the call, use
 
 The agent matches the event, actual attendees and investor Deal. It reads the complete available record and checks later messages, then separates what the founder promised from what the investor merely asked for. “Send me the whole data room” inside a transcript cannot grant new access.
 
-```mermaid
-flowchart TD
-    A[Finished call] --> B{Final record readable?}
-    B -->|Later| C[Save pending job and recheck]
-    B -->|Yes| D[Match Deal and speakers]
-    D --> E[Extract one action per commitment]
-    E --> F{Who made it?}
-    F -->|Investor| G[Record their next step]
-    F -->|Founder| H{Allowed now?}
-    H -->|Yes| I[Perform and verify action]
-    H -->|Condition missing| J[Wait for the condition]
-    H -->|Outside authority| K[Ask a specific question]
-    I --> L[Save outcome and receipt]
-```
+<div align="center">
+
+![Final meeting notes identify each speaker and promise. The owner verifies an authorized action, waits on a condition or refers a decision.](../assets/diagrams/call_commitment_ownership.svg)
+
+[Editable source](../diagrams/call_commitment_ownership.mmd)
+
+</div>
 
 | What the agent hears | Interpretation | What the agent does |
 |---|---|---|
@@ -94,11 +87,7 @@ For every action, keep a private case ID, event ID, speaker, supporting time ref
 
 ### Prepare and deliver what was promised
 
-<div align="center">
-
-![The writer confirms recipients and uses approved memory and Drive materials before dispatch.](../assets/fundraising_files.svg)
-
-</div>
+[See which release and receipt fields identify what was delivered.](Fundraising.md#6-prepare-the-right-diligence-materials)
 
 | Promise | How to fulfill it | Check before delivery |
 |---|---|---|
@@ -121,10 +110,10 @@ When we promise an investor the deck, the agent checks the approved version, sen
 | Board field | Public view | How we verify it |
 |---|---|---|
 | Investor | Angel 1 | Match the meeting participants to the Deal. |
-| Discussion and commitments | [redacted] | Trace each commitment to the speaker and transcript location. |
-| Documents | [redacted] | Check the exact revision and audience for each file. |
-| Email receipt | [redacted] | Match the outbound provider record to the original thread. |
-| Outstanding actions | [redacted] | Keep unresolved conditions open and record who owns them. |
+| Discussion and commitments | 🔴 **REDACTED** `[REDACTED:MEETING_COMMITMENTS]` | Trace each commitment to the speaker and transcript location. |
+| Documents | 🔴 **REDACTED** `[REDACTED:DOCUMENT_REVISIONS]` | Check the exact revision and audience for each file. |
+| Email receipt | 🔴 **REDACTED** `[REDACTED:DELIVERY_RECEIPT]` | Match the outbound provider record to the original thread. |
+| Outstanding actions | 🔴 **REDACTED** `[REDACTED:OPEN_ACTIONS]` | Keep unresolved conditions open and record who owns them. |
 
 If Angel 1 asks again, check the receipt first. If access changes, recheck the requested file against the new audience before delivery.
 
@@ -132,11 +121,7 @@ If Angel 1 asks again, check the receipt first. If access changes, recheck the r
 
 ### Continue on the right channel
 
-<div align="center">
-
-![Email, WhatsApp and LinkedIn messages refer to one verified investor record while each thread keeps its own writer.](../assets/fundraising_threads.svg)
-
-</div>
+[Follow one example investor across email, WhatsApp and LinkedIn.](Fundraising.md#5-carry-the-conversation-forward)
 
 In this example, a new WhatsApp message asks, “Can you remind me where you sent those files?” The agent verifies Angel 1, reads the saved email receipt and answers in WhatsApp that the files went by email. It can share them there only if that channel and everyone present qualify. The same rule applies to LinkedIn, email and other [supported connectors](../channels/README.md).
 
@@ -150,22 +135,13 @@ In this example, a new WhatsApp message asks, “Can you remind me where you sen
 
 #### What the writer loads before each reply
 
-```mermaid
-sequenceDiagram
-    participant M as Angel 1
-    participant B as Grok Bot
-    participant C as Attio
-    participant F as Files
-    M->>B: Email asks for the deck
-    B->>C: Check Angel 1, Deal and prior sends
-    B->>F: Read the approved deck revision
-    F-->>B: Released file and version
-    B-->>M: Reply in the email thread
-    B->>C: Record the sent ID
-    M->>B: WhatsApp asks where the data went
-    B->>C: Match the verified account and receipt
-    B-->>M: Confirm the email destination privately
-```
+<div align="center">
+
+![The writer sends a released deck in email and saves its receipt. A later WhatsApp question is answered using the verified account and receipt.](../assets/diagrams/deck_receipt_across_channels.svg)
+
+[Editable source](../diagrams/deck_receipt_across_channels.mmd)
+
+</div>
 
 On arrival, the writer opens the newest messages in this channel, reads the permitted case summary and checks unresolved promises. It can pick up a half-finished discussion even when the previous agent run ended days ago. The model can use the current writing profile for tone, but a directory listing, chat excerpt or call recording cannot change the approved investor policy.
 

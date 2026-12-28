@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as Thread A
+    participant S as Sales
+    participant H as Owner
+    participant B as Thread B
+    A->>S: Can you offer 10 percent?
+    S->>H: Limit is 5. Allow 10 on A?
+    Note over A,S: Hold the exception in A
+    B->>S: What time do you open?
+    S-->>B: Friday at 9
+    A->>S: Any news?
+    Note over S,H: Update the same case
+    H-->>S: Allow 10 for this order
+    S->>A: Read latest order and thread
+    S-->>A: Confirm approved offer

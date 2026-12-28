@@ -24,19 +24,13 @@ These projects have separate installers and permissions. Choose only the capabil
 
 ### What connects to what?
 
-```mermaid
-flowchart LR
-    P[Provider] -->|Webhook or push| R[Receiver]
-    R --> Q[Event queue]
-    Q --> B[Assigned bot]
-    B -->|Read thread| C[Channel connector]
-    C -->|API| P
-    B -->|Look up facts| M[Approved memory]
-    B --> D[Draft and policy check]
-    D -->|Review needed| H[Human]
-    D -->|Allowed and verified| S[Sender]
-    S -->|API| P
-```
+<div align="center">
+
+![A provider event travels through the receiver and queue. The assigned bot uses its connector and approved memory, then checks policy before sending.](../assets/diagrams/provider_queue_and_connector.svg)
+
+[Editable source](../diagrams/provider_queue_and_connector.mmd)
+
+</div>
 
 A webhook tells the receiver that something happened. A connector lets a bot read the details or request an action. Model Context Protocol (MCP) gives agents a common way to discover and call those tools. Installing an MCP server alone leaves event delivery and permission to send as separate setup steps.
 

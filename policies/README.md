@@ -4,6 +4,8 @@
 
 A policy answers three questions. What does the sender need? What evidence supports an answer? What may this bot do? Apply the first matching rule in the global controls, then the most specific applicable role rule. A voice profile changes the words, never the decision.
 
+[Prefilled company communications policy](Company_Communications_Template.md) · [Response decision table and visual guide](Response_Routing.md) · [Raw rules for the agent](Response_Decision_Table.json)
+
 [Investor journey](Fundraising.md) · [Automated setup](Fundraising_Setup.md) · [Investor sources](Investor_Research.md) · [Call to follow-up](Investor_Call.md)
 
 ---
@@ -28,19 +30,13 @@ For sparse memory, ask for three frequent requests, one situation they would alw
 
 ### Decision tree
 
-```mermaid
-flowchart TD
- A[Inbound] --> B{Duplicate or automatic echo?}
- B -->|Yes| C[Ignore]
- B -->|No| D{Opt-out or takeover?}
- D -->|Yes| E[Stop automated replies]
- D -->|No| F{Routine answer supported?}
- F -->|Yes| G[Reply directly]
- F -->|No| H{Missing detail?}
- H -->|Sender knows| I[Ask sender]
- H -->|Specialist knows| J[Consult assigned bot]
- H -->|Human decision required| K[Escalate once]
-```
+<div align="center">
+
+![Ignore duplicates and respect takeover and opt-outs. A supported answer can be sent, while a missing fact goes to the sender, specialist or decision maker.](../assets/diagrams/inbound_reply_decision.svg)
+
+[Editable source](../diagrams/inbound_reply_decision.mmd)
+
+</div>
 
 ---
 
@@ -49,23 +45,13 @@ flowchart TD
 Sales has a 5% discount limit. A buyer asks for 10% on an eligible order. The bot checks whether there is an approved offer, consults a pricing specialist if useful and sends one private decision request only if the exception still needs a person. While that decision is pending, thread B can keep moving.
 
 
-```mermaid
-sequenceDiagram
-    participant A as Thread A
-    participant S as Sales
-    participant H as Owner
-    participant B as Thread B
-    A->>S: Can you offer 10 percent?
-    S->>H: Limit is 5. Allow 10 on A?
-    Note over A,S: Hold the exception in A
-    B->>S: What time do you open?
-    S-->>B: Friday at 9
-    A->>S: Any news?
-    Note over S,H: Update the same case
-    H-->>S: Allow 10 for this order
-    S->>A: Read latest order and thread
-    S-->>A: Confirm approved offer
-```
+<div align="center">
+
+![Sales holds an exception on one thread while answering another. A one-order approval requires a final check on the original thread.](../assets/diagrams/owner_exception_two_threads.svg)
+
+[Editable source](../diagrams/owner_exception_two_threads.mmd)
+
+</div>
 
 The operator can **decide one point** or **take control**. A decision allows the bot to continue within the answer. Taking control suspends that writer until the person releases it. Use the private owner channel configured during setup and include only the facts needed for the decision.
 
@@ -81,22 +67,13 @@ The operator can **decide one point** or **take control**. A decision allows the
 
 
 
-```mermaid
-flowchart TD
-    A[Owner response] --> B{Decision or takeover?}
-    B -->|Takeover| C[Pause automation on A]
-    C -->|Explicit release| D[Reread thread A]
-    B -->|Decision| D
-    D --> E{Already answered?}
-    E -->|Yes| F[Record outcome and stop]
-    E -->|No| G{Same order and terms?}
-    G -->|Yes| H[Apply decision once]
-    G -->|No| I[Reevaluate changed facts]
-    classDef hold fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef live fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    class C,I hold
-    class F,H live
-```
+<div align="center">
+
+![After a decision or release of takeover, recheck whether the thread was answered and whether the same order and terms still apply.](../assets/diagrams/human_decision_or_takeover.svg)
+
+[Editable source](../diagrams/human_decision_or_takeover.mmd)
+
+</div>
 
 If the owner says “Yes for this buyer,” record an exception on A. If the owner says “From now on all eligible orders over 50 units get 10%,” update the private rule with its start date and eligibility conditions. Keep the two records separate.
 
@@ -141,14 +118,13 @@ Customize this table privately. The examples describe fictional businesses. Appl
 
 ### Example: a job inquiry
 
-```mermaid
-flowchart TD
- A[Applicant] --> B{Current opening fits?}
- B -->|Yes| C[Route to recruiting]
- B -->|No| D{Documented future need?}
- D -->|Yes| E[Soft decline]
- D -->|No| F[Firm decline]
-```
+<div align="center">
+
+![A verified current opening leads to recruiting. A documented future fit supports a soft decline, verified absence of fit supports a firm decline, and uncertainty calls for research.](../assets/diagrams/application_fit_outcomes.svg)
+
+[Editable source](../diagrams/application_fit_outcomes.mmd)
+
+</div>
 
 - **Soft**: “Thanks for reaching out. We don’t have an opening right now. You’re welcome to check our careers page later this year.”
 - **Firm**: “Thanks for reaching out. We don’t hire for this kind of work, so we’ll pass. I wish you well with your search.”

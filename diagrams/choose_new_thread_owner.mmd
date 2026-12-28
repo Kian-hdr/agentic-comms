@@ -1,0 +1,10 @@
+flowchart TD
+    A[Incoming thread] --> B{Existing owner?}
+    B -->|Yes| C[Continue with that owner]
+    B -->|No| D{What is the request?}
+    D -->|Quote| E[Sales]
+    D -->|Application| F[Recruiting]
+    D -->|Other| G[Inbox]
+    E --> H[Record one owner]
+    F --> H
+    G --> H

@@ -1,0 +1,12 @@
+flowchart TD
+    A[Permitted outgoing examples] --> B[Separate by audience]
+    B --> C[Messages to friends]
+    B --> D[Messages to customers]
+    C --> E[Casual voice]
+    D --> F[Service voice]
+    E --> G["Friday till 4"]
+    F --> H["Our Friday desk closes at 4 pm"]
+    classDef personal fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef work fill:#dbeafe,stroke:#2563eb,color:#172554
+    class C,E,G personal
+    class D,F,H work

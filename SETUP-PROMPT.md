@@ -26,12 +26,18 @@ scripts/install_memory.py only at a new destination I approve. Keep customer
 notes, secrets, writing profiles and configuration outside the template.
 
 3. Define what the bot may decide.
-Use fictional examples for sandbox mode. Propose rules for an ordinary request,
-an ambiguous question and an exception. Use the policy interview to fill gaps.
+Start from policies/Company_Communications_Template.md and its prefilled rules.
+Use policies/Response_Decision_Table.json and policies/Response_Routing.md
+for the decisions and examples. Keep the public originals intact. Bind my
+accounts, evidence sources, owners and authority in a private copy. Redacted
+values are withheld. Resolve setup placeholders from my approved sources.
+Keep only the affected action pending when a required value is missing.
+Use fictional inputs in sandbox mode, including an ordinary request, a
+missing fact and an exception.
 Run python3 sandbox/demo.py where available. Explain the three decisions and
 their sources. For sandbox mode report the results and stop here.
 
-For live use, consult only memory I authorize to propose the starting rules.
+For live use, consult only memory I authorize to adapt the prefilled rules.
 Ask for role boundaries, sensitive topics, spending limits and the person who
 can grant exceptions when missing. Preserve existing holds, human takeover
 and opt-outs. Save role files and policy privately. Do not copy real chats

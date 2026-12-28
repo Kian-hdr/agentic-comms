@@ -1,0 +1,14 @@
+flowchart TD
+    DM[LinkedIn DM or InMail] --> Hook[ConnectSafely message.received]
+    Hook --> W[Cloudflare Worker]
+    W --> Claim{New inbound event?}
+    Claim -->|Duplicate or echo| End[No reply]
+    Claim -->|Yes| Route{Assigned bot?}
+    Route -->|Yes| Role[Specialist]
+    Route -->|No| Inbox[Inbox]
+    Role --> Context[Read the thread through MCP]
+    Inbox --> Context
+    Context --> Policy[Check current rules and memory]
+    Policy -->|Reply allowed| Reply[Send in the same thread]
+    Policy -->|Owner needed| Hand[Escalate privately]
+    Reply --> Receipt[Read back the sent message]

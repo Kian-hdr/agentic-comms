@@ -4,17 +4,13 @@
 
 Start with the last stage you can prove. Use a single provider message ID in a private trace. Keep raw events and customer names out of support tickets. A second live send can make diagnosis harder.
 
-```mermaid
-flowchart TD
-    A{Provider shows inbound?} -->|No| B[Check account and subscription]
-    A -->|Yes| C{Receiver accepted it?}
-    C -->|No| D[Inspect callback and status]
-    C -->|Yes| E{Routine ran?}
-    E -->|No| F[Inspect alarm, limits and filters]
-    E -->|Yes| G{Reply recorded?}
-    G -->|No| H[Check tools, owner and policy]
-    G -->|Yes| I[Compare thread and receipt]
-```
+<div align="center">
+
+![Trace a missing reply through provider intake, callback, routine and writer checks, then compare the receipt with the conversation.](../assets/diagrams/trace_a_missing_reply.svg)
+
+[Editable source](../diagrams/trace_a_missing_reply.mmd)
+
+</div>
 
 ---
 
@@ -55,25 +51,13 @@ flowchart TD
 A buyer says they never heard back. Trace the same message ID from intake to the channel before the bot decides to retry.
 
 
-```mermaid
-flowchart TD
-    A["Provider saw HTTP 200"] --> B{"Stored a new event?"}
-    B -->|No| C[Check filters and duplicates]
-    B -->|Yes| D["Routine accepted the wake"]
-    D --> E{"Did the bot run?"}
-    E -->|No| F[Check trigger and limits]
-    E -->|Yes| G{"Provider returned a send ID?"}
-    G -->|Yes| H[Inspect delivery status]
-    G -->|Unknown| I[Compare sent history]
-    I -->|Found| J[Save ID and stop]
-    I -->|Ambiguous| K[Hold the affected reply]
-    classDef check fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef hold fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef ok fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    class A,D check
-    class C,F,K hold
-    class H,J ok
-```
+<div align="center">
+
+![An HTTP acknowledgement, a routine wake and a provider send receipt establish different facts. Reconcile sent history when delivery is ambiguous.](../assets/diagrams/intake_wake_and_send_receipts.svg)
+
+[Editable source](../diagrams/intake_wake_and_send_receipts.mmd)
+
+</div>
 
 In the example receiver, a 200 can mean an ignored event or duplicate. A successful wake shows the routine accepted the reference. The outbound provider ID is the evidence that the sender submitted a reply. Delivery and read status depend on the channel.
 

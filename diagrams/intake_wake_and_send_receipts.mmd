@@ -1,0 +1,17 @@
+flowchart TD
+    A["Provider saw HTTP 200"] --> B{"Stored a new event?"}
+    B -->|No| C[Check filters and duplicates]
+    B -->|Yes| D["Routine accepted the wake"]
+    D --> E{"Did the bot run?"}
+    E -->|No| F[Check trigger and limits]
+    E -->|Yes| G{"Provider returned a send ID?"}
+    G -->|Yes| H[Inspect delivery status]
+    G -->|Unknown| I[Compare sent history]
+    I -->|Found| J[Save ID and stop]
+    I -->|Ambiguous| K[Hold the affected reply]
+    classDef check fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef hold fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef ok fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    class A,D check
+    class C,F,K hold
+    class H,J ok
