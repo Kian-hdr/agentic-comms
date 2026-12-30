@@ -19,7 +19,7 @@ Every listed path is relative to this file. Read Markdown for explanations, JSON
 - [channels/whatsapp/README.md](channels/whatsapp/README.md) · WhatsApp with WasenderAPI
 - [costs/README.md](costs/README.md) · What it costs to run
 - [integrations/README.md](integrations/README.md) · Connect your agent to the right tools
-- [integrations/grokbot/README.md](integrations/grokbot/README.md) · Ask a specific Grok Bot a private question
+- [integrations/grokbot/README.md](integrations/grokbot/README.md) · Connect Codex and Grok Bot
 - [memory/README.md](memory/README.md) · Memory for communication agents
 - [memory/examples/README.md](memory/examples/README.md) · Fictional reference notes
 - [policies/Company_Communications_Template.md](policies/Company_Communications_Template.md) · Company communications operating policy
@@ -125,10 +125,6 @@ Every listed path is relative to this file. Read Markdown for explanations, JSON
 
 - [architecture/ledger.py](architecture/ledger.py)
 - [architecture/test_ledger.py](architecture/test_ledger.py)
-- [integrations/grokbot/bridge.py](integrations/grokbot/bridge.py)
-- [integrations/grokbot/server.py](integrations/grokbot/server.py)
-- [integrations/grokbot/test_bridge.py](integrations/grokbot/test_bridge.py)
-- [integrations/grokbot/test_mcp.py](integrations/grokbot/test_mcp.py)
 - [relay/events.mjs](relay/events.mjs)
 - [relay/events.test.mjs](relay/events.test.mjs)
 - [relay/runtime.test.cjs](relay/runtime.test.cjs)
@@ -144,10 +140,8 @@ Every listed path is relative to this file. Read Markdown for explanations, JSON
 ### Repository files
 
 - [.github/workflows/diagram_checks.yml](.github/workflows/diagram_checks.yml)
-- [.github/workflows/grokbot_bridge.yml](.github/workflows/grokbot_bridge.yml)
 - [.gitignore](.gitignore)
 - [LICENSE](LICENSE)
-- [integrations/grokbot/requirements.txt](integrations/grokbot/requirements.txt)
 - [llms.txt](llms.txt)
 - [relay/wrangler.jsonc](relay/wrangler.jsonc)
 - [scripts/package-lock.json](scripts/package-lock.json)

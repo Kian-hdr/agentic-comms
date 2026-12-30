@@ -121,6 +121,8 @@ A local runtime needs an online process to receive work. To keep it running whil
 
 #### Grok Bot
 
+**Using Codex too?** Follow the [Codex and Grok Bot tutorial](../integrations/grokbot/README.md). You can test a private question before connecting an inbox. Leave the inbox trigger and its permissions separate. Shared memory is optional.
+
 1. Create or reuse one inbox bot in your Grok workspace. Give it the [role instructions](../roles/README.md) and authorized access to the installed Markdown. Add specialists only where the rules or access differ.
 2. Identify the required tools and read the [MCP servers](https://docs.grok.com/grok-bot/mcp) guide. MCP is the interface the bot uses to call a provider’s tools. Save the list of required operations, then bind the account in step 5.
 3. Ask the bot to create a [webhook routine](https://docs.grok.com/grok-bot/routine-triggers) with the instruction below. Open the saved routine. Put its POST URL and bearer key into the relay’s secret store. Use the key alone for the example’s ROUTINE_KEY. Keep the URL private too.

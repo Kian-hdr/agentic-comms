@@ -337,7 +337,7 @@ The shop can update the calendar without touching the WhatsApp connector. It can
 
 ### Why I chose Grok Bot
 
-To assign an internal task from Codex and read the bot’s reply, install the [Grok Bot MCP bridge](integrations/grokbot/README.md). Each bot has its own routine and private result route.
+**Using Codex and Grok Bot together?** Follow the [Mac setup tutorial](integrations/grokbot/README.md) to send one internal question and get an automatic reply in the same Codex chat. The [standalone bridge](https://github.com/Kian-hdr/codex-grok-bridge) handles delivery. [Isolinear Memory](memory/README.md#connect-isolinear-memory) is optional.
 
 **Grok sounded the most like me.** I wanted the bot to match the way I already write on WhatsApp. In a short exchange, an extra greeting or a formal sign-off was enough to make a reply sound wrong to me.
 
